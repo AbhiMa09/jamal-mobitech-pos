@@ -340,23 +340,30 @@ class _CoverLocatorPageState extends State<CoverLocatorPage> {
 
   Future<void> _openRackSheet(CoverRack rack) async {
     HapticFeedback.selectionClick();
-    await showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      backgroundColor: _panel,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (sheetContext) => StatefulBuilder(
-        builder: (sheetContext, setSheetState) => SafeArea(
-          child: DraggableScrollableSheet(
-            expand: false,
-            initialChildSize: 0.65,
-            minChildSize: 0.4,
-            maxChildSize: 0.9,
-            builder: (context, scrollController) => Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+    final modelController = TextEditingController();
+    final qtyController = TextEditingController(text: '1');
+    try {
+      await showModalBottomSheet<void>(
+        context: context,
+        showDragHandle: true,
+        isScrollControlled: true,
+        backgroundColor: _panel,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        builder: (sheetContext) => StatefulBuilder(
+          builder: (sheetContext, setSheetState) => SafeArea(
+            child: Padding(
+              padding: EdgeInsets.only(
+                bottom: MediaQuery.viewInsetsOf(sheetContext).bottom,
+              ),
+              child: DraggableScrollableSheet(
+                expand: false,
+                initialChildSize: 0.7,
+                minChildSize: 0.4,
+                maxChildSize: 0.92,
+                builder: (context, scrollController) => Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -501,13 +508,110 @@ class _CoverLocatorPageState extends State<CoverLocatorPage> {
                       },
                     ),
                   ),
+                  const SizedBox(height: 10),
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: _background,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: _border),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Add model to ${rack.rackId}',
+                          style: const TextStyle(
+                            color: _gold,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: TextField(
+                                controller: modelController,
+                                textCapitalization: TextCapitalization.words,
+                                decoration: const InputDecoration(
+                                  hintText: 'Model (e.g. Nothing 2a)',
+                                  isDense: true,
+                                  contentPadding: EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 10,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            SizedBox(
+                              width: 58,
+                              child: TextField(
+                                controller: qtyController,
+                                keyboardType: TextInputType.number,
+                                textAlign: TextAlign.center,
+                                decoration: const InputDecoration(
+                                  hintText: 'Qty',
+                                  isDense: true,
+                                  contentPadding: EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 10,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            FilledButton(
+                              onPressed: () {
+                                final name = modelController.text.trim();
+                                if (name.isEmpty) return;
+                                final parsedQty =
+                                    int.tryParse(qtyController.text.trim()) ??
+                                    1;
+                                final addQty = parsedQty < 1 ? 1 : parsedQty;
+                                HapticFeedback.selectionClick();
+                                setState(() {
+                                  final existingIdx = rack.items.indexWhere(
+                                    (i) =>
+                                        i.model.toLowerCase() ==
+                                        name.toLowerCase(),
+                                  );
+                                  if (existingIdx >= 0) {
+                                    rack.items[existingIdx].qty += addQty;
+                                  } else {
+                                    rack.items.add(
+                                      CoverRackItem(
+                                        model: name,
+                                        qty: addQty,
+                                        combined: const [],
+                                      ),
+                                    );
+                                  }
+                                });
+                                setSheetState(() {});
+                                modelController.clear();
+                                qtyController.text = '1';
+                              },
+                              child: const Text('Add'),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
           ),
         ),
       ),
+    ),
     );
+    } finally {
+      modelController.dispose();
+      qtyController.dispose();
+    }
   }
 
   @override
