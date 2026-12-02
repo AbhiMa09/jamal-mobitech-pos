@@ -1,4 +1,4 @@
-# Jamal Mobitech POS!
+# Jamal Mobitech POS
 
 I built this for a mobile accessories and repair shop to handle daily counter billing, stock tracking, and finding phone covers on a 30-rack wall without using barcode stickers. It runs as a Next.js web app, a Flutter app for Android and mobile web, and a PostgreSQL backend.
 
