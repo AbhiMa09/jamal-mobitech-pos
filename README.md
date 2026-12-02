@@ -1,52 +1,45 @@
 # Jamal Mobitech POS
 
-A full-stack retail Point of Sale, inventory, and rack-locator system built for a mobile accessories & repair shop — combining a **Next.js** web dashboard, a **Flutter** Android & mobile web app, and a shared **Neon PostgreSQL** backend.
+I built this for a mobile accessories and repair shop to handle daily counter billing, stock tracking, and finding phone covers on a 30-rack wall without using barcode stickers. It runs as a Next.js web app, a Flutter app for Android and mobile web, and a PostgreSQL backend.
 
-**Live Web POS:** [jamal-mobitech-pos.vercel.app](https://jamal-mobitech-pos.vercel.app)  
-**Mobile Web App (`/mobile`):** [jamal-mobitech-pos.vercel.app/mobile](https://jamal-mobitech-pos.vercel.app/mobile)  
-**Latest Android APK:** [GitHub Releases](https://github.com/AbhiMa09/jamal-mobitech-pos/releases/latest)
+- **Web POS:** https://jamal-mobitech-pos.vercel.app
+- **Mobile Web (`/mobile`):** https://jamal-mobitech-pos.vercel.app/mobile
+- **Android APK:** https://github.com/AbhiMa09/jamal-mobitech-pos/releases/latest
 
----
+## Features
 
-## What I Built
+### Cover Rack Locator
+When you have 30 pegs of phone covers (`L1`–`L4`) and no barcodes, finding the right case takes too long.
+- **Model search:** Typing part of a phone name (like `Note 12 Pro`, `V50`, or `Reno 14`) highlights the peg (`L2-R1`) and lists other models that fit the same cover.
+- **Camera cutout filter:** If you are not sure of the exact phone model, you can pick from 18 rear camera cutout shapes (or use the web camera viewfinder) to narrow down the rack.
+- **Quick peg drawer:** Tap a peg to adjust stock or add the cover straight to a bill.
 
-### 1. Visual 30-Rack Cover Locator & Camera Cutout Matcher
-Finding a phone cover on a 30-peg wall without physical barcodes used to mean scanning every row manually. I built a visual locator in both the web POS and Flutter app:
-- **Instant Model & Compatibility Search:** Type any partial model name (e.g. `Note 12 Pro`, `V50`, `Reno 14`) to jump straight to its exact rack (`L2-R1`) and see all cross-compatible models on that peg.
-- **Camera Cutout Shape Picker:** Match a customer's phone visually using 18 custom-drawn rear camera cutout shapes (3-circle, 4-circle, squircle, iPhone, Samsung vertical, horizontal, etc.), with an optional live camera viewfinder on web.
-- **Interactive 4-Line Wall Grid (`L1`–`L4`):** Highlights matching pegs in place and opens a one-handed peg drawer for stock adjustments and one-tap billing.
+### Billing, Dues, and Profit Tracking
+- **Staff vs Admin views:** Counter staff (`Executive`) can create bills and check stock without seeing purchase prices or margins. `Admin` gets full inventory editing, profit/margin reports, and user management.
+- **Checkout & dues:** Supports Cash, UPI, and Card, custom per-item prices, discounts, partial payments/customer dues, voiding bills (restores stock), and CSV export.
 
-### 2. Billing Counter, Dues & Profit Analytics
-- **Role-Based Access:** Staff (`Executive`) can bill customers and check stock without ever seeing wholesale buying costs or profit margins; `Admin` gets full inventory, margin analytics, and user management.
-- **Transactional Checkout:** Sequential bill numbering, `Cash` / `UPI` / `Card` payment modes, custom per-item pricing, discounts, and atomic stock deduction in PostgreSQL.
-- **Customer Dues & Sales Calendar:** Track partial payments/balances, settle dues, void bills with automatic stock restoration, and export bills to CSV.
-
-### 3. Flutter Mobile App (`mobile/`) + Automated CI
-- Built a thumb-friendly Flutter companion app supporting **Android APK** and **Flutter Web** (`/mobile`), synced with the same live API.
-- **GitHub Actions CI:** Every push to `codex/mobile-release` runs `flutter analyze`, `flutter test`, builds Android debug/release APKs and iOS Simulator `.app`, and boots an Android emulator to verify the APK installs and launches cleanly.
-- **In-App Update Checker:** Built-in **Check for updates** in **Settings** that checks GitHub Releases and links straight to the latest APK.
-
----
+### Flutter Mobile App (`mobile/`)
+- Companion Android app and `/mobile` web build backed by the same API routes.
+- Includes an update check in Settings that links to the latest GitHub Release APK.
+- GitHub Actions runs `flutter analyze`, `flutter test`, and builds the Android APKs.
 
 ## Tech Stack
 
 - **Web & API:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Drizzle ORM
-- **Mobile:** Flutter (Dart), Material 3, CustomPainter cutout icons
-- **Database:** PostgreSQL (Neon in production, `@electric-sql/pglite` fallback locally)
-- **Deployment & CI:** Vercel + GitHub Actions
-
----
+- **Mobile:** Flutter (Dart), Material 3
+- **Database:** PostgreSQL (Neon in production; falls back to `@electric-sql/pglite` locally)
+- **Hosting & CI:** Vercel, GitHub Actions
 
 ## Running Locally
 
-### Web POS
+### Web App
 ```bash
 npm install
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000). Locally, it falls back to embedded PostgreSQL (`@electric-sql/pglite`) automatically if `DATABASE_URL` is not set.
+Open http://localhost:3000. If `DATABASE_URL` is not set in `.env`, it automatically uses embedded PGlite in `./.pgdata` so you do not need a local Postgres server to test it.
 
-### Flutter Mobile App
+### Flutter App
 ```bash
 cd mobile
 flutter pub get
