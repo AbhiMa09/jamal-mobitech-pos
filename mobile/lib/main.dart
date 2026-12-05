@@ -18,7 +18,7 @@ const _panel = Color(0xffFFFFFF);
 const _border = Color(0xffDADCE0);
 const _muted = Color(0xff5F6368);
 const _gold = Color(0xff1A73E8);
-const appVersion = '1.2.1';
+const appVersion = '1.2.2';
 
 bool isNewerAppVersion(String latest, String current) {
   List<int> parse(String raw) {
