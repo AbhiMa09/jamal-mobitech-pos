@@ -45,7 +45,7 @@ void main() {
     final selected = tester.widget<Material>(
       find.byKey(const ValueKey('nav-Settings')),
     );
-    expect(selected.color, const Color(0xffffc20e));
+    expect(selected.color, const Color(0xff1a73e8));
     expect(find.text('0/40'), findsNothing);
     expect(find.text('0/60'), findsNothing);
     expect(find.text('0/100'), findsNothing);
@@ -349,7 +349,7 @@ void main() {
     await tester.pump();
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
     await tester.pumpAndSettle();
-    expect(find.text('4-Line Shop Rack Wall'), findsOneWidget);
+    expect(find.text('Shop Rack Wall (30 Blocks)'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'Note 12 Pro');
     await tester.pumpAndSettle();
     expect(find.text('Line 2 • Rack 1 (L2-R1)'), findsOneWidget);

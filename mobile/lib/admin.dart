@@ -421,8 +421,9 @@ class _AdminPageState extends State<AdminPage> {
             quantity < (product == null ? 0 : widget.reserved(product))) {
           return 'Stock must cover the quantity on the current bill.';
         }
-        if ((parseRupees(fields['Buying price (₹)']!) ?? 0) <= 0) {
-          return 'Enter a valid buying price above zero.';
+        if (fields['Buying price (₹)']!.isNotEmpty &&
+            (parseRupees(fields['Buying price (₹)']!) ?? -1) < 0) {
+          return 'Buying price cannot be negative.';
         }
         for (final label in [
           'No-warranty price override (optional)',
@@ -438,7 +439,7 @@ class _AdminPageState extends State<AdminPage> {
     );
     if (!mounted || result == null) return;
     final code = product?.code ?? result['Short code']!.toUpperCase();
-    final buy = parseRupees(result['Buying price (₹)']!)!;
+    final buy = parseRupees(result['Buying price (₹)']!) ?? 0;
     final api = store.liveApi;
     if (api != null) {
       if (product != null && product.serverId == null) return;

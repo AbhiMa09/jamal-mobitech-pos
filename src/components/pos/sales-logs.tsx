@@ -124,7 +124,7 @@ export function SalesLogs({ bills, settings, onRefresh }: SalesLogsProps) {
           <div className="rounded-md border">
             <Table>
               <TableHeader>
-                <TableRow className="bg-[#1F1F1F]">
+                <TableRow className="bg-[#F1F3F4]">
                   <TableHead>Bill #</TableHead>
                   <TableHead>Time</TableHead>
                   <TableHead>Billed By</TableHead>

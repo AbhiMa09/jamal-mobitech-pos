@@ -57,6 +57,8 @@ export function InventoryManager({
   const [code, setCode] = useState("");
   const [category, setCategory] = useState("");
   const [buyPrice, setBuyPrice] = useState("");
+  const [customNoWar, setCustomNoWar] = useState("");
+  const [customWar, setCustomWar] = useState("");
   const [stock, setStock] = useState("10");
   const [adding, setAdding] = useState(false);
 
@@ -92,15 +94,25 @@ export function InventoryManager({
     e.preventDefault();
     setAdding(true);
     try {
+      const autoCode =
+        code.trim() ||
+        name
+          .trim()
+          .toUpperCase()
+          .replace(/[^A-Z0-9]+/g, "-")
+          .replace(/^-|-$/g, "")
+          .slice(0, 12);
       const res = await fetch("/api/products", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name,
-          code,
+          code: autoCode,
           category,
-          buyPrice: Number(buyPrice),
+          buyPrice: buyPrice.trim() ? Number(buyPrice) : 0,
           stock: Number(stock),
+          customNoWarrantyPrice: customNoWar.trim() ? Number(customNoWar) : null,
+          customWarrantyPrice: customWar.trim() ? Number(customWar) : null,
         }),
       });
       const data = await res.json();
@@ -113,6 +125,8 @@ export function InventoryManager({
       setCode("");
       setCategory("");
       setBuyPrice("");
+      setCustomNoWar("");
+      setCustomWar("");
       setStock("10");
       await onRefresh();
     } catch {
@@ -224,13 +238,12 @@ export function InventoryManager({
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="addCode">Short Code</Label>
+              <Label htmlFor="addCode">Short Code (Optional)</Label>
               <Input
                 id="addCode"
-                placeholder="e.g. 310"
+                placeholder="Auto if blank"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                required
               />
             </div>
             <div className="space-y-1.5">
@@ -254,12 +267,35 @@ export function InventoryManager({
               <Input
                 id="addBuy"
                 type="number"
-                min="1"
+                min="0"
                 step="0.01"
-                placeholder="e.g. 150"
+                placeholder="0 (optional)"
                 value={buyPrice}
                 onChange={(e) => setBuyPrice(e.target.value)}
-                required
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="addNoWar">Sell No-War ({sym})</Label>
+              <Input
+                id="addNoWar"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="Auto (2×)"
+                value={customNoWar}
+                onChange={(e) => setCustomNoWar(e.target.value)}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="addWar">Sell Warranty ({sym})</Label>
+              <Input
+                id="addWar"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="Auto (3×)"
+                value={customWar}
+                onChange={(e) => setCustomWar(e.target.value)}
               />
             </div>
             <div className="space-y-1.5">
@@ -311,7 +347,7 @@ export function InventoryManager({
           <div className="rounded-md border">
             <Table>
               <TableHeader>
-                <TableRow className="bg-[#1F1F1F]">
+                <TableRow className="bg-[#F1F3F4]">
                   <TableHead>Code</TableHead>
                   <TableHead>Product Name</TableHead>
                   <TableHead>Category</TableHead>

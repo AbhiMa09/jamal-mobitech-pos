@@ -54,9 +54,9 @@ export function LoginScreen({ storeName, onSuccess }: LoginScreenProps) {
 
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-12">
-      <Card className="w-full max-w-md rounded-xl border-[#2A2A2A] bg-[#151515] text-white shadow-xl">
+      <Card className="w-full max-w-md rounded-xl border-[#DADCE0] bg-[#FFFFFF] text-[#1F1F1F] shadow-xl">
         <CardHeader className="space-y-2 text-center">
-          <div className="mx-auto flex size-12 items-center justify-center rounded-xl bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] text-[#0B0B0B] shadow-sm">
+          <div className="mx-auto flex size-12 items-center justify-center rounded-xl bg-gradient-to-b from-[#1557B0] to-[#1A73E8] text-[#F8F9FA] shadow-sm">
             <Store className="size-6" />
           </div>
           <CardTitle className="text-2xl font-bold tracking-tight">
@@ -101,7 +101,7 @@ export function LoginScreen({ storeName, onSuccess }: LoginScreenProps) {
 
             <Button
               type="submit"
-              className="min-h-11 w-full rounded-xl bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] font-bold text-[#0B0B0B] hover:brightness-105"
+              className="min-h-11 w-full rounded-xl bg-gradient-to-b from-[#1557B0] to-[#1A73E8] font-bold text-[#F8F9FA] hover:brightness-105"
               disabled={loading}
             >
               <Lock className="mr-2 size-4" />

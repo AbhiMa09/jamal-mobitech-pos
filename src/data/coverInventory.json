@@ -2927,20 +2927,12 @@
       "display_name": "Moto Edge 50 Fusion",
       "locations": [
         {
-          "rack_id": "L2-R1",
-          "line": 2,
-          "position": 1,
-          "cutout_tag": "random_unique",
-          "label_on_cover": "Moto Edge 50 Fusion",
-          "qty": 1
-        },
-        {
           "rack_id": "L4-R1",
           "line": 4,
           "position": 1,
           "cutout_tag": "left_2_camera",
-          "label_on_cover": "Moto Edge 50 Fusion",
-          "qty": 2
+          "label_on_cover": "Moto Edge 50 Fusion / Moto G85 / Moto G96",
+          "qty": 3
         }
       ]
     },
@@ -6308,12 +6300,12 @@
       "display_name": "Vivo X300 Pro",
       "locations": [
         {
-          "rack_id": "L4-R3",
+          "rack_id": "L4-R4",
           "line": 4,
-          "position": 3,
-          "cutout_tag": "left_4_circle",
+          "position": 4,
+          "cutout_tag": "center_4_circle",
           "label_on_cover": "Vivo X300 Pro",
-          "qty": 3
+          "qty": 4
         }
       ]
     },
@@ -7416,6 +7408,32 @@
           "cutout_tag": "left_3_asymmetric_flash",
           "label_on_cover": "Realme 3C",
           "qty": 1
+        }
+      ]
+    },
+    "moto g85": {
+      "display_name": "Moto G85",
+      "locations": [
+        {
+          "rack_id": "L4-R1",
+          "line": 4,
+          "position": 1,
+          "cutout_tag": "left_2_camera",
+          "label_on_cover": "Moto Edge 50 Fusion / Moto G85 / Moto G96",
+          "qty": 3
+        }
+      ]
+    },
+    "moto g96": {
+      "display_name": "Moto G96",
+      "locations": [
+        {
+          "rack_id": "L4-R1",
+          "line": 4,
+          "position": 1,
+          "cutout_tag": "left_2_camera",
+          "label_on_cover": "Moto Edge 50 Fusion / Moto G85 / Moto G96",
+          "qty": 3
         }
       ]
     }
@@ -8830,8 +8848,12 @@
         },
         {
           "model": "Moto Edge 50 Fusion",
-          "qty": 2,
-          "combined": []
+          "qty": 3,
+          "combined": [
+            "Moto Edge 50 Fusion",
+            "Moto G85",
+            "Moto G96"
+          ]
         },
         {
           "model": "Oppo A56",
@@ -9067,6 +9089,11 @@
         {
           "model": "Oppo Realme 11 Pro 5G",
           "qty": 1,
+          "combined": []
+        },
+        {
+          "model": "Vivo X300 Pro",
+          "qty": 4,
           "combined": []
         }
       ]

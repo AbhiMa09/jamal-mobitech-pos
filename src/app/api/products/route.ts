@@ -10,11 +10,11 @@ const createProductSchema = z.object({
   name: z.string().trim().min(1, "Product name is required"),
   code: z.string().trim().min(1, "Product code is required"),
   category: z.string().trim().min(1, "Category is required"),
-  buyPrice: z.coerce.number().positive("Buying price must be greater than 0"),
+  buyPrice: z.coerce.number().min(0, "Buying price cannot be negative").default(0),
   stock: z.coerce.number().int().min(0, "Stock cannot be negative").default(0),
   minStock: z.coerce.number().int().min(0).default(5),
-  customNoWarrantyPrice: z.coerce.number().positive().nullable().optional(),
-  customWarrantyPrice: z.coerce.number().positive().nullable().optional(),
+  customNoWarrantyPrice: z.coerce.number().min(0).nullable().optional(),
+  customWarrantyPrice: z.coerce.number().min(0).nullable().optional(),
 });
 
 export async function GET(request: Request) {

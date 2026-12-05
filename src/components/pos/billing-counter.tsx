@@ -535,10 +535,10 @@ export function BillingCounter({
     <div className="pb-32 sm:pb-24 lg:grid lg:grid-cols-[1fr_340px] lg:items-start lg:gap-5 lg:pb-6">
       <div className="min-w-0 space-y-3 overflow-x-clip">
         {/* Sticky Search & Category Chips */}
-        <div className="sticky top-[54px] z-30 -mx-3 space-y-2 bg-[#0B0B0B] px-3 py-2 sm:top-[58px] sm:mx-0 sm:px-0">
+        <div className="sticky top-[54px] z-30 -mx-3 space-y-2 bg-[#F8F9FA] px-3 py-2 sm:top-[58px] sm:mx-0 sm:px-0">
           <div className="flex items-center gap-2">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#A3A3A3]" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#5F6368]" />
               <Input
                 value={searchQuery}
                 onFocus={() => setSearchFocused(true)}
@@ -556,7 +556,7 @@ export function BillingCounter({
                 }}
                 aria-label="Search products or scan SKU"
                 placeholder="Search item, keyword, or scan SKU + Enter..."
-                className="h-10 rounded-[12px] border-[#2A2A2A] bg-[#1F1F1F] pl-9 pr-8 text-sm text-white placeholder:text-[#A3A3A3]"
+                className="h-10 rounded-[12px] border-[#DADCE0] bg-[#F1F3F4] pl-9 pr-8 text-sm text-[#1F1F1F] placeholder:text-[#5F6368]"
               />
               {searchQuery && (
                 <button
@@ -567,16 +567,16 @@ export function BillingCounter({
                     setSearchQuery("");
                     setSearchFocused(false);
                   }}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[#A3A3A3] hover:text-white"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[#5F6368] hover:text-[#1F1F1F]"
                 >
                   ✕
                 </button>
               )}
 
               {searchFocused && searchQuery.trim().length > 0 && (
-                <div className="absolute inset-x-0 top-11 z-50 max-h-80 overflow-y-auto rounded-[12px] border border-[#2A2A2A] bg-[#151515] p-1.5 shadow-2xl">
+                <div className="absolute inset-x-0 top-11 z-50 max-h-80 overflow-y-auto rounded-[12px] border border-[#DADCE0] bg-[#FFFFFF] p-1.5 shadow-2xl">
                   {searchSuggestions.length === 0 ? (
-                    <div className="px-3 py-3 text-xs text-[#A3A3A3]">
+                    <div className="px-3 py-3 text-xs text-[#5F6368]">
                       No matching item — tap{" "}
                       <button
                         type="button"
@@ -586,7 +586,7 @@ export function BillingCounter({
                           setCustomOpen(true);
                           setSearchFocused(false);
                         }}
-                        className="font-bold text-[#FFC20E] underline"
+                        className="font-bold text-[#1A73E8] underline"
                       >
                         + Custom
                       </button>{" "}
@@ -598,7 +598,7 @@ export function BillingCounter({
                       return (
                         <div
                           key={p.id}
-                          className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 hover:bg-[#1F1F1F] ${oos ? "opacity-45" : ""}`}
+                          className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 hover:bg-[#F1F3F4] ${oos ? "opacity-45" : ""}`}
                         >
                           <button
                             type="button"
@@ -611,19 +611,19 @@ export function BillingCounter({
                             className="min-w-0 flex-1 text-left"
                           >
                             <div className="flex items-center gap-1.5">
-                              <span className="rounded bg-[#1F1F1F] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#FFC20E]">
+                              <span className="rounded bg-[#F1F3F4] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#1A73E8]">
                                 #{p.code}
                               </span>
-                              <span className="truncate text-xs font-bold text-white">
+                              <span className="truncate text-xs font-bold text-[#1F1F1F]">
                                 {p.name}
                               </span>
                             </div>
                             {oos ? (
-                              <span className="text-[11px] font-semibold text-[#FF5A4E]">
+                              <span className="text-[11px] font-semibold text-[#C5221F]">
                                 Out of stock
                               </span>
                             ) : p.stock <= 3 ? (
-                              <span className="text-[11px] font-semibold text-[#FF5A4E]">
+                              <span className="text-[11px] font-semibold text-[#C5221F]">
                                 Only {p.stock} left
                               </span>
                             ) : null}
@@ -639,7 +639,7 @@ export function BillingCounter({
                                 setSearchQuery("");
                                 setSearchFocused(false);
                               }}
-                              className="rounded-md border border-[#FFC20E] px-2 py-1 text-[11px] font-bold text-white hover:bg-[#FFC20E]/15 disabled:pointer-events-none"
+                              className="rounded-md border border-[#1A73E8] px-2 py-1 text-[11px] font-bold text-white hover:bg-[#1A73E8]/15 disabled:pointer-events-none"
                             >
                               {formatINR(p.noWarrantyPrice, sym)}
                             </button>
@@ -652,7 +652,7 @@ export function BillingCounter({
                                 setSearchQuery("");
                                 setSearchFocused(false);
                               }}
-                              className="rounded-md bg-[#FFC20E] px-2 py-1 text-[11px] font-extrabold text-[#0B0B0B] hover:bg-[#FFD83A] disabled:pointer-events-none"
+                              className="rounded-md bg-[#1A73E8] px-2 py-1 text-[11px] font-extrabold text-[#F8F9FA] hover:bg-[#1557B0] disabled:pointer-events-none"
                             >
                               {formatINR(p.warrantyPrice, sym)}
                             </button>
@@ -667,7 +667,7 @@ export function BillingCounter({
             <button
               type="button"
               onClick={() => setCustomOpen(true)}
-              className="inline-flex h-10 shrink-0 items-center gap-1 rounded-[12px] border border-[#FFC20E] bg-[#1F1F1F] px-3 text-xs font-bold text-[#FFC20E] hover:bg-[#FFC20E] hover:text-[#0B0B0B]"
+              className="inline-flex h-10 shrink-0 items-center gap-1 rounded-[12px] border border-[#1A73E8] bg-[#F1F3F4] px-3 text-xs font-bold text-[#1A73E8] hover:bg-[#1A73E8] hover:text-[#F8F9FA]"
             >
               <Plus className="size-3.5" />
               <span>Custom</span>
@@ -679,8 +679,8 @@ export function BillingCounter({
                 title={showBuyPrice ? "Hide buying prices" : "Show buying prices"}
                 className={
                   showBuyPrice
-                    ? "flex size-10 shrink-0 items-center justify-center rounded-[12px] border border-[#FFC20E] bg-[#FFC20E] text-[#0B0B0B]"
-                    : "flex size-10 shrink-0 items-center justify-center rounded-[12px] border border-[#2A2A2A] bg-[#1F1F1F] text-[#A3A3A3] hover:text-white"
+                    ? "flex size-10 shrink-0 items-center justify-center rounded-[12px] border border-[#1A73E8] bg-[#1A73E8] text-white"
+                    : "flex size-10 shrink-0 items-center justify-center rounded-[12px] border border-[#DADCE0] bg-[#F1F3F4] text-[#5F6368] hover:text-[#1F1F1F]"
                 }
                 onClick={() => setShowBuyPrice((prev) => !prev)}
               >
@@ -702,8 +702,8 @@ export function BillingCounter({
                     onClick={() => setActiveCategory(id)}
                     className={
                       isActive
-                        ? "inline-flex h-8 shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#FFC20E] bg-[#FFC20E] px-3.5 text-xs font-bold tracking-wider text-[#0B0B0B] uppercase"
-                        : "inline-flex h-8 shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#2A2A2A] bg-[#1F1F1F] px-3.5 text-xs font-medium tracking-wider text-white uppercase hover:bg-[#2A2A2A]"
+                        ? "inline-flex h-8 shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#1A73E8] bg-[#1A73E8] px-3.5 text-xs font-bold tracking-wider text-[#F8F9FA] uppercase"
+                        : "inline-flex h-8 shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#DADCE0] bg-[#F1F3F4] px-3.5 text-xs font-medium tracking-wider text-[#1F1F1F] uppercase hover:bg-[#DADCE0]"
                     }
                   >
                     <Icon className="size-3.5 shrink-0" />
@@ -712,14 +712,14 @@ export function BillingCounter({
                 );
               })}
             </div>
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#0B0B0B] to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#F8F9FA] to-transparent" />
           </div>
         </div>
 
         {/* Product Grid */}
         {filteredProducts.length === 0 ? (
-          <Card className="border-dashed border-[#2A2A2A] bg-[#151515]">
-            <CardContent className="py-12 text-center text-sm text-[#A3A3A3]">
+          <Card className="border-dashed border-[#DADCE0] bg-[#FFFFFF]">
+            <CardContent className="py-12 text-center text-sm text-[#5F6368]">
               No matching product code or name found.
             </CardContent>
           </Card>
@@ -739,37 +739,37 @@ export function BillingCounter({
                   key={product.id}
                   className={
                     outOfStock
-                      ? "pos-card flex flex-col rounded-[12px] border border-[#2A2A2A] bg-[#151515] opacity-40 shadow-none"
+                      ? "pos-card flex flex-col rounded-[12px] border border-[#DADCE0] bg-[#FFFFFF] opacity-40 shadow-none"
                       : inCart
-                        ? "pos-card flex flex-col rounded-[12px] border border-[#FFC20E] bg-[#151515] ring-1 ring-[#FFC20E]/40"
-                        : "pos-card flex flex-col rounded-[12px] border border-[#2A2A2A] bg-[#151515]"
+                        ? "pos-card flex flex-col rounded-[12px] border border-[#1A73E8] bg-[#FFFFFF] ring-1 ring-[#1A73E8]/40"
+                        : "pos-card flex flex-col rounded-[12px] border border-[#DADCE0] bg-[#FFFFFF]"
                   }
                 >
                   <CardContent className="flex h-full flex-col p-2.5">
                     <div>
                       <div className="flex items-center justify-between gap-1.5">
-                        <span className="truncate rounded-md bg-[#1F1F1F] px-1.5 py-0.5 font-mono text-xs font-bold text-[#FFC20E]">
+                        <span className="truncate rounded-md bg-[#F1F3F4] px-1.5 py-0.5 font-mono text-xs font-bold text-[#1A73E8]">
                           #{product.code}
                         </span>
                         {outOfStock ? (
-                          <span className="shrink-0 text-xs font-semibold text-[#FF5A4E]">
+                          <span className="shrink-0 text-xs font-semibold text-[#C5221F]">
                             Out of stock
                           </span>
                         ) : lowStock ? (
-                          <span className="shrink-0 text-xs font-semibold text-[#FF5A4E]">
+                          <span className="shrink-0 text-xs font-semibold text-[#C5221F]">
                             Only {product.stock} left
                           </span>
                         ) : null}
                       </div>
 
-                      <h3 className="mt-1.5 line-clamp-2 min-h-[2.35rem] text-sm font-extrabold leading-tight text-white">
+                      <h3 className="mt-1.5 line-clamp-2 min-h-[2.35rem] text-sm font-extrabold leading-tight text-[#1F1F1F]">
                         {product.name}
                       </h3>
 
                       {user.role === "admin" &&
                         showBuyPrice &&
                         product.buyPrice !== undefined && (
-                          <p className="mt-1 text-xs font-medium text-[#A3A3A3]">
+                          <p className="mt-1 text-xs font-medium text-[#5F6368]">
                             Buy: {formatINR(product.buyPrice, sym)}
                           </p>
                         )}
@@ -777,43 +777,43 @@ export function BillingCounter({
 
                     <div className="mt-auto grid grid-cols-2 gap-1.5 pt-2">
                       {noWarQty > 0 ? (
-                        <div className="flex min-h-10 items-center justify-between rounded-lg border border-[#FFC20E] bg-[#1F1F1F] px-1 text-white">
+                        <div className="flex min-h-10 items-center justify-between rounded-lg border border-[#1A73E8] bg-[#F1F3F4] px-1 text-[#1F1F1F]">
                           <button
                             type="button"
                             aria-label={`Decrease ${product.name} no warranty`}
-                            className="flex size-7 items-center justify-center rounded-md hover:bg-[#2A2A2A]"
+                            className="flex size-7 items-center justify-center rounded-md hover:bg-[#DADCE0]"
                             onClick={() => updateQty(noWarKey, -1)}
                           >
-                            <Minus className="size-3.5 text-[#FFC20E]" />
+                            <Minus className="size-3.5 text-[#1A73E8]" />
                           </button>
                           <span className="text-sm font-bold">{noWarQty}</span>
                           <button
                             type="button"
                             aria-label={`Increase ${product.name} no warranty`}
-                            className="flex size-7 items-center justify-center rounded-md hover:bg-[#2A2A2A]"
+                            className="flex size-7 items-center justify-center rounded-md hover:bg-[#DADCE0]"
                             onClick={() => updateQty(noWarKey, 1)}
                           >
-                            <Plus className="size-3.5 text-[#FFC20E]" />
+                            <Plus className="size-3.5 text-[#1A73E8]" />
                           </button>
                         </div>
                       ) : (
                         <button
                           type="button"
                           disabled={outOfStock}
-                          className="flex min-h-10 flex-col items-center justify-center gap-0.5 rounded-lg border border-[#FFC20E] bg-transparent px-1 py-1 text-white hover:bg-[#FFC20E]/10 disabled:pointer-events-none"
+                          className="flex min-h-10 flex-col items-center justify-center gap-0.5 rounded-lg border border-[#1A73E8] bg-transparent px-1 py-1 text-[#1F1F1F] hover:bg-[#E8F0FE] disabled:pointer-events-none"
                           onClick={() => addToCart(product, false)}
                         >
-                          <span className="text-[11px] font-medium leading-none text-[#A3A3A3]">
+                          <span className="text-[11px] font-medium leading-none text-[#5F6368]">
                             No War.
                           </span>
-                          <span className="text-sm font-extrabold leading-tight text-white">
+                          <span className="text-sm font-extrabold leading-tight text-[#1F1F1F]">
                             {formatINR(product.noWarrantyPrice, sym)}
                           </span>
                         </button>
                       )}
 
                       {warQty > 0 ? (
-                        <div className="flex min-h-10 items-center justify-between rounded-lg bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] px-1 text-[#0B0B0B]">
+                        <div className="flex min-h-10 items-center justify-between rounded-lg bg-gradient-to-b from-[#1557B0] to-[#1A73E8] px-1 text-[#F8F9FA]">
                           <button
                             type="button"
                             aria-label={`Decrease ${product.name} with warranty`}
@@ -836,10 +836,10 @@ export function BillingCounter({
                         <button
                           type="button"
                           disabled={outOfStock}
-                          className="flex min-h-10 flex-col items-center justify-center gap-0.5 rounded-lg bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] px-1 py-1 text-[#0B0B0B] hover:brightness-105 disabled:pointer-events-none"
+                          className="flex min-h-10 flex-col items-center justify-center gap-0.5 rounded-lg bg-gradient-to-b from-[#1557B0] to-[#1A73E8] px-1 py-1 text-[#F8F9FA] hover:brightness-105 disabled:pointer-events-none"
                           onClick={() => addToCart(product, true)}
                         >
-                          <span className="flex items-center gap-0.5 text-[11px] font-semibold leading-none text-[#0B0B0B]/85">
+                          <span className="flex items-center gap-0.5 text-[11px] font-semibold leading-none text-[#F8F9FA]/85">
                             <Shield className="size-2.5" /> Warranty
                           </span>
                           <span className="text-sm font-extrabold leading-tight">
@@ -857,31 +857,31 @@ export function BillingCounter({
       </div>
 
       {/* Desktop Right-Side Cart Panel */}
-      <aside className="sticky top-18 hidden rounded-[12px] border border-[#2A2A2A] bg-[#151515] p-4 text-white lg:block">
-        <div className="flex items-center justify-between border-b border-[#2A2A2A] pb-3">
+      <aside className="sticky top-18 hidden rounded-[12px] border border-[#DADCE0] bg-[#FFFFFF] p-4 text-[#1F1F1F] lg:block">
+        <div className="flex items-center justify-between border-b border-[#DADCE0] pb-3">
           <div className="flex items-center gap-2">
-            <ShoppingCart className="size-4 text-[#FFC20E]" />
-            <h2 className="text-sm font-extrabold text-white">Active Bill</h2>
+            <ShoppingCart className="size-4 text-[#1A73E8]" />
+            <h2 className="text-sm font-extrabold text-[#1F1F1F]">Active Bill</h2>
           </div>
-          <span className="text-xs font-medium text-[#A3A3A3]">
+          <span className="text-xs font-medium text-[#5F6368]">
             {cartItemCount} {cartItemCount === 1 ? "item" : "items"}
           </span>
         </div>
 
         {cart.length === 0 ? (
-          <div className="py-10 text-center text-xs text-[#A3A3A3]">
+          <div className="py-10 text-center text-xs text-[#5F6368]">
             Tap any product to add it to the bill, or scan a SKU and press Enter.
           </div>
         ) : (
           <div className="mt-3 space-y-3">
-            <div className="max-h-64 divide-y divide-[#2A2A2A] overflow-y-auto pr-1">
+            <div className="max-h-64 divide-y divide-[#DADCE0] overflow-y-auto pr-1">
               {cart.map((line) => (
                 <div key={line.key} className="flex items-center justify-between gap-2 py-2">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-bold text-white">
+                    <p className="truncate text-xs font-bold text-[#1F1F1F]">
                       {line.name}
                     </p>
-                    <p className="text-xs text-[#A3A3A3]">
+                    <p className="text-xs text-[#5F6368]">
                       {line.warranty ? "With Warranty" : "No Warranty"} ·{" "}
                       {formatINR(line.unitSell, sym)}
                     </p>
@@ -891,7 +891,7 @@ export function BillingCounter({
                       type="button"
                       size="icon"
                       variant="outline"
-                      className="size-6 border-[#2A2A2A] bg-[#1F1F1F] text-white hover:bg-[#2A2A2A]"
+                      className="size-6 border-[#DADCE0] bg-[#F1F3F4] text-[#1F1F1F] hover:bg-[#DADCE0]"
                       onClick={() => updateQty(line.key, -1)}
                     >
                       <Minus className="size-3" />
@@ -903,7 +903,7 @@ export function BillingCounter({
                       type="button"
                       size="icon"
                       variant="outline"
-                      className="size-6 border-[#2A2A2A] bg-[#1F1F1F] text-white hover:bg-[#2A2A2A]"
+                      className="size-6 border-[#DADCE0] bg-[#F1F3F4] text-[#1F1F1F] hover:bg-[#DADCE0]"
                       onClick={() => updateQty(line.key, 1)}
                     >
                       <Plus className="size-3" />
@@ -913,20 +913,20 @@ export function BillingCounter({
               ))}
             </div>
 
-            <Separator className="bg-[#2A2A2A]" />
+            <Separator className="bg-[#DADCE0]" />
 
             <div className="grid grid-cols-2 gap-2">
               <Input
                 placeholder="Customer name (optional)"
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
-                className="h-9 border-[#2A2A2A] bg-[#1F1F1F] text-xs text-white placeholder:text-[#A3A3A3]"
+                className="h-9 border-[#DADCE0] bg-[#F1F3F4] text-xs text-[#1F1F1F] placeholder:text-[#5F6368]"
               />
               <Input
                 placeholder="Phone (optional)"
                 value={customerPhone}
                 onChange={(e) => setCustomerPhone(e.target.value)}
-                className="h-9 border-[#2A2A2A] bg-[#1F1F1F] text-xs text-white placeholder:text-[#A3A3A3]"
+                className="h-9 border-[#DADCE0] bg-[#F1F3F4] text-xs text-[#1F1F1F] placeholder:text-[#5F6368]"
               />
             </div>
 
@@ -937,7 +937,7 @@ export function BillingCounter({
                   setPaymentMethod(val as "cash" | "upi" | "card")
                 }
               >
-                <SelectTrigger className="h-9 border-[#2A2A2A] bg-[#1F1F1F] text-xs text-white">
+                <SelectTrigger className="h-9 border-[#DADCE0] bg-[#F1F3F4] text-xs text-[#1F1F1F]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -952,13 +952,13 @@ export function BillingCounter({
                 placeholder={`Discount (${sym})`}
                 value={discountInput}
                 onChange={(e) => setDiscountInput(e.target.value)}
-                className="h-9 border-[#2A2A2A] bg-[#1F1F1F] text-xs text-white placeholder:text-[#A3A3A3]"
+                className="h-9 border-[#DADCE0] bg-[#F1F3F4] text-xs text-[#1F1F1F] placeholder:text-[#5F6368]"
               />
             </div>
 
-            <div className="flex items-center justify-between text-sm font-bold text-white">
+            <div className="flex items-center justify-between text-sm font-bold text-[#1F1F1F]">
               <span>Grand Total</span>
-              <span className="text-base font-extrabold text-[#FFC20E]">
+              <span className="text-base font-extrabold text-[#1A73E8]">
                 {formatINR(cartGrandTotal, sym)}
               </span>
             </div>
@@ -968,7 +968,7 @@ export function BillingCounter({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="flex-1 border-[#2A2A2A] bg-[#1F1F1F] text-xs text-white hover:bg-[#2A2A2A]"
+                className="flex-1 border-[#DADCE0] bg-[#F1F3F4] text-xs text-[#1F1F1F] hover:bg-[#DADCE0]"
                 onClick={() => setCartOpen(true)}
               >
                 Details &amp; Date
@@ -976,7 +976,7 @@ export function BillingCounter({
               <Button
                 type="button"
                 size="sm"
-                className="flex-1 bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] text-xs font-extrabold text-[#0B0B0B] hover:brightness-105"
+                className="flex-1 bg-gradient-to-b from-[#1557B0] to-[#1A73E8] text-xs font-extrabold text-[#F8F9FA] hover:brightness-105"
                 disabled={submitting}
                 onClick={completeSale}
               >
@@ -989,15 +989,15 @@ export function BillingCounter({
       </aside>
 
       {/* Mobile / Tablet Solid Bottom Bar + Floating Cart Pill */}
-      <div className="fixed inset-x-0 bottom-[3.75rem] z-40 border-t border-[#2A2A2A] bg-[#0B0B0B] px-3 py-2 sm:bottom-0 lg:hidden">
+      <div className="fixed inset-x-0 bottom-[3.75rem] z-40 border-t border-[#DADCE0] bg-[#F8F9FA] px-3 py-2 sm:bottom-0 lg:hidden">
         <div className="mx-auto flex max-w-xl items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => setCartOpen(true)}
             className={
               cartItemCount > 0
-                ? "flex min-w-0 flex-1 items-center justify-between gap-2 rounded-full bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] px-3.5 py-2 text-left text-[#0B0B0B]"
-                : "flex min-w-0 flex-1 items-center gap-2 rounded-full bg-[#151515] px-3.5 py-2 text-left"
+                ? "flex min-w-0 flex-1 items-center justify-between gap-2 rounded-full bg-gradient-to-b from-[#1557B0] to-[#1A73E8] px-3.5 py-2 text-left text-[#F8F9FA]"
+                : "flex min-w-0 flex-1 items-center gap-2 rounded-full bg-[#FFFFFF] px-3.5 py-2 text-left"
             }
           >
             {cartItemCount > 0 ? (
@@ -1006,10 +1006,10 @@ export function BillingCounter({
                   {cartItemCount} {cartItemCount === 1 ? "item" : "items"} ·{" "}
                   {formatINR(cartGrandTotal, sym)}
                 </span>
-                <ArrowRight className="size-4 shrink-0 text-[#0B0B0B]" />
+                <ArrowRight className="size-4 shrink-0 text-[#F8F9FA]" />
               </>
             ) : (
-              <span className="truncate text-xs font-medium text-[#A3A3A3]">
+              <span className="truncate text-xs font-medium text-[#5F6368]">
                 Tap a product to start bill
               </span>
             )}
@@ -1019,8 +1019,8 @@ export function BillingCounter({
             type="button"
             className={
               cartItemCount > 0
-                ? "inline-flex h-9 shrink-0 items-center rounded-full bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] px-4 text-xs font-extrabold text-[#0B0B0B] hover:brightness-105"
-                : "inline-flex h-9 shrink-0 items-center rounded-full bg-[#1F1F1F] px-4 text-xs font-medium text-[#A3A3A3]"
+                ? "inline-flex h-9 shrink-0 items-center rounded-full bg-gradient-to-b from-[#1557B0] to-[#1A73E8] px-4 text-xs font-extrabold text-[#F8F9FA] hover:brightness-105"
+                : "inline-flex h-9 shrink-0 items-center rounded-full bg-[#F1F3F4] px-4 text-xs font-medium text-[#5F6368]"
             }
             disabled={submitting || cart.length === 0}
             onClick={completeSale}
@@ -1035,23 +1035,23 @@ export function BillingCounter({
       <Dialog open={cartOpen} onOpenChange={setCartOpen}>
         <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 text-white">
-              <Receipt className="size-5 text-[#FFC20E]" />
+            <DialogTitle className="flex items-center gap-2 text-[#1F1F1F]">
+              <Receipt className="size-5 text-[#1A73E8]" />
               Active Customer Bill
             </DialogTitle>
-            <DialogDescription className="text-[#A3A3A3]">
+            <DialogDescription className="text-[#5F6368]">
               Adjust quantities, payment method, or optional customer info before
               registering.
             </DialogDescription>
           </DialogHeader>
 
           {cart.length === 0 ? (
-            <p className="py-6 text-center text-sm text-[#A3A3A3]">
+            <p className="py-6 text-center text-sm text-[#5F6368]">
               No items in bill yet.
             </p>
           ) : (
             <div className="space-y-4">
-              <div className="divide-y divide-[#2A2A2A] rounded-lg border border-[#2A2A2A] bg-[#0B0B0B] px-3">
+              <div className="divide-y divide-[#DADCE0] rounded-lg border border-[#DADCE0] bg-[#F8F9FA] px-3">
                 {cart.map((line) => (
                   <div
                     key={line.key}
@@ -1059,14 +1059,14 @@ export function BillingCounter({
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
-                        <span className="truncate font-semibold text-white">
+                        <span className="truncate font-semibold text-[#1F1F1F]">
                           {line.name}
                         </span>
-                        <Badge variant="secondary" className="bg-[#1F1F1F] font-mono text-xs text-[#FFC20E]">
+                        <Badge variant="secondary" className="bg-[#F1F3F4] font-mono text-xs text-[#1A73E8]">
                           #{line.code}
                         </Badge>
                       </div>
-                      <p className="text-xs text-[#A3A3A3]">
+                      <p className="text-xs text-[#5F6368]">
                         {line.warranty ? "With Warranty" : "No Warranty"} •{" "}
                         {formatINR(line.unitSell, sym)} each
                       </p>
@@ -1077,24 +1077,24 @@ export function BillingCounter({
                         type="button"
                         size="icon"
                         variant="outline"
-                        className="size-7 border-[#2A2A2A] bg-[#1F1F1F] text-white"
+                        className="size-7 border-[#DADCE0] bg-[#F1F3F4] text-[#1F1F1F]"
                         onClick={() => updateQty(line.key, -1)}
                       >
                         <Minus className="size-3" />
                       </Button>
-                      <span className="w-6 text-center text-sm font-semibold text-white">
+                      <span className="w-6 text-center text-sm font-semibold text-[#1F1F1F]">
                         {line.quantity}
                       </span>
                       <Button
                         type="button"
                         size="icon"
                         variant="outline"
-                        className="size-7 border-[#2A2A2A] bg-[#1F1F1F] text-white"
+                        className="size-7 border-[#DADCE0] bg-[#F1F3F4] text-[#1F1F1F]"
                         onClick={() => updateQty(line.key, 1)}
                       >
                         <Plus className="size-3" />
                       </Button>
-                      <span className="ml-2 min-w-14 text-right text-sm font-bold text-[#FFC20E]">
+                      <span className="ml-2 min-w-14 text-right text-sm font-bold text-[#1A73E8]">
                         {formatINR(line.unitSell * line.quantity, sym)}
                       </span>
                     </div>
@@ -1102,9 +1102,9 @@ export function BillingCounter({
                 ))}
               </div>
 
-              <div className="rounded-xl border border-[#2A2A2A] bg-[#0B0B0B] p-3">
+              <div className="rounded-xl border border-[#DADCE0] bg-[#F8F9FA] p-3">
                 <div className="mb-2.5">
-                  <p className="text-sm font-semibold text-white">Customer Details (Optional)</p>
+                  <p className="text-sm font-semibold text-[#1F1F1F]">Customer Details (Optional)</p>
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
@@ -1364,7 +1364,7 @@ export function BillingCounter({
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Plus className="size-5 text-[#FFC20E]" />
+              <Plus className="size-5 text-[#1A73E8]" />
               Add Custom Item to Bill
             </DialogTitle>
             <DialogDescription>
@@ -1387,23 +1387,23 @@ export function BillingCounter({
                 required
               />
               {selectedCatalogProduct && (
-                <div className="flex items-center justify-between rounded-lg border border-[#FFC20E]/50 bg-[#1F1F1F] px-2.5 py-1.5 text-xs">
-                  <span className="truncate text-[#FFC20E]">
+                <div className="flex items-center justify-between rounded-lg border border-[#1A73E8]/50 bg-[#F1F3F4] px-2.5 py-1.5 text-xs">
+                  <span className="truncate text-[#1A73E8]">
                     Linked to stock: <strong>#{selectedCatalogProduct.code}</strong>{" "}
                     (stock &amp; real cost auto-updated)
                   </span>
                   <button
                     type="button"
                     onClick={() => setSelectedCatalogProduct(null)}
-                    className="ml-2 shrink-0 text-[#A3A3A3] hover:text-white"
+                    className="ml-2 shrink-0 text-[#5F6368] hover:text-[#1F1F1F]"
                   >
                     ✕
                   </button>
                 </div>
               )}
               {!selectedCatalogProduct && customSuggestions.length > 0 && (
-                <div className="rounded-lg border border-[#2A2A2A] bg-[#0B0B0B] p-1.5">
-                  <p className="px-1.5 pb-1 text-[11px] font-semibold text-[#A3A3A3]">
+                <div className="rounded-lg border border-[#DADCE0] bg-[#F8F9FA] p-1.5">
+                  <p className="px-1.5 pb-1 text-[11px] font-semibold text-[#5F6368]">
                     In catalog — tap to sell at a custom/bargained price:
                   </p>
                   {customSuggestions.map((p) => (
@@ -1429,13 +1429,13 @@ export function BillingCounter({
                           setCustomBuyPrice("");
                         }
                       }}
-                      className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-xs hover:bg-[#1F1F1F]"
+                      className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-xs hover:bg-[#F1F3F4]"
                     >
-                      <span className="truncate font-semibold text-white">
-                        <span className="mr-1.5 font-mono text-[#FFC20E]">#{p.code}</span>
+                      <span className="truncate font-semibold text-[#1F1F1F]">
+                        <span className="mr-1.5 font-mono text-[#1A73E8]">#{p.code}</span>
                         {p.name}
                       </span>
-                      <span className="shrink-0 font-bold text-[#FFC20E]">
+                      <span className="shrink-0 font-bold text-[#1A73E8]">
                         {formatINR(p.noWarrantyPrice, sym)}
                       </span>
                     </button>
@@ -1491,8 +1491,8 @@ export function BillingCounter({
                 onClick={() => setCustomWarranty(false)}
                 className={
                   !customWarranty
-                    ? "h-10 rounded-lg border border-[#FFC20E] bg-[#FFC20E] text-xs font-extrabold text-[#0B0B0B]"
-                    : "h-10 rounded-lg border border-[#2A2A2A] bg-[#1F1F1F] text-xs font-medium text-white"
+                    ? "h-10 rounded-lg border border-[#1A73E8] bg-[#1A73E8] text-xs font-extrabold text-[#F8F9FA]"
+                    : "h-10 rounded-lg border border-[#DADCE0] bg-[#F1F3F4] text-xs font-medium text-[#1F1F1F]"
                 }
               >
                 No Warranty
@@ -1502,8 +1502,8 @@ export function BillingCounter({
                 onClick={() => setCustomWarranty(true)}
                 className={
                   customWarranty
-                    ? "h-10 rounded-lg border border-[#FFC20E] bg-[#FFC20E] text-xs font-extrabold text-[#0B0B0B]"
-                    : "h-10 rounded-lg border border-[#2A2A2A] bg-[#1F1F1F] text-xs font-medium text-white"
+                    ? "h-10 rounded-lg border border-[#1A73E8] bg-[#1A73E8] text-xs font-extrabold text-[#F8F9FA]"
+                    : "h-10 rounded-lg border border-[#DADCE0] bg-[#F1F3F4] text-xs font-medium text-[#1F1F1F]"
                 }
               >
                 With Warranty
@@ -1541,7 +1541,7 @@ export function BillingCounter({
               <Button
                 type="submit"
                 disabled={submitting}
-                className="bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] font-extrabold text-[#0B0B0B]"
+                className="bg-gradient-to-b from-[#1557B0] to-[#1A73E8] font-extrabold text-[#F8F9FA]"
               >
                 <CheckCircle2 className="mr-1.5 size-4" />
                 {submitting ? "Saving..." : "Register Bill Now"}
@@ -1581,7 +1581,7 @@ export function BillingCounter({
                 Pay half
               </Button>
             </div>
-            <p className="text-xs text-[#A3A3A3]">{paymentInvalid
+            <p className="text-xs text-[#5F6368]">{paymentInvalid
               ? "Enter a valid amount up to the bill total."
               : amountInput.trim() ? `Balance due: ${formatINR(Math.round((paymentTotal - Number(amountInput)) * 100) / 100, sym)}` : "Leave blank for full payment."}</p>
           </div>
@@ -1594,7 +1594,7 @@ export function BillingCounter({
                 setPaymentMethod("cash");
                 if (lines) await submitLines(lines, "cash");
               }}
-              className="h-12 justify-between bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] px-4 text-sm font-extrabold text-[#0B0B0B]"
+              className="h-12 justify-between bg-gradient-to-b from-[#1557B0] to-[#1A73E8] px-4 text-sm font-extrabold text-[#F8F9FA]"
             >
               <span>Offline (Cash)</span>
               <span>💵</span>
@@ -1608,7 +1608,7 @@ export function BillingCounter({
                 setPaymentMethod("upi");
                 if (lines) await submitLines(lines, "upi");
               }}
-              className="h-12 justify-between border-[#FFC20E] px-4 text-sm font-bold text-white hover:bg-[#FFC20E]/15"
+              className="h-12 justify-between border-[#1A73E8] px-4 text-sm font-bold text-white hover:bg-[#1A73E8]/15"
             >
               <span>Online (UPI / QR)</span>
               <span>📱</span>
@@ -1622,7 +1622,7 @@ export function BillingCounter({
                 setPaymentMethod("card");
                 if (lines) await submitLines(lines, "card");
               }}
-              className="h-11 justify-between border-[#2A2A2A] px-4 text-xs font-semibold text-[#A3A3A3] hover:text-white"
+              className="h-11 justify-between border-[#DADCE0] px-4 text-xs font-semibold text-[#5F6368] hover:text-[#1F1F1F]"
             >
               <span>Online (Card)</span>
               <span>💳</span>

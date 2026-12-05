@@ -174,7 +174,7 @@ export function PosApp({
   return (
     <div className="flex min-h-screen flex-col">
       {/* Sticky Header */}
-      <header className="sticky top-0 z-50 border-b-2 border-[#FFC20E] bg-[#0B0B0B] text-white shadow-md">
+      <header className="sticky top-0 z-50 border-b-2 border-[#1A73E8] bg-[#F8F9FA] text-[#1F1F1F] shadow-md">
         <div className="mx-auto flex h-13 max-w-7xl items-center justify-between gap-2 px-3 sm:h-14 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
             {/* Mobitech Phone + Gear + M Logo Mark */}
@@ -187,14 +187,14 @@ export function PosApp({
               className="size-7 shrink-0"
               aria-hidden="true"
             >
-              <rect x="6" y="2" width="20" height="28" rx="4" stroke="#FFC20E" strokeWidth="2.2" />
-              <line x1="12" y1="26" x2="20" y2="26" stroke="#FFC20E" strokeWidth="2" strokeLinecap="round" />
+              <rect x="6" y="2" width="20" height="28" rx="4" stroke="#1A73E8" strokeWidth="2.2" />
+              <line x1="12" y1="26" x2="20" y2="26" stroke="#1A73E8" strokeWidth="2" strokeLinecap="round" />
               <circle cx="16" cy="14" r="5" stroke="#FFFFFF" strokeWidth="1.8" strokeDasharray="2.5 1.8" />
-              <path d="M12.5 17V11.5L16 14.5L19.5 11.5V17" stroke="#FFC20E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M12.5 17V11.5L16 14.5L19.5 11.5V17" stroke="#1A73E8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <h1 className="truncate text-base font-extrabold tracking-wider uppercase sm:text-lg">
-              <span className="text-white">MOBI</span>
-              <span className="text-[#FFC20E]">TECH</span>
+              <span className="text-[#1F1F1F]">MOBI</span>
+              <span className="text-[#1A73E8]">TECH</span>
             </h1>
           </div>
 
@@ -203,14 +203,14 @@ export function PosApp({
               <Badge
                 className={
                   user.role === "admin"
-                    ? "bg-[#FFC20E] px-2 py-0.5 text-xs font-bold text-[#0B0B0B] hover:bg-[#FFC20E]"
-                    : "border border-[#2A2A2A] bg-[#1F1F1F] px-2 py-0.5 text-xs text-white hover:bg-[#1F1F1F]"
+                    ? "bg-[#1A73E8] px-2 py-0.5 text-xs font-bold text-[#F8F9FA] hover:bg-[#1A73E8]"
+                    : "border border-[#DADCE0] bg-[#F1F3F4] px-2 py-0.5 text-xs text-[#1F1F1F] hover:bg-[#F1F3F4]"
                 }
               >
                 {user.role === "admin" ? (
                   <Crown className="mr-1 size-3" />
                 ) : (
-                  <UserCheck className="mr-1 size-3 text-[#FFC20E]" />
+                  <UserCheck className="mr-1 size-3 text-[#1A73E8]" />
                 )}
                 {user.displayName}
               </Badge>
@@ -219,7 +219,7 @@ export function PosApp({
                 size="sm"
                 variant="secondary"
                 aria-label="Logout"
-                className="h-8 rounded-lg border border-[#2A2A2A] bg-[#1F1F1F] px-2.5 text-xs text-white hover:bg-[#2A2A2A] sm:h-9 sm:px-3"
+                className="h-8 rounded-lg border border-[#DADCE0] bg-[#F1F3F4] px-2.5 text-xs text-[#1F1F1F] hover:bg-[#DADCE0] sm:h-9 sm:px-3"
                 onClick={handleLogout}
               >
                 <LogOut className="size-3.5 sm:mr-1" />
@@ -268,10 +268,10 @@ export function PosApp({
             className="space-y-3 sm:space-y-4"
           >
             <div className="flex items-center justify-start overflow-x-auto no-scrollbar">
-              <TabsList className="pos-tabs-list inline-flex h-auto w-auto max-w-full items-center gap-1.5 rounded-xl border border-[#2A2A2A] bg-[#151515] p-1.5 shadow-sm">
+              <TabsList className="pos-tabs-list inline-flex h-auto w-auto max-w-full items-center gap-1.5 rounded-xl border border-[#DADCE0] bg-[#FFFFFF] p-1.5 shadow-sm">
                 <TabsTrigger
                   value="billing"
-                  className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
+                  className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#5F6368] transition-all hover:bg-[#F1F3F4] hover:text-white data-active:bg-[#1A73E8] data-active:text-[#F8F9FA] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#1A73E8] data-[state=active]:text-[#F8F9FA] sm:text-sm"
                 >
                   <ShoppingBag className="size-4 shrink-0" />
                   <span className="lg:hidden">Billing</span>
@@ -281,7 +281,7 @@ export function PosApp({
                   <>
                     <TabsTrigger
                       value="admin"
-                      className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
+                      className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#5F6368] transition-all hover:bg-[#F1F3F4] hover:text-white data-active:bg-[#1A73E8] data-active:text-[#F8F9FA] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#1A73E8] data-[state=active]:text-[#F8F9FA] sm:text-sm"
                     >
                       <BarChart3 className="size-4 shrink-0" />
                       <span className="lg:hidden">Stats</span>
@@ -289,7 +289,7 @@ export function PosApp({
                     </TabsTrigger>
                     <TabsTrigger
                       value="stock"
-                      className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
+                      className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#5F6368] transition-all hover:bg-[#F1F3F4] hover:text-white data-active:bg-[#1A73E8] data-active:text-[#F8F9FA] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#1A73E8] data-[state=active]:text-[#F8F9FA] sm:text-sm"
                     >
                       <Boxes className="size-4 shrink-0" />
                       <span className="lg:hidden">Stock</span>
@@ -297,7 +297,7 @@ export function PosApp({
                     </TabsTrigger>
                     <TabsTrigger
                       value="logs"
-                      className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
+                      className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#5F6368] transition-all hover:bg-[#F1F3F4] hover:text-white data-active:bg-[#1A73E8] data-active:text-[#F8F9FA] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#1A73E8] data-[state=active]:text-[#F8F9FA] sm:text-sm"
                     >
                       <ReceiptText className="size-4 shrink-0" />
                       <span className="lg:hidden">Logs</span>
@@ -305,7 +305,7 @@ export function PosApp({
                     </TabsTrigger>
                     <TabsTrigger
                       value="settings"
-                      className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
+                      className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#5F6368] transition-all hover:bg-[#F1F3F4] hover:text-white data-active:bg-[#1A73E8] data-active:text-[#F8F9FA] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#1A73E8] data-[state=active]:text-[#F8F9FA] sm:text-sm"
                     >
                       <Settings className="size-4 shrink-0" />
                       <span className="lg:hidden">Settings</span>
@@ -315,7 +315,7 @@ export function PosApp({
                 )}
                 <TabsTrigger
                   value="covers"
-                  className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
+                  className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#5F6368] transition-all hover:bg-[#F1F3F4] hover:text-white data-active:bg-[#1A73E8] data-active:text-[#F8F9FA] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#1A73E8] data-[state=active]:text-[#F8F9FA] sm:text-sm"
                 >
                   <ScanLine className="size-4 shrink-0" />
                   <span className="lg:hidden">Covers</span>
@@ -323,7 +323,7 @@ export function PosApp({
                 </TabsTrigger>
                 <TabsTrigger
                   value="dues"
-                  className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
+                  className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#5F6368] transition-all hover:bg-[#F1F3F4] hover:text-white data-active:bg-[#1A73E8] data-active:text-[#F8F9FA] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#1A73E8] data-[state=active]:text-[#F8F9FA] sm:text-sm"
                 >
                   <Wallet className="size-4 shrink-0" />
                   <span className="lg:hidden">Due</span>

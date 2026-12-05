@@ -12,6 +12,7 @@ export interface RackEntry {
   position: number;
   cutout_tag: string;
   cutout_desc: string;
+  col_span?: 1 | 2;
   items: CoverModelItem[];
 }
 
@@ -308,4 +309,64 @@ export function exportInventoryToCsv(schema: CoverInventorySchema): string {
     }
   }
   return rows.join("\n");
+}
+
+export function addRackBlock(
+  schema: CoverInventorySchema,
+  params: {
+    rackId: string;
+    cutoutTag: string;
+    cutoutDesc?: string;
+    colSpan?: 1 | 2;
+    line?: number;
+  }
+): CoverInventorySchema {
+  const cleanId = params.rackId.trim().toUpperCase();
+  if (!cleanId || schema.racks.some((r) => r.rack_id.toUpperCase() === cleanId)) {
+    return schema;
+  }
+  const lineNum = params.line ?? 4;
+  const lineRacks = schema.racks.filter((r) => r.line === lineNum);
+  const nextRack: RackEntry = {
+    rack_id: cleanId,
+    line: lineNum,
+    position: lineRacks.length + 1,
+    cutout_tag: params.cutoutTag,
+    cutout_desc: params.cutoutDesc || params.cutoutTag,
+    col_span: params.colSpan ?? 1,
+    items: [],
+  };
+  const racks = [...schema.racks, nextRack];
+  return {
+    ...schema,
+    total_racks: racks.length,
+    racks,
+  };
+}
+
+export function reorderRackBlocks(
+  schema: CoverInventorySchema,
+  fromRackId: string,
+  toRackId: string
+): CoverInventorySchema {
+  if (fromRackId === toRackId) return schema;
+  const racks = [...schema.racks];
+  const fromIdx = racks.findIndex((r) => r.rack_id === fromRackId);
+  const toIdx = racks.findIndex((r) => r.rack_id === toRackId);
+  if (fromIdx < 0 || toIdx < 0) return schema;
+  const [moved] = racks.splice(fromIdx, 1);
+  racks.splice(toIdx, 0, moved);
+  return { ...schema, racks };
+}
+
+export function toggleRackBlockSpan(
+  schema: CoverInventorySchema,
+  rackId: string
+): CoverInventorySchema {
+  return {
+    ...schema,
+    racks: schema.racks.map((r) =>
+      r.rack_id === rackId ? { ...r, col_span: r.col_span === 2 ? 1 : 2 } : r
+    ),
+  };
 }

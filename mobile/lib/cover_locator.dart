@@ -49,6 +49,7 @@ class CoverRack {
     required this.cutoutTag,
     required this.cutoutDesc,
     required this.items,
+    this.colSpan = 1,
   });
   final String rackId;
   final int line;
@@ -56,6 +57,7 @@ class CoverRack {
   final String cutoutTag;
   final String cutoutDesc;
   final List<CoverRackItem> items;
+  int colSpan;
 
   int get totalUnits => items.fold(0, (sum, i) => sum + i.qty);
 
@@ -104,18 +106,18 @@ class _CutoutPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    final bodyPaint = Paint()..color = const Color(0xff0f0f11);
+    final bodyPaint = Paint()..color = const Color(0xffF1F3F4);
     final bodyBorder = Paint()
-      ..color = const Color(0xff52525b)
+      ..color = const Color(0xff9AA0A6)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
-    final islandPaint = Paint()..color = const Color(0xff1f1f24);
+    final islandPaint = Paint()..color = const Color(0xffE8EAED);
     final cutoutStroke = Paint()
       ..color = _gold
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.4;
     final lensPaint = Paint()..color = _gold;
-    final flashPaint = Paint()..color = Colors.white;
+    final flashPaint = Paint()..color = const Color(0xff1F1F1F);
 
     final bodyRect = RRect.fromRectAndRadius(
       Rect.fromLTWH(w * 0.08, h * 0.04, w * 0.84, h * 0.92),
@@ -246,6 +248,8 @@ class _CoverLocatorPageState extends State<CoverLocatorPage> {
   String query = '';
   String? selectedCutout;
   bool loading = true;
+  bool shuffleMode = false;
+  String? swapSourceRackId;
 
   @override
   void initState() {
@@ -336,6 +340,98 @@ class _CoverLocatorPageState extends State<CoverLocatorPage> {
     HapticFeedback.mediumImpact();
     setState(() => item.qty -= 1);
     widget.onAddCoverToBill(item.model, rack.rackId);
+  }
+
+  Future<void> _openAddBlockDialog() async {
+    final idController = TextEditingController();
+    var cutout = 'left_2_camera';
+    var span = 1;
+    try {
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) => StatefulBuilder(
+          builder: (dialogContext, setDialogState) => AlertDialog(
+            title: const Text('Add Rack Block'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: idController,
+                  textCapitalization: TextCapitalization.characters,
+                  decoration: const InputDecoration(
+                    labelText: 'Rack ID (e.g. L4-R10)',
+                    isDense: true,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                DropdownButtonFormField<String>(
+                  initialValue: cutout,
+                  decoration: const InputDecoration(
+                    labelText: 'Camera Cutout',
+                    isDense: true,
+                  ),
+                  items: [
+                    for (final e in _cutoutShortLabels.entries)
+                      DropdownMenuItem(value: e.key, child: Text(e.value)),
+                  ],
+                  onChanged: (v) {
+                    if (v != null) setDialogState(() => cutout = v);
+                  },
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    const Text('Block width:', style: TextStyle(fontSize: 13)),
+                    const Spacer(),
+                    ChoiceChip(
+                      label: const Text('1×'),
+                      selected: span == 1,
+                      onSelected: (_) => setDialogState(() => span = 1),
+                    ),
+                    const SizedBox(width: 8),
+                    ChoiceChip(
+                      label: const Text('2×'),
+                      selected: span == 2,
+                      onSelected: (_) => setDialogState(() => span = 2),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext),
+                child: const Text('Cancel'),
+              ),
+              FilledButton(
+                onPressed: () {
+                  final id = idController.text.trim().toUpperCase();
+                  if (id.isEmpty) return;
+                  if (racks.any((r) => r.rackId.toUpperCase() == id)) return;
+                  setState(() {
+                    racks.add(
+                      CoverRack(
+                        rackId: id,
+                        line: 4,
+                        position: racks.length + 1,
+                        cutoutTag: cutout,
+                        cutoutDesc: _cutoutShortLabels[cutout] ?? cutout,
+                        items: [],
+                        colSpan: span,
+                      ),
+                    );
+                  });
+                  Navigator.pop(dialogContext);
+                },
+                child: const Text('Add Block'),
+              ),
+            ],
+          ),
+        ),
+      );
+    } finally {
+      idController.dispose();
+    }
   }
 
   Future<void> _openRackSheet(CoverRack rack) async {
@@ -739,109 +835,239 @@ class _CoverLocatorPageState extends State<CoverLocatorPage> {
                 const SizedBox(height: 8),
               ],
 
-              // 4-Line Shop Wall Grid Map
+              // Lego-Style Dynamic Shop Wall Grid Map
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    '4-Line Shop Rack Wall',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Shop Rack Wall (${racks.length} Blocks)',
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        if (shuffleMode)
+                          const Text(
+                            'Tap 2 blocks to swap · Tap 1×/2× to resize',
+                            style: TextStyle(color: _gold, fontSize: 11),
+                          ),
+                      ],
+                    ),
                   ),
                   if (selectedCutout != null)
                     TextButton(
                       onPressed: () => setState(() => selectedCutout = null),
-                      child: const Text('Clear shape'),
+                      child: const Text('Clear'),
                     ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              for (final lineNum in [1, 2, 3, 4]) ...[
-                Padding(
-                  padding: const EdgeInsets.only(top: 8, bottom: 6),
-                  child: Text(
-                    'LINE $lineNum',
-                    style: const TextStyle(
-                      color: _gold,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.8,
+                  OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: shuffleMode
+                          ? const Color(0xffE8F0FE)
+                          : _panel,
+                      side: BorderSide(
+                        color: shuffleMode ? _gold : _border,
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      minimumSize: const Size(0, 36),
+                    ),
+                    onPressed: () => setState(() {
+                      shuffleMode = !shuffleMode;
+                      swapSourceRackId = null;
+                    }),
+                    icon: Icon(
+                      Icons.swap_horiz,
+                      size: 16,
+                      color: shuffleMode ? _gold : _muted,
+                    ),
+                    label: Text(
+                      shuffleMode ? 'Done' : 'Shuffle',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: shuffleMode ? _gold : const Color(0xff1F1F1F),
+                      ),
                     ),
                   ),
-                ),
-                GridView.count(
-                  crossAxisCount: 3,
-                  mainAxisSpacing: 8,
-                  crossAxisSpacing: 8,
-                  childAspectRatio: 1.08,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  children: [
-                    for (final rack
-                        in racks.where((r) => r.line == lineNum).toList()
-                          ..sort((a, b) => a.position.compareTo(b.position)))
-                      InkWell(
-                        onTap: () => _openRackSheet(rack),
-                        borderRadius: BorderRadius.circular(12),
-                        child: Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: highlighted.contains(rack.rackId)
-                                ? const Color(0xff29220d)
-                                : _panel,
+                  const SizedBox(width: 6),
+                  OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: _panel,
+                      side: const BorderSide(color: _border),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      minimumSize: const Size(0, 36),
+                    ),
+                    onPressed: _openAddBlockDialog,
+                    icon: const Icon(Icons.add, size: 16, color: _gold),
+                    label: const Text(
+                      'Block',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Color(0xff1F1F1F),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  const spacing = 8.0;
+                  final unitWidth = (constraints.maxWidth - spacing * 2) / 3;
+                  return Wrap(
+                    spacing: spacing,
+                    runSpacing: spacing,
+                    children: [
+                      for (final rack in racks)
+                        SizedBox(
+                          width: rack.colSpan == 2
+                              ? unitWidth * 2 + spacing
+                              : unitWidth,
+                          height: 96,
+                          child: InkWell(
+                            onTap: () {
+                              if (!shuffleMode) {
+                                unawaited(_openRackSheet(rack));
+                                return;
+                              }
+                              HapticFeedback.selectionClick();
+                              setState(() {
+                                if (swapSourceRackId == null) {
+                                  swapSourceRackId = rack.rackId;
+                                } else if (swapSourceRackId == rack.rackId) {
+                                  swapSourceRackId = null;
+                                } else {
+                                  final fromIdx = racks.indexWhere(
+                                    (r) => r.rackId == swapSourceRackId,
+                                  );
+                                  final toIdx = racks.indexWhere(
+                                    (r) => r.rackId == rack.rackId,
+                                  );
+                                  if (fromIdx >= 0 && toIdx >= 0) {
+                                    final moved = racks.removeAt(fromIdx);
+                                    racks.insert(toIdx, moved);
+                                  }
+                                  swapSourceRackId = null;
+                                }
+                              });
+                            },
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: highlighted.contains(rack.rackId)
-                                  ? _gold
-                                  : _border,
-                              width: highlighted.contains(rack.rackId) ? 2 : 1,
-                            ),
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Row(
+                            child: Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: swapSourceRackId == rack.rackId ||
+                                        highlighted.contains(rack.rackId)
+                                    ? const Color(0xffE8F0FE)
+                                    : _panel,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: swapSourceRackId == rack.rackId ||
+                                          highlighted.contains(rack.rackId)
+                                      ? _gold
+                                      : _border,
+                                  width: swapSourceRackId == rack.rackId ||
+                                          highlighted.contains(rack.rackId)
+                                      ? 2
+                                      : 1,
+                                ),
+                              ),
+                              child: Column(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    rack.rackId,
-                                    style: TextStyle(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w800,
-                                      color: highlighted.contains(rack.rackId)
-                                          ? _gold
-                                          : Colors.white,
-                                    ),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        rack.rackId,
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w800,
+                                          color: highlighted.contains(
+                                                    rack.rackId,
+                                                  ) ||
+                                                  swapSourceRackId ==
+                                                      rack.rackId
+                                              ? _gold
+                                              : const Color(0xff1F1F1F),
+                                        ),
+                                      ),
+                                      Row(
+                                        children: [
+                                          if (shuffleMode)
+                                            GestureDetector(
+                                              onTap: () => setState(() {
+                                                rack.colSpan =
+                                                    rack.colSpan == 2 ? 1 : 2;
+                                              }),
+                                              child: Container(
+                                                margin: const EdgeInsets.only(
+                                                  right: 4,
+                                                ),
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                      horizontal: 5,
+                                                      vertical: 1,
+                                                    ),
+                                                decoration: BoxDecoration(
+                                                  color: _background,
+                                                  border: Border.all(
+                                                    color: _border,
+                                                  ),
+                                                  borderRadius:
+                                                      BorderRadius.circular(6),
+                                                ),
+                                                child: Text(
+                                                  '${rack.colSpan}×',
+                                                  style: const TextStyle(
+                                                    fontSize: 9,
+                                                    fontWeight: FontWeight.w800,
+                                                    color: _gold,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          Text(
+                                            '${rack.totalUnits}',
+                                            style: const TextStyle(
+                                              fontSize: 11,
+                                              fontWeight: FontWeight.w700,
+                                              color: _muted,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
                                   ),
+                                  _CutoutIcon(tag: rack.cutoutTag, size: 30),
                                   Text(
-                                    '${rack.totalUnits}',
+                                    _cutoutShortLabels[rack.cutoutTag] ??
+                                        rack.cutoutTag,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w700,
+                                      fontSize: 10,
                                       color: _muted,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                   ),
                                 ],
                               ),
-                              _CutoutIcon(tag: rack.cutoutTag, size: 30),
-                              Text(
-                                _cutoutShortLabels[rack.cutoutTag] ??
-                                    rack.cutoutTag,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  fontSize: 10,
-                                  color: _muted,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
                         ),
-                      ),
-                  ],
-                ),
-              ],
+                    ],
+                  );
+                },
+              ),
             ],
           ),
         ),

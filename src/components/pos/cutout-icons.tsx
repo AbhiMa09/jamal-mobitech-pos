@@ -30,9 +30,9 @@ export const CUTOUT_SHORT_LABELS: Record<string, string> = {
 
 export function CutoutSvgIcon({ tag, className = "size-11" }: CutoutIconProps) {
   const bodyStroke = "#52525B";
-  const cutoutStroke = "#FFC20E";
-  const lensFill = "#FFC20E";
-  const islandFill = "#1F1F1F";
+  const cutoutStroke = "#1A73E8";
+  const lensFill = "#1A73E8";
+  const islandFill = "#F1F3F4";
 
   return (
     <svg
