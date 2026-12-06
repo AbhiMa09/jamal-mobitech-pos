@@ -514,7 +514,7 @@ class _CoverLocatorPageState extends State<CoverLocatorPage> {
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
                             color: _background,
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(6),
                             border: Border.all(color: _border),
                           ),
                           child: Column(
@@ -609,7 +609,7 @@ class _CoverLocatorPageState extends State<CoverLocatorPage> {
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color: _background,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(6),
                       border: Border.all(color: _border),
                     ),
                     child: Column(
@@ -754,7 +754,7 @@ class _CoverLocatorPageState extends State<CoverLocatorPage> {
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
                       color: _panel,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(6),
                       border: Border.all(color: _gold.withAlpha(110)),
                     ),
                     child: Column(
@@ -958,7 +958,7 @@ class _CoverLocatorPageState extends State<CoverLocatorPage> {
                                 }
                               });
                             },
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(6),
                             child: Container(
                               padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
@@ -966,7 +966,7 @@ class _CoverLocatorPageState extends State<CoverLocatorPage> {
                                         highlighted.contains(rack.rackId)
                                     ? const Color(0xff29220d)
                                     : _panel,
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(6),
                                 border: Border.all(
                                   color: swapSourceRackId == rack.rackId ||
                                           highlighted.contains(rack.rackId)

@@ -574,7 +574,7 @@ export function BillingCounter({
               )}
 
               {searchFocused && searchQuery.trim().length > 0 && (
-                <div className="absolute inset-x-0 top-11 z-50 max-h-80 overflow-y-auto rounded-[12px] border border-[#2A2A2A] bg-[#151515] p-1.5 shadow-2xl">
+                <div className="absolute inset-x-0 top-11 z-50 max-h-80 overflow-y-auto rounded-[12px] border border-[#2A2A2A] bg-[#151515] p-1.5 shadow-none">
                   {searchSuggestions.length === 0 ? (
                     <div className="px-3 py-3 text-xs text-[#A3A3A3]">
                       No matching item — tap{" "}
@@ -598,7 +598,7 @@ export function BillingCounter({
                       return (
                         <div
                           key={p.id}
-                          className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 hover:bg-[#1F1F1F] ${oos ? "opacity-45" : ""}`}
+                          className={`flex items-center justify-between gap-2 rounded-md px-2.5 py-2 hover:bg-[#1F1F1F] ${oos ? "opacity-45" : ""}`}
                         >
                           <button
                             type="button"
@@ -777,7 +777,7 @@ export function BillingCounter({
 
                     <div className="mt-auto grid grid-cols-2 gap-1.5 pt-2">
                       {noWarQty > 0 ? (
-                        <div className="flex min-h-10 items-center justify-between rounded-lg border border-[#FFC20E] bg-[#1F1F1F] px-1 text-white">
+                        <div className="flex min-h-10 items-center justify-between rounded-md border border-[#FFC20E] bg-[#1F1F1F] px-1 text-white">
                           <button
                             type="button"
                             aria-label={`Decrease ${product.name} no warranty`}
@@ -800,7 +800,7 @@ export function BillingCounter({
                         <button
                           type="button"
                           disabled={outOfStock}
-                          className="flex min-h-10 flex-col items-center justify-center gap-0.5 rounded-lg border border-[#FFC20E] bg-transparent px-1 py-1 text-white hover:bg-[#FFC20E/15] disabled:pointer-events-none"
+                          className="flex min-h-10 flex-col items-center justify-center gap-0.5 rounded-md border border-[#FFC20E] bg-transparent px-1 py-1 text-white hover:bg-[#FFC20E/15] disabled:pointer-events-none"
                           onClick={() => addToCart(product, false)}
                         >
                           <span className="text-[11px] font-medium leading-none text-[#A3A3A3]">
@@ -813,7 +813,7 @@ export function BillingCounter({
                       )}
 
                       {warQty > 0 ? (
-                        <div className="flex min-h-10 items-center justify-between rounded-lg bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] px-1 text-[#0B0B0B]">
+                        <div className="flex min-h-10 items-center justify-between rounded-md bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] px-1 text-[#0B0B0B]">
                           <button
                             type="button"
                             aria-label={`Decrease ${product.name} with warranty`}
@@ -836,7 +836,7 @@ export function BillingCounter({
                         <button
                           type="button"
                           disabled={outOfStock}
-                          className="flex min-h-10 flex-col items-center justify-center gap-0.5 rounded-lg bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] px-1 py-1 text-[#0B0B0B] hover:brightness-105 disabled:pointer-events-none"
+                          className="flex min-h-10 flex-col items-center justify-center gap-0.5 rounded-md bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] px-1 py-1 text-[#0B0B0B] hover:brightness-105 disabled:pointer-events-none"
                           onClick={() => addToCart(product, true)}
                         >
                           <span className="flex items-center gap-0.5 text-[11px] font-semibold leading-none text-[#0B0B0B]/85">
@@ -1051,7 +1051,7 @@ export function BillingCounter({
             </p>
           ) : (
             <div className="space-y-4">
-              <div className="divide-y divide-[#2A2A2A] rounded-lg border border-[#2A2A2A] bg-[#0B0B0B] px-3">
+              <div className="divide-y divide-[#2A2A2A] rounded-md border border-[#2A2A2A] bg-[#0B0B0B] px-3">
                 {cart.map((line) => (
                   <div
                     key={line.key}
@@ -1102,7 +1102,7 @@ export function BillingCounter({
                 ))}
               </div>
 
-              <div className="rounded-xl border border-[#2A2A2A] bg-[#0B0B0B] p-3">
+              <div className="rounded-md border border-[#2A2A2A] bg-[#0B0B0B] p-3">
                 <div className="mb-2.5">
                   <p className="text-sm font-semibold text-white">Customer Details (Optional)</p>
                 </div>
@@ -1169,7 +1169,7 @@ export function BillingCounter({
                 />
               </div>
 
-              <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
+              <div className="space-y-2 rounded-md border border-slate-200 bg-slate-50 p-3">
                 <Label className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                   <CalendarClock className="size-3.5 text-blue-600" />
                   Bill Date (Add missed yesterday / past items)
@@ -1290,7 +1290,7 @@ export function BillingCounter({
           </DialogHeader>
 
           {receiptBill && (
-            <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm">
+            <div className="space-y-3 rounded-md border border-slate-200 bg-slate-50 p-4 text-sm">
               <div className="flex justify-between">
                 <span className="text-slate-500">Billed By</span>
                 <span className="font-medium">{receiptBill.staffName}</span>
@@ -1387,7 +1387,7 @@ export function BillingCounter({
                 required
               />
               {selectedCatalogProduct && (
-                <div className="flex items-center justify-between rounded-lg border border-[#FFC20E]/50 bg-[#1F1F1F] px-2.5 py-1.5 text-xs">
+                <div className="flex items-center justify-between rounded-md border border-[#FFC20E]/50 bg-[#1F1F1F] px-2.5 py-1.5 text-xs">
                   <span className="truncate text-[#FFC20E]">
                     Linked to stock: <strong>#{selectedCatalogProduct.code}</strong>{" "}
                     (stock &amp; real cost auto-updated)
@@ -1402,7 +1402,7 @@ export function BillingCounter({
                 </div>
               )}
               {!selectedCatalogProduct && customSuggestions.length > 0 && (
-                <div className="rounded-lg border border-[#2A2A2A] bg-[#0B0B0B] p-1.5">
+                <div className="rounded-md border border-[#2A2A2A] bg-[#0B0B0B] p-1.5">
                   <p className="px-1.5 pb-1 text-[11px] font-semibold text-[#A3A3A3]">
                     In catalog — tap to sell at a custom/bargained price:
                   </p>
@@ -1491,8 +1491,8 @@ export function BillingCounter({
                 onClick={() => setCustomWarranty(false)}
                 className={
                   !customWarranty
-                    ? "h-10 rounded-lg border border-[#FFC20E] bg-[#FFC20E] text-xs font-extrabold text-[#0B0B0B]"
-                    : "h-10 rounded-lg border border-[#2A2A2A] bg-[#1F1F1F] text-xs font-medium text-white"
+                    ? "h-10 rounded-md border border-[#FFC20E] bg-[#FFC20E] text-xs font-extrabold text-[#0B0B0B]"
+                    : "h-10 rounded-md border border-[#2A2A2A] bg-[#1F1F1F] text-xs font-medium text-white"
                 }
               >
                 No Warranty
@@ -1502,8 +1502,8 @@ export function BillingCounter({
                 onClick={() => setCustomWarranty(true)}
                 className={
                   customWarranty
-                    ? "h-10 rounded-lg border border-[#FFC20E] bg-[#FFC20E] text-xs font-extrabold text-[#0B0B0B]"
-                    : "h-10 rounded-lg border border-[#2A2A2A] bg-[#1F1F1F] text-xs font-medium text-white"
+                    ? "h-10 rounded-md border border-[#FFC20E] bg-[#FFC20E] text-xs font-extrabold text-[#0B0B0B]"
+                    : "h-10 rounded-md border border-[#2A2A2A] bg-[#1F1F1F] text-xs font-medium text-white"
                 }
               >
                 With Warranty

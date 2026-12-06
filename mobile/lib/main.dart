@@ -18,7 +18,7 @@ const _panel = Color(0xff19191c);
 const _border = Color(0xff343438);
 const _muted = Color(0xffb6b4bf);
 const _gold = Color(0xffffc20e);
-const appVersion = '1.2.3';
+const appVersion = '1.2.4';
 
 bool isNewerAppVersion(String latest, String current) {
   List<int> parse(String raw) {
@@ -81,7 +81,7 @@ class MobitechApp extends StatelessWidget {
         elevation: 0,
         shape: RoundedRectangleBorder(
           side: const BorderSide(color: _border),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(6),
         ),
       ),
       dialogTheme: DialogThemeData(
@@ -89,13 +89,13 @@ class MobitechApp extends StatelessWidget {
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           side: const BorderSide(color: _border),
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(6),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(6)),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(6),
           borderSide: const BorderSide(color: _border),
         ),
         fillColor: _panel,
@@ -105,7 +105,7 @@ class MobitechApp extends StatelessWidget {
         style: FilledButton.styleFrom(
           minimumSize: const Size(48, 48),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(6),
           ),
           textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
         ),
@@ -403,7 +403,7 @@ class _SessionNotice extends StatelessWidget implements PreferredSizeWidget {
         border: Border.all(
           color: success ? const Color(0xff28513a) : const Color(0xff244166),
         ),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(6),
       ),
       child: Row(
         children: [
@@ -801,7 +801,7 @@ class _RegisterState extends State<Register> {
                         child: ListTile(
                           minTileHeight: 54,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(6),
                             side: const BorderSide(color: _border),
                           ),
                           tileColor: _background,
@@ -1168,7 +1168,7 @@ class _RegisterState extends State<Register> {
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
                             color: _panel,
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(6),
                             border: Border.all(
                               color: count(product) > 0 ? _gold : _border,
                             ),
@@ -1340,7 +1340,7 @@ class _RegisterState extends State<Register> {
                               minimumSize: const Size(48, 52),
                               side: const BorderSide(color: _gold),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(6),
                               ),
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 14,
@@ -1644,7 +1644,7 @@ class _DuePageState extends State<DuePage> {
                   child: ListTile(
                     minTileHeight: 54,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(6),
                       side: const BorderSide(color: _border),
                     ),
                     tileColor: _background,

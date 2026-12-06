@@ -176,6 +176,17 @@ class LiveCatalogApi {
     await _request('/api/bills/$id', delete: true);
   }
 
+  Future<Map<String, dynamic>> restocks() async =>
+      await _request('/api/restocks');
+
+  Future<void> addRestockMemo(Map<String, Object?> body) async {
+    await _request('/api/restocks', body: body, post: true);
+  }
+
+  Future<void> deleteRestockMemo(int id) async {
+    await _request('/api/restocks/$id', delete: true);
+  }
+
   Future<List<DemoExpense>> expenses(DateTime month) async {
     final key = '${month.year}-${month.month.toString().padLeft(2, '0')}';
     final data = await _request('/api/dues?month=$key');

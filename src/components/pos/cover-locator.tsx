@@ -345,7 +345,7 @@ export function CoverLocator({ onAddCoverToBill }: CoverLocatorProps) {
 
           {/* Active Filter Pill */}
           {(selectedCutout || searchQuery.trim()) && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#FFC20E]/40 bg-[#FFC20E/15] px-3 py-2 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#FFC20E]/40 bg-[#FFC20E/15] px-3 py-2 text-xs">
               <div className="flex items-center gap-2 font-semibold text-[#FFC20E]">
                 <Sparkles className="size-4 shrink-0" />
                 {searchQuery.trim() ? (
@@ -407,13 +407,13 @@ export function CoverLocator({ onAddCoverToBill }: CoverLocatorProps) {
             </div>
 
             {cameraError && (
-              <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+              <div className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
                 {cameraError}
               </div>
             )}
 
             {cameraActive && (
-              <div className="relative overflow-hidden rounded-xl border border-[#FFC20E]/50 bg-black">
+              <div className="relative overflow-hidden rounded-md border border-[#FFC20E]/50 bg-black">
                 <video
                   ref={videoRef}
                   playsInline
@@ -422,14 +422,14 @@ export function CoverLocator({ onAddCoverToBill }: CoverLocatorProps) {
                 />
                 {/* Alignment reticle */}
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                  <div className="h-36 w-28 rounded-2xl border-2 border-dashed border-[#FFC20E]/80 bg-[#FFC20E]/5" />
+                  <div className="h-36 w-28 rounded-md border-2 border-dashed border-[#FFC20E]/80 bg-[#FFC20E]/5" />
                 </div>
                 <div className="absolute inset-x-0 bottom-3 flex justify-center px-3">
                   <Button
                     type="button"
                     disabled={scanningVision}
                     onClick={() => void captureAndDetect()}
-                    className="h-11 bg-[#FFC20E] px-5 font-bold text-[#0B0B0B] shadow-lg hover:bg-[#FFD83A]"
+                    className="h-11 bg-[#FFC20E] px-5 font-bold text-[#0B0B0B] shadow-none hover:bg-[#FFD83A]"
                   >
                     <ScanLine className="mr-1.5 size-4" />
                     {scanningVision ? "Analyzing..." : "Capture & Match Cutout"}
@@ -452,9 +452,9 @@ export function CoverLocator({ onAddCoverToBill }: CoverLocatorProps) {
                       setSelectedCutout(active ? null : tag);
                       setSearchQuery("");
                     }}
-                    className={`flex min-h-24 flex-col items-center justify-between rounded-xl border p-2 text-center transition-all ${
+                    className={`flex min-h-24 flex-col items-center justify-between rounded-md border p-2 text-center transition-all ${
                       active
-                        ? "border-[#FFC20E] bg-[#FFC20E]/15 text-white shadow-sm ring-1 ring-[#FFC20E]"
+                        ? "border-[#FFC20E] bg-[#FFC20E]/15 text-white shadow-none ring-1 ring-[#FFC20E]"
                         : "border-[#2A2A2A] bg-[#0B0B0B] text-[#A3A3A3] hover:border-[#52525B] hover:text-white"
                     }`}
                   >
@@ -503,7 +503,7 @@ export function CoverLocator({ onAddCoverToBill }: CoverLocatorProps) {
                   <CardContent className="flex flex-col justify-between gap-3 p-3.5">
                     <div className="flex items-start justify-between gap-2.5">
                       <div className="flex items-start gap-2.5">
-                        <div className="shrink-0 rounded-lg border border-[#2A2A2A] bg-[#0B0B0B] p-1">
+                        <div className="shrink-0 rounded-md border border-[#2A2A2A] bg-[#0B0B0B] p-1">
                           <CutoutSvgIcon
                             tag={res.cutoutTag}
                             className="size-10"
@@ -666,7 +666,7 @@ export function CoverLocator({ onAddCoverToBill }: CoverLocatorProps) {
           </div>
 
           {addBlockOpen && (
-            <div className="flex flex-wrap items-end gap-2 rounded-lg border border-[#2A2A2A] bg-[#0B0B0B] p-3">
+            <div className="flex flex-wrap items-end gap-2 rounded-md border border-[#2A2A2A] bg-[#0B0B0B] p-3">
               <div className="min-w-[130px] flex-1 space-y-1">
                 <span className="text-[11px] font-semibold text-[#A3A3A3]">
                   Rack ID
@@ -804,7 +804,7 @@ export function CoverLocator({ onAddCoverToBill }: CoverLocatorProps) {
                       if (!shuffleMode) setActiveRackId(rack.rack_id);
                     }
                   }}
-                  className={`relative flex min-h-22 cursor-pointer flex-col items-center justify-between rounded-lg border p-2 text-center transition-colors ${colSpanClass} ${
+                  className={`relative flex min-h-22 cursor-pointer flex-col items-center justify-between rounded-md border p-2 text-center transition-colors ${colSpanClass} ${
                     isSwapSelected
                       ? "border-2 border-[#FFC20E] bg-[#FFC20E/15]"
                       : isHighlighted
@@ -857,7 +857,7 @@ export function CoverLocator({ onAddCoverToBill }: CoverLocatorProps) {
       </Card>
 
       {/* Export / Backup Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#2A2A2A] bg-[#151515] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#2A2A2A] bg-[#151515] p-3">
         <span className="text-xs text-[#A3A3A3]">
           Rack adjustments are saved locally on this device.
         </span>
@@ -923,7 +923,7 @@ export function CoverLocator({ onAddCoverToBill }: CoverLocatorProps) {
             <>
               <DialogHeader>
                 <div className="flex items-center gap-3">
-                  <div className="rounded-xl border border-[#2A2A2A] bg-[#0B0B0B] p-1.5">
+                  <div className="rounded-md border border-[#2A2A2A] bg-[#0B0B0B] p-1.5">
                     <CutoutSvgIcon
                       tag={activeRack.cutout_tag}
                       className="size-11"
@@ -949,7 +949,7 @@ export function CoverLocator({ onAddCoverToBill }: CoverLocatorProps) {
                 {activeRack.items.map((item) => (
                   <div
                     key={item.model}
-                    className="flex flex-col gap-2 rounded-xl border border-[#2A2A2A] bg-[#0B0B0B] p-3 sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-col gap-2 rounded-md border border-[#2A2A2A] bg-[#0B0B0B] p-3 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="min-w-0">
                       <p className="text-sm font-bold text-white">
@@ -1009,7 +1009,7 @@ export function CoverLocator({ onAddCoverToBill }: CoverLocatorProps) {
               </div>
 
               {/* Quick Add Model to this Rack */}
-              <div className="mt-3 space-y-2 rounded-xl border border-[#2A2A2A] bg-[#0B0B0B] p-3">
+              <div className="mt-3 space-y-2 rounded-md border border-[#2A2A2A] bg-[#0B0B0B] p-3">
                 <p className="text-xs font-bold text-[#FFC20E]">
                   Add New Cover Model to {activeRack.rack_id}
                 </p>

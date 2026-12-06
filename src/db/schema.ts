@@ -124,3 +124,26 @@ export const customerDues = pgTable("customer_dues", {
   notes: text("notes"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+export const restockMemos = pgTable("restock_memos", {
+  id: serial("id").primaryKey(),
+  supplierName: text("supplier_name").notNull(),
+  memoDate: text("memo_date").notNull(), // YYYY-MM-DD
+  paymentMethod: text("payment_method").notNull().default("cash"), // 'cash' | 'upi' | 'due'
+  totalAmount: numeric("total_amount", { precision: 12, scale: 2 }).notNull().default("0.00"),
+  paidAmount: numeric("paid_amount", { precision: 12, scale: 2 }).notNull().default("0.00"),
+  notes: text("notes"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const restockItems = pgTable("restock_items", {
+  id: serial("id").primaryKey(),
+  memoId: integer("memo_id")
+    .notNull()
+    .references(() => restockMemos.id, { onDelete: "cascade" }),
+  productId: integer("product_id").references(() => products.id, { onDelete: "set null" }),
+  itemName: text("item_name").notNull(),
+  qty: integer("qty").notNull().default(1),
+  unitRate: numeric("unit_rate", { precision: 10, scale: 2 }).notNull().default("0.00"),
+  lineTotal: numeric("line_total", { precision: 12, scale: 2 }).notNull().default("0.00"),
+});

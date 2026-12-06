@@ -179,6 +179,27 @@ CREATE INDEX IF NOT EXISTS idx_bills_created_at ON bills(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_bill_items_bill_id ON bill_items(bill_id);
 CREATE INDEX IF NOT EXISTS idx_monthly_expenses_month ON monthly_expenses(month_key);
 CREATE INDEX IF NOT EXISTS idx_customer_dues_status ON customer_dues(status);
+
+CREATE TABLE IF NOT EXISTS restock_memos (
+  id SERIAL PRIMARY KEY,
+  supplier_name TEXT NOT NULL,
+  memo_date TEXT NOT NULL,
+  payment_method TEXT NOT NULL DEFAULT 'cash',
+  total_amount NUMERIC(12, 2) NOT NULL DEFAULT 0,
+  paid_amount NUMERIC(12, 2) NOT NULL DEFAULT 0,
+  notes TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS restock_items (
+  id SERIAL PRIMARY KEY,
+  memo_id INTEGER NOT NULL REFERENCES restock_memos(id) ON DELETE CASCADE,
+  product_id INTEGER REFERENCES products(id) ON DELETE SET NULL,
+  item_name TEXT NOT NULL,
+  qty INTEGER NOT NULL DEFAULT 1,
+  unit_rate NUMERIC(10, 2) NOT NULL DEFAULT 0,
+  line_total NUMERIC(12, 2) NOT NULL DEFAULT 0
+);
 `;
 
 async function seedIfEmpty(db: AppDatabase): Promise<void> {
@@ -329,6 +350,36 @@ export async function getDb(): Promise<{ db: AppDatabase; mode: DbMode }> {
               status: "pending",
             },
           ]);
+        }
+        // Ensure restock_memos & restock_items exist on warm DBs
+        let restocksNeedBootstrap = false;
+        try {
+          await conn.db.select({ value: count() }).from(schema.restockMemos);
+        } catch {
+          restocksNeedBootstrap = true;
+        }
+        if (restocksNeedBootstrap) {
+          await conn.rawExecute(`
+            CREATE TABLE IF NOT EXISTS restock_memos (
+              id SERIAL PRIMARY KEY,
+              supplier_name TEXT NOT NULL,
+              memo_date TEXT NOT NULL,
+              payment_method TEXT NOT NULL DEFAULT 'cash',
+              total_amount NUMERIC(12, 2) NOT NULL DEFAULT 0,
+              paid_amount NUMERIC(12, 2) NOT NULL DEFAULT 0,
+              notes TEXT,
+              created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            );
+            CREATE TABLE IF NOT EXISTS restock_items (
+              id SERIAL PRIMARY KEY,
+              memo_id INTEGER NOT NULL REFERENCES restock_memos(id) ON DELETE CASCADE,
+              product_id INTEGER REFERENCES products(id) ON DELETE SET NULL,
+              item_name TEXT NOT NULL,
+              qty INTEGER NOT NULL DEFAULT 1,
+              unit_rate NUMERIC(10, 2) NOT NULL DEFAULT 0,
+              line_total NUMERIC(12, 2) NOT NULL DEFAULT 0
+            );
+          `);
         }
       }
     })().catch((err) => {

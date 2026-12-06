@@ -59,7 +59,7 @@
   --accent-hi: #FFD83A;
   --on-accent: #0B0B0B;   /* text on gold, always black */
   --danger: #FF5A4E;      /* low stock / out of stock */
-  --radius: 10px;
+  --radius: 6px;
 
   --background: #0B0B0B;
   --foreground: #FFFFFF;
@@ -206,11 +206,19 @@
   scrollbar-width: none;
 }
 
-/* ---------- panels ---------- */
-.panel{background:#151515;border:1px solid #2A2A2A;border-radius:14px;padding:14px;margin:0 0 12px}
-.panel h2{margin:0;font-weight:800;font-size:16px;line-height:1.2;color:#fff;display:flex;align-items:center;gap:8px}
+/* ---------- flat 2D system ---------- */
+[data-slot="card"],
+[data-slot="button"],
+[data-slot="dialog-content"],
+[data-slot="input"],
+[data-slot="badge"] {
+  box-shadow: none !important;
+  background-image: none !important;
+}
+.panel{background:#151515;border:1px solid #2A2A2A;border-radius:6px;padding:14px;margin:0 0 12px}
+.panel h2{margin:0;font-weight:800;font-size:15px;line-height:1.25;color:#fff;display:flex;align-items:center;gap:8px;letter-spacing:-0.01em}
 .panel .sub{margin:4px 0 12px;font-weight:500;font-size:12px;line-height:1.4;color:#A3A3A3}
-.panel--warn{border-color:rgba(255,194,14,.35);background:linear-gradient(180deg,rgba(255,194,14,.10),#151515 70%)}
+.panel--warn{border-color:#FFC20E;background:#151515}
 .panel--warn h2{color:#FFC20E}
 
 /* ---------- tables ---------- */

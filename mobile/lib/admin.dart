@@ -77,6 +77,39 @@ class _AdminPageState extends State<AdminPage> {
   String filter = '', period = 'Today';
   bool saving = false;
   bool checkingUpdate = false;
+  bool loadingRestocks = false;
+  List<Map<String, dynamic>> restockMemos = const [];
+  Map<String, dynamic> restockSummary = const {};
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.tab == 3 && store.liveApi != null) {
+      unawaited(_loadRestocks());
+    }
+  }
+
+  Future<void> _loadRestocks() async {
+    final api = store.liveApi;
+    if (api == null || loadingRestocks) return;
+    setState(() => loadingRestocks = true);
+    try {
+      final data = await api.restocks();
+      if (!mounted) return;
+      setState(() {
+        restockMemos = [
+          for (final m in (data['memos'] as List<dynamic>? ?? const []))
+            if (m is Map<String, dynamic>) m,
+        ];
+        restockSummary =
+            (data['summary'] as Map<String, dynamic>?) ?? const {};
+      });
+    } catch (_) {
+      // Ignore transient restock fetch errors.
+    } finally {
+      if (mounted) setState(() => loadingRestocks = false);
+    }
+  }
 
   Future<bool> saveLive(Future<void> Function() action) async {
     if (saving) return false;
@@ -492,6 +525,202 @@ class _AdminPageState extends State<AdminPage> {
     });
   }
 
+  Future<void> _openRestockDialog() async {
+    final api = store.liveApi;
+    if (api == null) return;
+    final supplierCtrl = TextEditingController();
+    final itemCtrl = TextEditingController();
+    final qtyCtrl = TextEditingController(text: '1');
+    final rateCtrl = TextEditingController();
+    final notesCtrl = TextEditingController();
+    var mode = 'cash';
+    final items = <Map<String, Object?>>[];
+    try {
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) => StatefulBuilder(
+          builder: (dialogContext, setDialogState) {
+            final total = items.fold<double>(
+              0,
+              (s, it) =>
+                  s + ((it['qty'] as int) * (it['unitRate'] as num).toDouble()),
+            );
+            return AlertDialog(
+              scrollable: true,
+              title: const Text('Log Restock Memo'),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  TextField(
+                    controller: supplierCtrl,
+                    decoration: const InputDecoration(
+                      labelText: 'Supplier / Party Name',
+                      hintText: 'e.g. Life Style',
+                      isDense: true,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      for (final m in ['cash', 'upi', 'due'])
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 2),
+                            child: ChoiceChip(
+                              label: Text(m.toUpperCase()),
+                              selected: mode == m,
+                              onSelected: (_) =>
+                                  setDialogState(() => mode = m),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: itemCtrl,
+                    decoration: const InputDecoration(
+                      labelText: 'Item / Particulars',
+                      isDense: true,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: qtyCtrl,
+                          keyboardType: TextInputType.number,
+                          decoration: const InputDecoration(
+                            labelText: 'Qty',
+                            isDense: true,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: TextField(
+                          controller: rateCtrl,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          decoration: const InputDecoration(
+                            labelText: 'Rate (₹)',
+                            isDense: true,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      FilledButton(
+                        onPressed: () {
+                          final name = itemCtrl.text.trim();
+                          final q = int.tryParse(qtyCtrl.text.trim()) ?? 1;
+                          final r = double.tryParse(rateCtrl.text.trim()) ?? 0;
+                          if (name.isEmpty) return;
+                          setDialogState(() {
+                            items.add({
+                              'itemName': name,
+                              'qty': q < 1 ? 1 : q,
+                              'unitRate': r < 0 ? 0 : r,
+                            });
+                            itemCtrl.clear();
+                            qtyCtrl.text = '1';
+                            rateCtrl.clear();
+                          });
+                        },
+                        child: const Text('Add'),
+                      ),
+                    ],
+                  ),
+                  if (items.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    for (final it in items)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 2),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                '${it['itemName']} × ${it['qty']}',
+                                style: const TextStyle(fontSize: 12),
+                              ),
+                            ),
+                            Text(
+                              '₹${((it['qty'] as int) * (it['unitRate'] as num).toDouble()).toStringAsFixed(0)}',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: _gold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    const Divider(height: 14, color: _border),
+                    Text(
+                      'Total: ₹${total.toStringAsFixed(0)}',
+                      textAlign: TextAlign.right,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        color: _gold,
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: notesCtrl,
+                    decoration: const InputDecoration(
+                      labelText: 'Notes (Optional)',
+                      isDense: true,
+                    ),
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(dialogContext),
+                  child: const Text('Cancel'),
+                ),
+                FilledButton(
+                  onPressed: items.isEmpty || supplierCtrl.text.trim().isEmpty
+                      ? null
+                      : () async {
+                          final now = DateTime.now();
+                          final dateStr =
+                              '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+                          Navigator.pop(dialogContext);
+                          await saveLive(
+                            () => api.addRestockMemo({
+                              'supplierName': supplierCtrl.text.trim(),
+                              'memoDate': dateStr,
+                              'paymentMethod': mode,
+                              'notes': notesCtrl.text.trim().isEmpty
+                                  ? null
+                                  : notesCtrl.text.trim(),
+                              'applyStock': false,
+                              'items': items,
+                            }),
+                          );
+                          await _loadRestocks();
+                        },
+                  child: const Text('Save Memo'),
+                ),
+              ],
+            );
+          },
+        ),
+      );
+    } finally {
+      supplierCtrl.dispose();
+      itemCtrl.dispose();
+      qtyCtrl.dispose();
+      rateCtrl.dispose();
+      notesCtrl.dispose();
+    }
+  }
+
   List<Widget> inventory() {
     final matches = store.catalog.where(
       (product) =>
@@ -499,6 +728,48 @@ class _AdminPageState extends State<AdminPage> {
           product.category.toLowerCase().contains(filter.trim().toLowerCase()),
     );
     return [
+      if (store.liveApi != null)
+        _adminSection(context, 'Restock Spend & Memos', [
+          _adminMetric(
+            'This month restock',
+            '₹${((restockSummary['monthSpend'] as num?) ?? 0).toStringAsFixed(0)}',
+          ),
+          _adminMetric(
+            'All-time restock',
+            '₹${((restockSummary['totalSpend'] as num?) ?? 0).toStringAsFixed(0)}',
+          ),
+          if (store.canSell) ...[
+            const SizedBox(height: 6),
+            OutlinedButton.icon(
+              onPressed: saving ? null : _openRestockDialog,
+              icon: const Icon(Icons.receipt_long, size: 18, color: _gold),
+              label: const Text('Log Restock Memo'),
+            ),
+          ],
+          if (restockMemos.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            for (final memo in restockMemos.take(5))
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                dense: true,
+                title: Text(
+                  '${memo['supplierName']} · ${memo['memoDate']}',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                subtitle: Text(
+                  '${(memo['items'] as List<dynamic>? ?? const []).length} items · ${(memo['paymentMethod'] ?? '').toString().toUpperCase()}',
+                  style: const TextStyle(color: _muted, fontSize: 12),
+                ),
+                trailing: Text(
+                  '₹${((memo['totalAmount'] as num?) ?? 0).toStringAsFixed(0)}',
+                  style: const TextStyle(
+                    color: _gold,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+          ],
+        ]),
       if (store.canSell)
         FilledButton.icon(
           onPressed: saving ? null : () => editProduct(),
@@ -674,7 +945,7 @@ class _AdminPageState extends State<AdminPage> {
           decoration: BoxDecoration(
             color: _background,
             border: Border.all(color: _border),
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(6),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -897,7 +1168,7 @@ class _StaffFormState extends State<_StaffForm> {
 Widget _statusBadge(String label, Color color) => DecoratedBox(
   decoration: BoxDecoration(
     color: color.withValues(alpha: .12),
-    borderRadius: BorderRadius.circular(20),
+    borderRadius: BorderRadius.circular(6),
   ),
   child: Padding(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -915,7 +1186,7 @@ Widget _statCard(String label, String value, IconData icon, {Color? color}) =>
       decoration: BoxDecoration(
         color: const Color(0xff222225),
         border: Border.all(color: _border),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(6),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,

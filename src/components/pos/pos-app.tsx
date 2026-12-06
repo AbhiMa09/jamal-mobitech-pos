@@ -7,6 +7,7 @@ import {
   Crown,
   Database,
   LogOut,
+  PackagePlus,
   ReceiptText,
   ScanLine,
   Settings,
@@ -33,6 +34,7 @@ import { CoverLocator } from "./cover-locator";
 import { DueManager } from "./due-manager";
 import { InventoryManager } from "./inventory-manager";
 import { LoginScreen } from "./login-screen";
+import { RestockManager } from "./restock-manager";
 import { SalesLogs } from "./sales-logs";
 import { StaffSettings } from "./staff-settings";
 
@@ -174,7 +176,7 @@ export function PosApp({
   return (
     <div className="flex min-h-screen flex-col">
       {/* Sticky Header */}
-      <header className="sticky top-0 z-50 border-b-2 border-[#FFC20E] bg-[#0B0B0B] text-white shadow-md">
+      <header className="sticky top-0 z-50 border-b-2 border-[#FFC20E] bg-[#0B0B0B] text-white shadow-none">
         <div className="mx-auto flex h-13 max-w-7xl items-center justify-between gap-2 px-3 sm:h-14 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
             {/* Mobitech Phone + Gear + M Logo Mark */}
@@ -219,7 +221,7 @@ export function PosApp({
                 size="sm"
                 variant="secondary"
                 aria-label="Logout"
-                className="h-8 rounded-lg border border-[#2A2A2A] bg-[#1F1F1F] px-2.5 text-xs text-white hover:bg-[#2A2A2A] sm:h-9 sm:px-3"
+                className="h-8 rounded-md border border-[#2A2A2A] bg-[#1F1F1F] px-2.5 text-xs text-white hover:bg-[#2A2A2A] sm:h-9 sm:px-3"
                 onClick={handleLogout}
               >
                 <LogOut className="size-3.5 sm:mr-1" />
@@ -243,7 +245,7 @@ export function PosApp({
       ) : (
         <main className="mx-auto w-full max-w-7xl flex-1 bg-transparent px-3 py-3 sm:px-6 sm:py-6">
           {user.role === "admin" && !persistent && (
-            <div className="mb-4 flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+            <div className="mb-4 flex items-center gap-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900">
               <Database className="size-4 shrink-0 text-amber-600" />
               <span>
                 Running in temporary serverless memory ({dbMode}). Add{" "}
@@ -268,10 +270,10 @@ export function PosApp({
             className="space-y-3 sm:space-y-4"
           >
             <div className="flex items-center justify-start overflow-x-auto no-scrollbar">
-              <TabsList className="pos-tabs-list inline-flex h-auto w-auto max-w-full items-center gap-1.5 rounded-xl border border-[#2A2A2A] bg-[#151515] p-1.5 shadow-sm">
+              <TabsList className="pos-tabs-list inline-flex h-auto w-auto max-w-full items-center gap-1.5 rounded-md border border-[#2A2A2A] bg-[#151515] p-1.5 shadow-none">
                 <TabsTrigger
                   value="billing"
-                  className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
+                  className="shrink-0 gap-2 rounded-md px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-none data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
                 >
                   <ShoppingBag className="size-4 shrink-0" />
                   <span className="lg:hidden">Billing</span>
@@ -281,7 +283,7 @@ export function PosApp({
                   <>
                     <TabsTrigger
                       value="admin"
-                      className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
+                      className="shrink-0 gap-2 rounded-md px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-none data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
                     >
                       <BarChart3 className="size-4 shrink-0" />
                       <span className="lg:hidden">Stats</span>
@@ -289,15 +291,22 @@ export function PosApp({
                     </TabsTrigger>
                     <TabsTrigger
                       value="stock"
-                      className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
+                      className="shrink-0 gap-2 rounded-md px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-none data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
                     >
                       <Boxes className="size-4 shrink-0" />
                       <span className="lg:hidden">Stock</span>
                       <span className="hidden lg:inline">Manage Inventory</span>
                     </TabsTrigger>
                     <TabsTrigger
+                      value="restocks"
+                      className="shrink-0 gap-2 rounded-md px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-none data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
+                    >
+                      <PackagePlus className="size-4 shrink-0" />
+                      <span>Restocks</span>
+                    </TabsTrigger>
+                    <TabsTrigger
                       value="logs"
-                      className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
+                      className="shrink-0 gap-2 rounded-md px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-none data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
                     >
                       <ReceiptText className="size-4 shrink-0" />
                       <span className="lg:hidden">Logs</span>
@@ -305,7 +314,7 @@ export function PosApp({
                     </TabsTrigger>
                     <TabsTrigger
                       value="settings"
-                      className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
+                      className="shrink-0 gap-2 rounded-md px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-none data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
                     >
                       <Settings className="size-4 shrink-0" />
                       <span className="lg:hidden">Settings</span>
@@ -315,7 +324,7 @@ export function PosApp({
                 )}
                 <TabsTrigger
                   value="covers"
-                  className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
+                  className="shrink-0 gap-2 rounded-md px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-none data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
                 >
                   <ScanLine className="size-4 shrink-0" />
                   <span className="lg:hidden">Covers</span>
@@ -323,7 +332,7 @@ export function PosApp({
                 </TabsTrigger>
                 <TabsTrigger
                   value="dues"
-                  className="shrink-0 gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-sm data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
+                  className="shrink-0 gap-2 rounded-md px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-none data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
                 >
                   <Wallet className="size-4 shrink-0" />
                   <span className="lg:hidden">Due</span>
@@ -335,7 +344,7 @@ export function PosApp({
             {loadingData && products.length === 0 ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {Array.from({ length: 8 }).map((_, idx) => (
-                  <Skeleton key={idx} className="h-44 w-full rounded-xl" />
+                  <Skeleton key={idx} className="h-44 w-full rounded-md" />
                 ))}
               </div>
             ) : (
@@ -392,6 +401,13 @@ export function PosApp({
                         products={products}
                         settings={settings}
                         onRefresh={refreshAll}
+                      />
+                    </TabsContent>
+                    <TabsContent value="restocks">
+                      <RestockManager
+                        products={products}
+                        settings={settings}
+                        onRefreshProducts={refreshAll}
                       />
                     </TabsContent>
                     <TabsContent value="logs">

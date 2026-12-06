@@ -268,7 +268,7 @@ export function SalesCalendar({
 
           <div className="grid grid-cols-7 gap-1.5">
             {Array.from({ length: startWeekday }).map((_, i) => (
-              <div key={`empty-${i}`} className="min-h-14 rounded-lg bg-[#0B0B0B]/40" />
+              <div key={`empty-${i}`} className="min-h-14 rounded-md bg-[#0B0B0B]/40" />
             ))}
             {Array.from({ length: daysInMonth }).map((_, idx) => {
               const day = idx + 1;
@@ -284,10 +284,10 @@ export function SalesCalendar({
                   onClick={() => setSelectedDateKey(dateKey)}
                   className={
                     isSelected
-                      ? "flex min-h-14 flex-col justify-between rounded-lg border-2 border-[#FFC20E] bg-[#1F1F1F] p-1.5 text-left transition-colors"
+                      ? "flex min-h-14 flex-col justify-between rounded-md border-2 border-[#FFC20E] bg-[#1F1F1F] p-1.5 text-left transition-colors"
                       : bucket
-                        ? "flex min-h-14 flex-col justify-between rounded-lg border border-[#2A2A2A] bg-[#1F1F1F]/70 p-1.5 text-left hover:border-[#FFC20E]/60"
-                        : "flex min-h-14 flex-col justify-between rounded-lg border border-[#2A2A2A]/60 bg-[#0B0B0B]/60 p-1.5 text-left hover:border-[#2A2A2A]"
+                        ? "flex min-h-14 flex-col justify-between rounded-md border border-[#2A2A2A] bg-[#1F1F1F]/70 p-1.5 text-left hover:border-[#FFC20E]/60"
+                        : "flex min-h-14 flex-col justify-between rounded-md border border-[#2A2A2A]/60 bg-[#0B0B0B]/60 p-1.5 text-left hover:border-[#2A2A2A]"
                   }
                 >
                   <div className="flex items-center justify-between">
@@ -342,7 +342,7 @@ export function SalesCalendar({
           ) : (
             <>
               <div className="grid grid-cols-3 gap-2">
-                <div className="rounded-lg border border-[#2A2A2A] bg-[#151515] p-2.5 text-center">
+                <div className="rounded-md border border-[#2A2A2A] bg-[#151515] p-2.5 text-center">
                   <span className="flex items-center justify-center gap-1 text-[11px] text-[#A3A3A3]">
                     <IndianRupee className="size-3" /> Total
                   </span>
@@ -350,7 +350,7 @@ export function SalesCalendar({
                     {formatINR(selectedBucket.totalRevenue, currencySymbol)}
                   </strong>
                 </div>
-                <div className="rounded-lg border border-[#2A2A2A] bg-[#151515] p-2.5 text-center">
+                <div className="rounded-md border border-[#2A2A2A] bg-[#151515] p-2.5 text-center">
                   <span className="flex items-center justify-center gap-1 text-[11px] text-[#A3A3A3]">
                     <TrendingUp className="size-3" /> Recorded Profit
                   </span>
@@ -358,7 +358,7 @@ export function SalesCalendar({
                     {formatINR(selectedBucket.totalProfit, currencySymbol)}
                   </strong>
                 </div>
-                <div className="rounded-lg border border-[#2A2A2A] bg-[#151515] p-2.5 text-center">
+                <div className="rounded-md border border-[#2A2A2A] bg-[#151515] p-2.5 text-center">
                   <span className="flex items-center justify-center gap-1 text-[11px] text-[#A3A3A3]">
                     <ReceiptText className="size-3" /> Units
                   </span>
@@ -381,7 +381,7 @@ export function SalesCalendar({
                 {selectedBucket.bills.map((b) => (
                   <div
                     key={b.id}
-                    className="rounded-lg border border-[#2A2A2A] bg-[#151515] p-2.5 text-xs"
+                    className="rounded-md border border-[#2A2A2A] bg-[#151515] p-2.5 text-xs"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5">
