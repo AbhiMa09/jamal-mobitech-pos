@@ -204,20 +204,20 @@ export function SalesCalendar({
   }, [selectedBucket]);
 
   return (
-    <Card className="rounded-[12px] border-[#DADCE0] bg-[#FFFFFF] text-[#1F1F1F]">
-      <CardHeader className="flex flex-col gap-3 border-b border-[#DADCE0] pb-4 sm:flex-row sm:items-center sm:justify-between">
+    <Card className="rounded-[12px] border-[#2A2A2A] bg-[#151515] text-white">
+      <CardHeader className="flex flex-col gap-3 border-b border-[#2A2A2A] pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <CardTitle className="flex items-center gap-2 text-lg font-extrabold text-[#1F1F1F]">
-            <CalendarDays className="size-5 text-[#1A73E8]" />
+          <CardTitle className="flex items-center gap-2 text-lg font-extrabold text-white">
+            <CalendarDays className="size-5 text-[#FFC20E]" />
             Daily Sales Calendar
           </CardTitle>
-          <CardDescription className="text-xs text-[#5F6368]">
+          <CardDescription className="text-xs text-[#A3A3A3]">
             Tap any date to inspect that day&apos;s total sales, profit, and bills
           </CardDescription>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Badge className="bg-[#F1F3F4] px-2.5 py-1 text-xs font-semibold text-[#1A73E8] hover:bg-[#F1F3F4]">
+          <Badge className="bg-[#1F1F1F] px-2.5 py-1 text-xs font-semibold text-[#FFC20E] hover:bg-[#1F1F1F]">
             {monthLabel}: {formatINR(monthTotals.revenue, currencySymbol)} ({monthTotals.bills}{" "}
             {monthTotals.bills === 1 ? "bill" : "bills"})
           </Badge>
@@ -227,7 +227,7 @@ export function SalesCalendar({
               size="icon"
               variant="outline"
               aria-label="Previous month"
-              className="size-8 border-[#DADCE0] bg-[#F1F3F4] text-[#1F1F1F] hover:bg-[#DADCE0]"
+              className="size-8 border-[#2A2A2A] bg-[#1F1F1F] text-white hover:bg-[#2A2A2A]"
               onClick={prevMonth}
             >
               <ChevronLeft className="size-4" />
@@ -236,7 +236,7 @@ export function SalesCalendar({
               type="button"
               size="sm"
               variant="outline"
-              className="h-8 border-[#DADCE0] bg-[#F1F3F4] px-2.5 text-xs text-[#1F1F1F] hover:bg-[#DADCE0]"
+              className="h-8 border-[#2A2A2A] bg-[#1F1F1F] px-2.5 text-xs text-white hover:bg-[#2A2A2A]"
               onClick={jumpToToday}
             >
               Today
@@ -246,7 +246,7 @@ export function SalesCalendar({
               size="icon"
               variant="outline"
               aria-label="Next month"
-              className="size-8 border-[#DADCE0] bg-[#F1F3F4] text-[#1F1F1F] hover:bg-[#DADCE0]"
+              className="size-8 border-[#2A2A2A] bg-[#1F1F1F] text-white hover:bg-[#2A2A2A]"
               onClick={nextMonth}
             >
               <ChevronRight className="size-4" />
@@ -258,7 +258,7 @@ export function SalesCalendar({
       <CardContent className="grid grid-cols-1 gap-5 pt-4 lg:grid-cols-[1.2fr_1fr]">
         {/* Calendar Grid */}
         <div>
-          <div className="mb-2 grid grid-cols-7 gap-1 text-center text-xs font-semibold text-[#5F6368]">
+          <div className="mb-2 grid grid-cols-7 gap-1 text-center text-xs font-semibold text-[#A3A3A3]">
             {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
               <div key={d} className="py-1">
                 {d}
@@ -268,7 +268,7 @@ export function SalesCalendar({
 
           <div className="grid grid-cols-7 gap-1.5">
             {Array.from({ length: startWeekday }).map((_, i) => (
-              <div key={`empty-${i}`} className="min-h-14 rounded-lg bg-[#F8F9FA]/40" />
+              <div key={`empty-${i}`} className="min-h-14 rounded-lg bg-[#0B0B0B]/40" />
             ))}
             {Array.from({ length: daysInMonth }).map((_, idx) => {
               const day = idx + 1;
@@ -284,34 +284,34 @@ export function SalesCalendar({
                   onClick={() => setSelectedDateKey(dateKey)}
                   className={
                     isSelected
-                      ? "flex min-h-14 flex-col justify-between rounded-lg border-2 border-[#1A73E8] bg-[#F1F3F4] p-1.5 text-left transition-colors"
+                      ? "flex min-h-14 flex-col justify-between rounded-lg border-2 border-[#FFC20E] bg-[#1F1F1F] p-1.5 text-left transition-colors"
                       : bucket
-                        ? "flex min-h-14 flex-col justify-between rounded-lg border border-[#DADCE0] bg-[#F1F3F4]/70 p-1.5 text-left hover:border-[#1A73E8]/60"
-                        : "flex min-h-14 flex-col justify-between rounded-lg border border-[#DADCE0]/60 bg-[#F8F9FA]/60 p-1.5 text-left hover:border-[#DADCE0]"
+                        ? "flex min-h-14 flex-col justify-between rounded-lg border border-[#2A2A2A] bg-[#1F1F1F]/70 p-1.5 text-left hover:border-[#FFC20E]/60"
+                        : "flex min-h-14 flex-col justify-between rounded-lg border border-[#2A2A2A]/60 bg-[#0B0B0B]/60 p-1.5 text-left hover:border-[#2A2A2A]"
                   }
                 >
                   <div className="flex items-center justify-between">
                     <span
                       className={
                         isToday
-                          ? "flex size-5 items-center justify-center rounded-full bg-[#1A73E8] text-[11px] font-extrabold text-[#F8F9FA]"
-                          : "text-xs font-bold text-[#1F1F1F]"
+                          ? "flex size-5 items-center justify-center rounded-full bg-[#FFC20E] text-[11px] font-extrabold text-[#0B0B0B]"
+                          : "text-xs font-bold text-white"
                       }
                     >
                       {day}
                     </span>
                     {bucket && (
-                      <span className="text-[10px] font-medium text-[#5F6368]">
+                      <span className="text-[10px] font-medium text-[#A3A3A3]">
                         {bucket.bills.length}b
                       </span>
                     )}
                   </div>
                   {bucket ? (
-                    <span className="truncate text-[11px] font-extrabold text-[#1A73E8]">
+                    <span className="truncate text-[11px] font-extrabold text-[#FFC20E]">
                       {formatINR(bucket.totalRevenue, currencySymbol)}
                     </span>
                   ) : (
-                    <span className="text-[10px] text-[#5F6368]/40">—</span>
+                    <span className="text-[10px] text-[#A3A3A3]/40">—</span>
                   )}
                 </button>
               );
@@ -320,55 +320,55 @@ export function SalesCalendar({
         </div>
 
         {/* Selected Day Details */}
-        <div className="space-y-3 rounded-[12px] border border-[#DADCE0] bg-[#F8F9FA] p-4">
-          <div className="flex items-center justify-between border-b border-[#DADCE0] pb-2.5">
-            <h3 className="text-sm font-extrabold text-[#1F1F1F]">
+        <div className="space-y-3 rounded-[12px] border border-[#2A2A2A] bg-[#0B0B0B] p-4">
+          <div className="flex items-center justify-between border-b border-[#2A2A2A] pb-2.5">
+            <h3 className="text-sm font-extrabold text-white">
               {selectedDateLabel}
             </h3>
-            <Badge className="bg-[#F1F3F4] text-xs text-[#1A73E8] hover:bg-[#F1F3F4]">
+            <Badge className="bg-[#1F1F1F] text-xs text-[#FFC20E] hover:bg-[#1F1F1F]">
               {selectedBucket?.bills.length ?? 0}{" "}
               {(selectedBucket?.bills.length ?? 0) === 1 ? "Bill" : "Bills"}
             </Badge>
           </div>
 
           {loading ? (
-            <p className="py-6 text-center text-xs text-[#5F6368]">
+            <p className="py-6 text-center text-xs text-[#A3A3A3]">
               Loading calendar sales...
             </p>
           ) : !selectedBucket ? (
-            <p className="py-8 text-center text-xs text-[#5F6368]">
+            <p className="py-8 text-center text-xs text-[#A3A3A3]">
               No bills recorded on this date.
             </p>
           ) : (
             <>
               <div className="grid grid-cols-3 gap-2">
-                <div className="rounded-lg border border-[#DADCE0] bg-[#FFFFFF] p-2.5 text-center">
-                  <span className="flex items-center justify-center gap-1 text-[11px] text-[#5F6368]">
+                <div className="rounded-lg border border-[#2A2A2A] bg-[#151515] p-2.5 text-center">
+                  <span className="flex items-center justify-center gap-1 text-[11px] text-[#A3A3A3]">
                     <IndianRupee className="size-3" /> Total
                   </span>
-                  <strong className="mt-0.5 block text-sm font-extrabold text-[#1A73E8]">
+                  <strong className="mt-0.5 block text-sm font-extrabold text-[#FFC20E]">
                     {formatINR(selectedBucket.totalRevenue, currencySymbol)}
                   </strong>
                 </div>
-                <div className="rounded-lg border border-[#DADCE0] bg-[#FFFFFF] p-2.5 text-center">
-                  <span className="flex items-center justify-center gap-1 text-[11px] text-[#5F6368]">
+                <div className="rounded-lg border border-[#2A2A2A] bg-[#151515] p-2.5 text-center">
+                  <span className="flex items-center justify-center gap-1 text-[11px] text-[#A3A3A3]">
                     <TrendingUp className="size-3" /> Recorded Profit
                   </span>
-                  <strong className="mt-0.5 block text-sm font-extrabold text-[#1F1F1F]">
+                  <strong className="mt-0.5 block text-sm font-extrabold text-white">
                     {formatINR(selectedBucket.totalProfit, currencySymbol)}
                   </strong>
                 </div>
-                <div className="rounded-lg border border-[#DADCE0] bg-[#FFFFFF] p-2.5 text-center">
-                  <span className="flex items-center justify-center gap-1 text-[11px] text-[#5F6368]">
+                <div className="rounded-lg border border-[#2A2A2A] bg-[#151515] p-2.5 text-center">
+                  <span className="flex items-center justify-center gap-1 text-[11px] text-[#A3A3A3]">
                     <ReceiptText className="size-3" /> Units
                   </span>
-                  <strong className="mt-0.5 block text-sm font-extrabold text-[#1F1F1F]">
+                  <strong className="mt-0.5 block text-sm font-extrabold text-white">
                     {selectedBucket.totalUnits}
                   </strong>
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-2 text-xs text-[#5F6368]">
+              <div className="flex flex-wrap gap-2 text-xs text-[#A3A3A3]">
                 <span>Payments on these bills</span>
                 <span>Cash: {formatINR(paymentSplit.cash, currencySymbol)}</span>
                 <span>·</span>
@@ -381,14 +381,14 @@ export function SalesCalendar({
                 {selectedBucket.bills.map((b) => (
                   <div
                     key={b.id}
-                    className="rounded-lg border border-[#DADCE0] bg-[#FFFFFF] p-2.5 text-xs"
+                    className="rounded-lg border border-[#2A2A2A] bg-[#151515] p-2.5 text-xs"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono font-bold text-[#1A73E8]">
+                        <span className="font-mono font-bold text-[#FFC20E]">
                           #{b.billNo}
                         </span>
-                        <span className="text-[#5F6368]">
+                        <span className="text-[#A3A3A3]">
                           {new Date(b.createdAt).toLocaleTimeString("en-IN", {
                             hour: "2-digit",
                             minute: "2-digit",
@@ -396,13 +396,13 @@ export function SalesCalendar({
                         </span>
                         <Badge
                           variant="outline"
-                          className="border-[#DADCE0] bg-[#F1F3F4] px-1.5 py-0 text-[10px] uppercase text-[#1F1F1F]"
+                          className="border-[#2A2A2A] bg-[#1F1F1F] px-1.5 py-0 text-[10px] uppercase text-white"
                         >
                           {b.paymentMethod}
                         </Badge>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="font-extrabold text-[#1F1F1F]">
+                        <span className="font-extrabold text-white">
                           {formatINR(b.totalSale, currencySymbol)}
                         </span>
                         <button

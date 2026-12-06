@@ -45,7 +45,7 @@ void main() {
     final selected = tester.widget<Material>(
       find.byKey(const ValueKey('nav-Settings')),
     );
-    expect(selected.color, const Color(0xff1a73e8));
+    expect(selected.color, const Color(0xffffc20e));
     expect(find.text('0/40'), findsNothing);
     expect(find.text('0/60'), findsNothing);
     expect(find.text('0/100'), findsNothing);

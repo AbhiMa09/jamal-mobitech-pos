@@ -263,21 +263,21 @@ export function DueManager({
     <div className="space-y-5">
       {/* Top Summary Strip */}
       <div className={`grid grid-cols-1 gap-3 ${isAdmin ? "sm:grid-cols-3" : "sm:grid-cols-1"}`}>
-        <Card className="rounded-[12px] border-[#DADCE0] bg-[#FFFFFF]">
+        <Card className="rounded-[12px] border-[#2A2A2A] bg-[#151515]">
           <CardContent className="p-4">
-            <p className="text-xs font-medium text-[#5F6368]">
+            <p className="text-xs font-medium text-[#A3A3A3]">
               Pending Customer Dues ({pendingDues.length})
             </p>
-            <strong className="mt-1 block text-2xl font-extrabold text-[#1A73E8]">
+            <strong className="mt-1 block text-2xl font-extrabold text-[#FFC20E]">
               {formatINR(totalPendingDue, sym)}
             </strong>
           </CardContent>
         </Card>
         {isAdmin && (
           <>
-            <Card className="rounded-[12px] border-[#DADCE0] bg-[#FFFFFF]">
+            <Card className="rounded-[12px] border-[#2A2A2A] bg-[#151515]">
               <CardContent className="p-4">
-                <p className="text-xs font-medium text-[#5F6368]">
+                <p className="text-xs font-medium text-[#A3A3A3]">
                   Expected Profit on Pending Dues
                 </p>
                 <strong className="mt-1 block text-2xl font-extrabold text-[#3DDC84]">
@@ -285,12 +285,12 @@ export function DueManager({
                 </strong>
               </CardContent>
             </Card>
-            <Card className="rounded-[12px] border-[#DADCE0] bg-[#FFFFFF]">
+            <Card className="rounded-[12px] border-[#2A2A2A] bg-[#151515]">
               <CardContent className="p-4">
-                <p className="text-xs font-medium text-[#5F6368]">
+                <p className="text-xs font-medium text-[#A3A3A3]">
                   {monthKey} Expenses (Unpaid: {formatINR(totalMonthDue, sym)})
                 </p>
-                <strong className="mt-1 block text-2xl font-extrabold text-[#1F1F1F]">
+                <strong className="mt-1 block text-2xl font-extrabold text-white">
                   {formatINR(totalMonthExpense, sym)}
                 </strong>
               </CardContent>
@@ -300,19 +300,19 @@ export function DueManager({
       </div>
 
       {/* Monthly Fixed/Variable Expenses (Admin Only) */}
-      {isAdmin && <Card className="rounded-[12px] border-[#DADCE0] bg-[#FFFFFF] text-[#1F1F1F]">
+      {isAdmin && <Card className="rounded-[12px] border-[#2A2A2A] bg-[#151515] text-white">
         <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <CardTitle className="flex items-center gap-2 text-lg font-extrabold text-[#1F1F1F]">
-              <Zap className="size-5 text-[#1A73E8]" />
+            <CardTitle className="flex items-center gap-2 text-lg font-extrabold text-white">
+              <Zap className="size-5 text-[#FFC20E]" />
               Monthly Salary, Electricity &amp; Rent
             </CardTitle>
-            <CardDescription className="text-xs text-[#5F6368]">
+            <CardDescription className="text-xs text-[#A3A3A3]">
               Set different amounts every month and mark Paid or Due
             </CardDescription>
           </div>
           <div className="flex items-center gap-2">
-            <Label htmlFor="expenseMonth" className="text-xs text-[#5F6368]">
+            <Label htmlFor="expenseMonth" className="text-xs text-[#A3A3A3]">
               Month:
             </Label>
             <Input
@@ -322,28 +322,28 @@ export function DueManager({
               onChange={(e) => {
                 if (e.target.value) setMonthKey(e.target.value);
               }}
-              className="h-9 w-40 border-[#DADCE0] bg-[#F1F3F4] text-xs text-[#1F1F1F]"
+              className="h-9 w-40 border-[#2A2A2A] bg-[#1F1F1F] text-xs text-white"
             />
           </div>
         </CardHeader>
         <CardContent className="space-y-2.5">
           {loading && expenses.length === 0 ? (
-            <p className="py-4 text-center text-xs text-[#5F6368]">Loading...</p>
+            <p className="py-4 text-center text-xs text-[#A3A3A3]">Loading...</p>
           ) : (
             expenses.map((exp) => (
               <div
                 key={exp.id}
-                className="flex flex-col gap-2.5 rounded-[12px] border border-[#DADCE0] bg-[#F8F9FA] p-3 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-2.5 rounded-[12px] border border-[#2A2A2A] bg-[#0B0B0B] p-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="text-sm font-bold text-[#1F1F1F]">
+                  <span className="text-sm font-bold text-white">
                     {exp.label}
                   </span>
                   <Badge
                     className={
                       exp.status === "paid"
                         ? "bg-[#3DDC84]/15 text-[#3DDC84] hover:bg-[#3DDC84]/15"
-                        : "bg-[#C5221F]/15 text-[#C5221F] hover:bg-[#C5221F]/15"
+                        : "bg-[#FF5A4E]/15 text-[#FF5A4E] hover:bg-[#FF5A4E]/15"
                     }
                   >
                     {exp.status === "paid" ? "Paid" : "Due"}
@@ -352,7 +352,7 @@ export function DueManager({
 
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="relative w-36">
-                    <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-[#5F6368]">
+                    <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-[#A3A3A3]">
                       {sym}
                     </span>
                     <Input
@@ -366,7 +366,7 @@ export function DueManager({
                           [exp.id]: e.target.value,
                         }))
                       }
-                      className="h-9 border-[#DADCE0] bg-[#F1F3F4] pl-7 text-sm font-bold text-[#1F1F1F]"
+                      className="h-9 border-[#2A2A2A] bg-[#1F1F1F] pl-7 text-sm font-bold text-white"
                     />
                   </div>
                   <Button
@@ -375,9 +375,9 @@ export function DueManager({
                     variant="outline"
                     disabled={savingId === exp.id}
                     onClick={() => saveExpense(exp)}
-                    className="h-9 border-[#DADCE0] bg-[#F1F3F4] text-xs text-[#1F1F1F] hover:bg-[#DADCE0]"
+                    className="h-9 border-[#2A2A2A] bg-[#1F1F1F] text-xs text-white hover:bg-[#2A2A2A]"
                   >
-                    <Save className="mr-1 size-3.5 text-[#1A73E8]" />
+                    <Save className="mr-1 size-3.5 text-[#FFC20E]" />
                     Save
                   </Button>
                   <Button
@@ -389,8 +389,8 @@ export function DueManager({
                     }
                     className={
                       exp.status === "paid"
-                        ? "h-9 bg-[#F1F3F4] text-xs text-[#5F6368] hover:bg-[#DADCE0]"
-                        : "h-9 bg-gradient-to-b from-[#1557B0] to-[#1A73E8] text-xs font-extrabold text-[#F8F9FA]"
+                        ? "h-9 bg-[#1F1F1F] text-xs text-[#A3A3A3] hover:bg-[#2A2A2A]"
+                        : "h-9 bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] text-xs font-extrabold text-[#0B0B0B]"
                     }
                   >
                     {exp.status === "paid" ? "Mark Due" : "Mark Paid"}
@@ -407,7 +407,7 @@ export function DueManager({
         <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2>
-              <Wallet className="size-4.5 text-[#1A73E8]" />
+              <Wallet className="size-4.5 text-[#FFC20E]" />
               Customer Due Register
             </h2>
             <p className="sub mb-0!">
@@ -420,7 +420,7 @@ export function DueManager({
             type="button"
             size="sm"
             onClick={() => setAddDueOpen(true)}
-            className="bg-gradient-to-b from-[#1557B0] to-[#1A73E8] font-extrabold text-[#F8F9FA]"
+            className="bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] font-extrabold text-[#0B0B0B]"
           >
             <Plus className="mr-1 size-4" />
             New Due User
@@ -454,7 +454,7 @@ export function DueManager({
                     <td className="title" data-label="Customer">
                       {due.customerName}
                       {due.customerPhone && (
-                        <span className="ml-1.5 text-xs font-normal text-[#5F6368]">
+                        <span className="ml-1.5 text-xs font-normal text-[#A3A3A3]">
                           ({due.customerPhone})
                         </span>
                       )}
@@ -469,7 +469,7 @@ export function DueManager({
                     <td data-label="Product">
                       {due.itemName}
                       {due.notes && (
-                        <span className="ml-1.5 text-xs text-[#5F6368]">
+                        <span className="ml-1.5 text-xs text-[#A3A3A3]">
                           ({due.notes})
                         </span>
                       )}
@@ -479,7 +479,7 @@ export function DueManager({
                         {formatINR(due.buyPrice ?? 0, sym)}
                       </td>
                     )}
-                    <td className="num font-bold text-[#1A73E8]" data-label="Due Amount">
+                    <td className="num font-bold text-[#FFC20E]" data-label="Due Amount">
                       {formatINR(due.sellPrice, sym)}
                     </td>
                     {isAdmin && (
@@ -509,7 +509,7 @@ export function DueManager({
                             size="sm"
                             variant="outline"
                             onClick={() => toggleDueStatus(due)}
-                            className="h-7 border-[#DADCE0] bg-[#F1F3F4] px-2 text-xs text-[#1F1F1F] hover:bg-[#DADCE0]"
+                            className="h-7 border-[#2A2A2A] bg-[#1F1F1F] px-2 text-xs text-white hover:bg-[#2A2A2A]"
                           >
                             {due.status === "pending" ? "Confirm Paid" : "Reopen"}
                           </Button>
@@ -632,7 +632,7 @@ export function DueManager({
               <Button
                 type="submit"
                 disabled={submittingDue}
-                className="bg-gradient-to-b from-[#1557B0] to-[#1A73E8] font-extrabold text-[#F8F9FA]"
+                className="bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] font-extrabold text-[#0B0B0B]"
               >
                 {submittingDue ? "Saving..." : "Save Due"}
               </Button>
@@ -660,7 +660,7 @@ export function DueManager({
               type="button"
               disabled={settling}
               onClick={() => settleTarget && settleDueWithPayment(settleTarget, "cash")}
-              className="h-12 justify-between bg-gradient-to-b from-[#1557B0] to-[#1A73E8] px-4 text-sm font-extrabold text-[#F8F9FA]"
+              className="h-12 justify-between bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] px-4 text-sm font-extrabold text-[#0B0B0B]"
             >
               <span>Offline (Cash)</span>
               <span>💵</span>
@@ -670,7 +670,7 @@ export function DueManager({
               variant="outline"
               disabled={settling}
               onClick={() => settleTarget && settleDueWithPayment(settleTarget, "upi")}
-              className="h-12 justify-between border-[#1A73E8] px-4 text-sm font-bold text-white hover:bg-[#1A73E8]/15"
+              className="h-12 justify-between border-[#FFC20E] px-4 text-sm font-bold text-white hover:bg-[#FFC20E]/15"
             >
               <span>Online (UPI / QR)</span>
               <span>📱</span>
@@ -680,7 +680,7 @@ export function DueManager({
               variant="outline"
               disabled={settling}
               onClick={() => settleTarget && settleDueWithPayment(settleTarget, "card")}
-              className="h-11 justify-between border-[#DADCE0] px-4 text-xs font-semibold text-[#5F6368] hover:text-[#1F1F1F]"
+              className="h-11 justify-between border-[#2A2A2A] px-4 text-xs font-semibold text-[#A3A3A3] hover:text-white"
             >
               <span>Online (Card)</span>
               <span>💳</span>

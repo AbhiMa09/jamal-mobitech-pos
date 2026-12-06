@@ -67,13 +67,13 @@ export function AdminDashboard({
   return (
     <div className="space-y-6">
       {/* Header & Summary */}
-      <Card className="rounded-[12px] border-[#DADCE0] bg-[#FFFFFF] text-[#1F1F1F]">
+      <Card className="rounded-[12px] border-[#2A2A2A] bg-[#151515] text-white">
         <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <CardTitle className="text-xl font-extrabold text-[#1F1F1F]">
+            <CardTitle className="text-xl font-extrabold text-white">
               Business Summary
             </CardTitle>
-            <CardDescription className="text-xs text-[#5F6368]">
+            <CardDescription className="text-xs text-[#A3A3A3]">
               Live SQL totals from registered executive &amp; admin bills
             </CardDescription>
           </div>
@@ -84,7 +84,7 @@ export function AdminDashboard({
                 if (val) onRangeChange(val);
               }}
             >
-              <SelectTrigger className="w-36 border-[#DADCE0] bg-[#F1F3F4] text-[#1F1F1F]">
+              <SelectTrigger className="w-36 border-[#2A2A2A] bg-[#1F1F1F] text-white">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -98,7 +98,7 @@ export function AdminDashboard({
             <Button
               render={<a href="/api/bills/export" download />}
               nativeButton={false}
-              className="bg-gradient-to-b from-[#1557B0] to-[#1A73E8] font-bold text-[#F8F9FA] hover:brightness-105"
+              className="bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] font-bold text-[#0B0B0B] hover:brightness-105"
             >
               <Download className="mr-1.5 size-4" />
               Export Bills CSV
@@ -107,53 +107,53 @@ export function AdminDashboard({
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-            <Card className="border-[#DADCE0] bg-[#F1F3F4]">
+            <Card className="border-[#2A2A2A] bg-[#1F1F1F]">
               <CardContent className="p-4 text-center">
-                <div className="flex items-center justify-center gap-1 text-xs font-medium text-[#5F6368]">
+                <div className="flex items-center justify-center gap-1 text-xs font-medium text-[#A3A3A3]">
                   <IndianRupee className="size-3.5" /> Total Sales Revenue
                 </div>
-                <strong className="mt-1 block text-2xl font-extrabold text-[#1A73E8]">
+                <strong className="mt-1 block text-2xl font-extrabold text-[#FFC20E]">
                   {formatINR(s.totalRevenue, sym)}
                 </strong>
               </CardContent>
             </Card>
-            <Card className="border-[#DADCE0] bg-[#F1F3F4]">
+            <Card className="border-[#2A2A2A] bg-[#1F1F1F]">
               <CardContent className="p-4 text-center">
-                <div className="flex items-center justify-center gap-1 text-xs font-medium text-[#5F6368]">
+                <div className="flex items-center justify-center gap-1 text-xs font-medium text-[#A3A3A3]">
                   <TrendingUp className="size-3.5" /> Net Profit Earned
                 </div>
-                <strong className="mt-1 block text-2xl font-extrabold text-[#1F1F1F]">
+                <strong className="mt-1 block text-2xl font-extrabold text-white">
                   {formatINR(s.totalProfit, sym)}
                 </strong>
                 {!!s.pendingCostBills && <div className="mt-1 text-xs text-amber-300">{s.pendingCostBills} bills awaiting buying cost</div>}
               </CardContent>
             </Card>
-            <Card className="border-[#DADCE0] bg-[#F1F3F4]">
+            <Card className="border-[#2A2A2A] bg-[#1F1F1F]">
               <CardContent className="p-4 text-center">
-                <div className="flex items-center justify-center gap-1 text-xs font-medium text-[#5F6368]">
+                <div className="flex items-center justify-center gap-1 text-xs font-medium text-[#A3A3A3]">
                   <ReceiptText className="size-3.5" /> Bills Registered
                 </div>
-                <strong className="mt-1 block text-2xl font-extrabold text-[#1F1F1F]">
+                <strong className="mt-1 block text-2xl font-extrabold text-white">
                   {s.totalBills}
                 </strong>
               </CardContent>
             </Card>
-            <Card className="border-[#DADCE0] bg-[#F1F3F4]">
+            <Card className="border-[#2A2A2A] bg-[#1F1F1F]">
               <CardContent className="p-4 text-center">
-                <div className="flex items-center justify-center gap-1 text-xs font-medium text-[#5F6368]">
+                <div className="flex items-center justify-center gap-1 text-xs font-medium text-[#A3A3A3]">
                   <Package className="size-3.5" /> Total Units Sold
                 </div>
-                <strong className="mt-1 block text-2xl font-extrabold text-[#1F1F1F]">
+                <strong className="mt-1 block text-2xl font-extrabold text-white">
                   {s.totalUnits}
                 </strong>
               </CardContent>
             </Card>
-            <Card className="col-span-2 border-[#DADCE0] bg-[#F1F3F4] lg:col-span-1">
+            <Card className="col-span-2 border-[#2A2A2A] bg-[#1F1F1F] lg:col-span-1">
               <CardContent className="p-4 text-center">
-                <div className="flex items-center justify-center gap-1 text-xs font-medium text-[#5F6368]">
-                  <AlertTriangle className="size-3.5 text-[#C5221F]" /> Out of Stock
+                <div className="flex items-center justify-center gap-1 text-xs font-medium text-[#A3A3A3]">
+                  <AlertTriangle className="size-3.5 text-[#FF5A4E]" /> Out of Stock
                 </div>
-                <strong className="mt-1 block text-2xl font-extrabold text-[#C5221F]">
+                <strong className="mt-1 block text-2xl font-extrabold text-[#FF5A4E]">
                   {zeroStockCount}
                 </strong>
               </CardContent>
@@ -166,9 +166,9 @@ export function AdminDashboard({
                 <Badge
                   key={pm.method}
                   variant="outline"
-                  className="border-[#DADCE0] bg-[#F1F3F4] px-3 py-1 text-xs text-[#1F1F1F]"
+                  className="border-[#2A2A2A] bg-[#1F1F1F] px-3 py-1 text-xs text-white"
                 >
-                  <span className="font-bold uppercase text-[#1A73E8]">{pm.method}:</span>
+                  <span className="font-bold uppercase text-[#FFC20E]">{pm.method}:</span>
                   <span className="ml-1">
                     {pm.bills} bills ({formatINR(pm.revenue, sym)})
                   </span>
@@ -189,7 +189,7 @@ export function AdminDashboard({
       {/* Restock Needed */}
       <section className="panel panel--warn">
         <h2>
-          <AlertTriangle className="size-4.5 text-[#1A73E8]" />
+          <AlertTriangle className="size-4.5 text-[#FFC20E]" />
           Restock Needed
         </h2>
         <p className="sub">Products with zero available stock.</p>

@@ -13,12 +13,12 @@ part 'live_catalog.dart';
 
 void main() => runApp(const MobitechApp());
 
-const _background = Color(0xffF8F9FA);
-const _panel = Color(0xffFFFFFF);
-const _border = Color(0xffDADCE0);
-const _muted = Color(0xff5F6368);
-const _gold = Color(0xff1A73E8);
-const appVersion = '1.2.2';
+const _background = Color(0xff101012);
+const _panel = Color(0xff19191c);
+const _border = Color(0xff343438);
+const _muted = Color(0xffb6b4bf);
+const _gold = Color(0xffffc20e);
+const appVersion = '1.2.3';
 
 bool isNewerAppVersion(String latest, String current) {
   List<int> parse(String raw) {
@@ -62,18 +62,16 @@ class MobitechApp extends StatelessWidget {
     title: 'Jamal Mobitech POS',
     debugShowCheckedModeBanner: false,
     theme: ThemeData(
-      brightness: Brightness.light,
+      brightness: Brightness.dark,
       scaffoldBackgroundColor: _background,
-      colorScheme: const ColorScheme.light(
+      colorScheme: const ColorScheme.dark(
         primary: _gold,
-        onPrimary: Colors.white,
+        onPrimary: Color(0xff271900),
         surface: _panel,
-        onSurface: Color(0xff1F1F1F),
         outline: _border,
       ),
       appBarTheme: const AppBarTheme(
-        backgroundColor: _panel,
-        foregroundColor: Color(0xff1F1F1F),
+        backgroundColor: _background,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
       ),
@@ -401,9 +399,9 @@ class _SessionNotice extends StatelessWidget implements PreferredSizeWidget {
           : const EdgeInsets.fromLTRB(12, 0, 12, 8),
       padding: EdgeInsets.only(left: compact ? 8 : 12),
       decoration: BoxDecoration(
-        color: success ? const Color(0xffE6F4EA) : const Color(0xffE8F0FE),
+        color: success ? const Color(0xff102419) : const Color(0xff07192d),
         border: Border.all(
-          color: success ? const Color(0xffCEEAD6) : const Color(0xffD2E3FC),
+          color: success ? const Color(0xff28513a) : const Color(0xff244166),
         ),
         borderRadius: BorderRadius.circular(12),
       ),
@@ -412,7 +410,7 @@ class _SessionNotice extends StatelessWidget implements PreferredSizeWidget {
           Icon(
             success ? Icons.check_circle_outline : Icons.info_outline,
             size: compact ? 15 : 19,
-            color: success ? const Color(0xff137333) : const Color(0xff1A73E8),
+            color: success ? const Color(0xff9ae5b7) : const Color(0xff9bc9ff),
           ),
           SizedBox(width: compact ? 5 : 10),
           Expanded(

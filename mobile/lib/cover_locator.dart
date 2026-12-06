@@ -106,18 +106,18 @@ class _CutoutPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    final bodyPaint = Paint()..color = const Color(0xffF1F3F4);
+    final bodyPaint = Paint()..color = const Color(0xff0f0f11);
     final bodyBorder = Paint()
-      ..color = const Color(0xff9AA0A6)
+      ..color = const Color(0xff52525b)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
-    final islandPaint = Paint()..color = const Color(0xffE8EAED);
+    final islandPaint = Paint()..color = const Color(0xff1f1f24);
     final cutoutStroke = Paint()
       ..color = _gold
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.4;
     final lensPaint = Paint()..color = _gold;
-    final flashPaint = Paint()..color = const Color(0xff1F1F1F);
+    final flashPaint = Paint()..color = Colors.white;
 
     final bodyRect = RRect.fromRectAndRadius(
       Rect.fromLTWH(w * 0.08, h * 0.04, w * 0.84, h * 0.92),
@@ -865,7 +865,7 @@ class _CoverLocatorPageState extends State<CoverLocatorPage> {
                   OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(
                       backgroundColor: shuffleMode
-                          ? const Color(0xffE8F0FE)
+                          ? const Color(0xff29220d)
                           : _panel,
                       side: BorderSide(
                         color: shuffleMode ? _gold : _border,
@@ -889,7 +889,7 @@ class _CoverLocatorPageState extends State<CoverLocatorPage> {
                       shuffleMode ? 'Done' : 'Shuffle',
                       style: TextStyle(
                         fontSize: 12,
-                        color: shuffleMode ? _gold : const Color(0xff1F1F1F),
+                        color: shuffleMode ? _gold : Colors.white,
                       ),
                     ),
                   ),
@@ -910,7 +910,7 @@ class _CoverLocatorPageState extends State<CoverLocatorPage> {
                       'Block',
                       style: TextStyle(
                         fontSize: 12,
-                        color: Color(0xff1F1F1F),
+                        color: Colors.white,
                       ),
                     ),
                   ),
@@ -964,7 +964,7 @@ class _CoverLocatorPageState extends State<CoverLocatorPage> {
                               decoration: BoxDecoration(
                                 color: swapSourceRackId == rack.rackId ||
                                         highlighted.contains(rack.rackId)
-                                    ? const Color(0xffE8F0FE)
+                                    ? const Color(0xff29220d)
                                     : _panel,
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
@@ -997,7 +997,7 @@ class _CoverLocatorPageState extends State<CoverLocatorPage> {
                                                   swapSourceRackId ==
                                                       rack.rackId
                                               ? _gold
-                                              : const Color(0xff1F1F1F),
+                                              : Colors.white,
                                         ),
                                       ),
                                       Row(

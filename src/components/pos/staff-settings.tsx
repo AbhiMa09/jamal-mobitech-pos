@@ -290,7 +290,7 @@ export function StaffSettings({
           <div className="rounded-md border">
             <Table>
               <TableHeader>
-                <TableRow className="bg-[#F1F3F4]">
+                <TableRow className="bg-[#1F1F1F]">
                   <TableHead>Username</TableHead>
                   <TableHead>Display Name</TableHead>
                   <TableHead>Role</TableHead>

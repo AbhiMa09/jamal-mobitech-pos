@@ -1,0 +1,15 @@
+{
+  "0": "inventory-manager.tsx",
+  "1": "cover-locator.tsx",
+  "2": "billing-counter.tsx",
+  "3": "pos-app.tsx",
+  "4": "getDb",
+  "5": "getSessionUser",
+  "6": "auth.ts",
+  "7": "BillingCounter",
+  "8": "dropdown-menu.tsx",
+  "9": "schema.ts",
+  "10": "ref_next",
+  "11": "index.ts",
+  "12": "layout.tsx"
+}

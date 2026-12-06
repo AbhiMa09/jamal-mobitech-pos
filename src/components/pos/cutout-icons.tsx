@@ -30,9 +30,9 @@ export const CUTOUT_SHORT_LABELS: Record<string, string> = {
 
 export function CutoutSvgIcon({ tag, className = "size-11" }: CutoutIconProps) {
   const bodyStroke = "#52525B";
-  const cutoutStroke = "#1A73E8";
-  const lensFill = "#1A73E8";
-  const islandFill = "#F1F3F4";
+  const cutoutStroke = "#FFC20E";
+  const lensFill = "#FFC20E";
+  const islandFill = "#1F1F1F";
 
   return (
     <svg
@@ -77,7 +77,7 @@ export function CutoutSvgIcon({ tag, className = "size-11" }: CutoutIconProps) {
           <circle cx="14" cy="11.5" r="2.7" fill={lensFill} />
           <circle cx="14" cy="19.5" r="2.7" fill={lensFill} />
           <circle cx="14" cy="27.5" r="2.7" fill={lensFill} />
-          <circle cx="20.5" cy="15.5" r="1.4" fill="#FFFFFF" />
+          <circle cx="20.5" cy="15.5" r="1.4" fill="#151515" />
         </>
       )}
 
@@ -131,7 +131,7 @@ export function CutoutSvgIcon({ tag, className = "size-11" }: CutoutIconProps) {
           <rect x="10" y="7" width="11" height="20" rx="5.5" fill={islandFill} stroke={cutoutStroke} strokeWidth="1.5" />
           <circle cx="15.5" cy="12.5" r="2.5" fill={lensFill} />
           <circle cx="15.5" cy="21" r="2.5" fill={lensFill} />
-          <circle cx="25.5" cy="10.5" r="1.6" fill="#FFFFFF" />
+          <circle cx="25.5" cy="10.5" r="1.6" fill="#151515" />
         </>
       )}
 
@@ -158,7 +158,7 @@ export function CutoutSvgIcon({ tag, className = "size-11" }: CutoutIconProps) {
           <circle cx="14" cy="12" r="3.1" fill={lensFill} />
           <circle cx="14" cy="21" r="3.1" fill={lensFill} />
           <circle cx="14" cy="28.5" r="1.9" fill={lensFill} />
-          <circle cx="22" cy="16.5" r="1.6" fill="#FFFFFF" />
+          <circle cx="22" cy="16.5" r="1.6" fill="#151515" />
         </>
       )}
 
@@ -167,7 +167,7 @@ export function CutoutSvgIcon({ tag, className = "size-11" }: CutoutIconProps) {
           <rect x="10" y="7" width="10" height="17" rx="4" fill={islandFill} stroke={cutoutStroke} strokeWidth="1.4" />
           <circle cx="15" cy="12" r="2" fill={lensFill} />
           <circle cx="15" cy="19" r="2" fill={lensFill} />
-          <circle cx="24" cy="25" r="4" fill={islandFill} stroke="#FFFFFF" strokeWidth="1.4" />
+          <circle cx="24" cy="25" r="4" fill={islandFill} stroke="#151515" strokeWidth="1.4" />
         </>
       )}
 
@@ -178,7 +178,7 @@ export function CutoutSvgIcon({ tag, className = "size-11" }: CutoutIconProps) {
           <circle cx="20.5" cy="11.5" r="2" fill={lensFill} />
           <circle cx="14.5" cy="18.5" r="2" fill={lensFill} />
           <circle cx="20.5" cy="18.5" r="2" fill={lensFill} />
-          <circle cx="24" cy="28" r="3.2" fill={islandFill} stroke="#FFFFFF" strokeWidth="1.2" />
+          <circle cx="24" cy="28" r="3.2" fill={islandFill} stroke="#151515" strokeWidth="1.2" />
         </>
       )}
 
@@ -187,7 +187,7 @@ export function CutoutSvgIcon({ tag, className = "size-11" }: CutoutIconProps) {
           <rect x="10" y="7" width="14" height="21" rx="5" fill={islandFill} stroke={cutoutStroke} strokeWidth="1.5" />
           <circle cx="17" cy="13" r="3" fill={lensFill} />
           <circle cx="14.5" cy="22" r="2" fill={lensFill} />
-          <circle cx="19.5" cy="22" r="2" fill="#FFFFFF" />
+          <circle cx="19.5" cy="22" r="2" fill="#151515" />
         </>
       )}
 
