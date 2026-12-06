@@ -40,10 +40,12 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(const MobitechApp());
     await signIn(tester, 'admin');
-    await tester.tap(find.byKey(const ValueKey('nav-Settings')));
+    await tester.tap(find.byKey(const ValueKey('nav-More')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Staff & App Settings'));
     await tester.pumpAndSettle();
     final selected = tester.widget<Material>(
-      find.byKey(const ValueKey('nav-Settings')),
+      find.byKey(const ValueKey('nav-More')),
     );
     expect(selected.color, const Color(0xffffc20e));
     expect(find.text('0/40'), findsNothing);
@@ -75,7 +77,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Invalid username or password'), findsOneWidget);
     await signIn(tester, 'admin');
-    await tester.tap(find.text('Settings'));
+    await tester.tap(find.byKey(const ValueKey('nav-More')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Staff & App Settings'));
     await tester.pumpAndSettle();
     for (final (label, value) in [
       ('Username', 'rahul'),
@@ -113,7 +117,9 @@ void main() {
     await tester.pumpWidget(const MobitechApp());
     await signIn(tester, 'admin');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Stats'));
+    await tester.tap(find.byKey(const ValueKey('nav-More')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Business Stats'));
     await tester.pumpAndSettle();
     expect(find.text('Daily Sales Calendar'), findsOneWidget);
     await tester.tap(find.text('Stock'));
@@ -136,7 +142,9 @@ void main() {
     await tester.enterText(find.byType(TextField), 'BRD55');
     await tester.pumpAndSettle();
     expect(find.text('Braided Demo Cable'), findsOneWidget);
-    await tester.tap(find.text('Due'));
+    await tester.tap(find.byKey(const ValueKey('nav-More')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Customer Dues'));
     await tester.pumpAndSettle();
     final newDue = find.text('New Customer Due');
     await tester.scrollUntilVisible(newDue, 150);
@@ -194,7 +202,9 @@ void main() {
     expect(find.text('Signed out.'), findsOneWidget);
     await signIn(tester, 'admin');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Due'));
+    await tester.tap(find.byKey(const ValueKey('nav-More')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Customer Dues'));
     await tester.pumpAndSettle();
     await tester.drag(find.byType(ListView), const Offset(0, -500));
     await tester.pumpAndSettle();
@@ -234,7 +244,7 @@ void main() {
     );
     await tester.tap(find.text('Add to Cart'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Review bill · ₹95'));
+    await tester.tap(find.text('View Bill →'));
     await tester.pumpAndSettle();
     final register = find.text('Register demo bill · ₹95');
     await tester.ensureVisible(register);
@@ -243,8 +253,8 @@ void main() {
     expect(find.text('Total paid · ₹95'), findsOneWidget);
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
-    expect(find.text('EP55 · 5 available'), findsOneWidget);
-    expect(find.text('₹110'), findsOneWidget);
+    expect(find.text('EP55 · 5 avail'), findsOneWidget);
+    expect(find.text('+ ₹110'), findsOneWidget);
   });
 
   testWidgets('standalone repair reaches checkout with customer details', (
@@ -288,7 +298,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'EP55');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Custom price'));
+    await tester.tap(find.byIcon(Icons.tune).first);
     await tester.pumpAndSettle();
     await tester.enterText(
       find.widgetWithText(TextField, 'Price per item (₹)'),
@@ -297,7 +307,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Add item'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Review bill · ₹100.50'));
+    await tester.tap(find.text('View Bill →'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Pay half'));
     await tester.pumpAndSettle();
@@ -356,7 +366,8 @@ void main() {
     expect(find.text('Qty: 2'), findsOneWidget);
     await tester.tap(find.text('Sell & Bill ₹120 (-1)').first);
     await tester.pumpAndSettle();
-    expect(find.text('Review bill · ₹120'), findsOneWidget);
+    expect(find.text('1 item • ₹120'), findsOneWidget);
+    expect(find.text('View Bill →'), findsOneWidget);
   });
 
   testWidgets('executive can register a demo sale with phone only', (
@@ -368,11 +379,9 @@ void main() {
     await tester.enterText(find.byType(TextField), 'EP55');
     await tester.pumpAndSettle();
     expect(find.text('USB-C cable'), findsNothing);
-    await tester.tap(find.text('₹110'));
+    await tester.tap(find.text('+ ₹165 (W)'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Warranty'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Review bill · ₹165'));
+    await tester.tap(find.text('View Bill →'));
     await tester.pumpAndSettle();
     await tester.enterText(
       find.widgetWithText(TextField, 'Phone number (optional)'),

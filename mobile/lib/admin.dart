@@ -532,8 +532,14 @@ class _AdminPageState extends State<AdminPage> {
     final itemCtrl = TextEditingController();
     final qtyCtrl = TextEditingController(text: '1');
     final rateCtrl = TextEditingController();
+    final catCtrl = TextEditingController(text: 'Accessories & Utility');
+    final sellNoWarCtrl = TextEditingController();
+    final sellWarCtrl = TextEditingController();
     final notesCtrl = TextEditingController();
     var mode = 'cash';
+    var createNew = false;
+    var applyStock = true;
+    Product? selectedProd;
     final items = <Map<String, Object?>>[];
     try {
       await showDialog<void>(
@@ -545,6 +551,20 @@ class _AdminPageState extends State<AdminPage> {
               (s, it) =>
                   s + ((it['qty'] as int) * (it['unitRate'] as num).toDouble()),
             );
+            final qText = itemCtrl.text.trim().toLowerCase();
+            final suggestions = !createNew &&
+                    selectedProd == null &&
+                    qText.isNotEmpty
+                ? store.catalog
+                    .where(
+                      (p) =>
+                          p.name.toLowerCase().contains(qText) ||
+                          p.code.toLowerCase().contains(qText),
+                    )
+                    .take(5)
+                    .toList()
+                : const <Product>[];
+
             return AlertDialog(
               scrollable: true,
               title: const Text('Log Restock Memo'),
@@ -578,13 +598,97 @@ class _AdminPageState extends State<AdminPage> {
                     ],
                   ),
                   const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      ChoiceChip(
+                        label: const Text('Existing Item'),
+                        selected: !createNew,
+                        onSelected: (_) => setDialogState(() {
+                          createNew = false;
+                        }),
+                      ),
+                      const SizedBox(width: 8),
+                      ChoiceChip(
+                        label: const Text('+ New Item'),
+                        selected: createNew,
+                        onSelected: (_) => setDialogState(() {
+                          createNew = true;
+                          selectedProd = null;
+                        }),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
                   TextField(
                     controller: itemCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Item / Particulars',
+                    onChanged: (_) => setDialogState(() {
+                      selectedProd = null;
+                    }),
+                    decoration: InputDecoration(
+                      labelText: createNew
+                          ? 'New Product Name'
+                          : 'Search Existing Item',
                       isDense: true,
                     ),
                   ),
+                  if (suggestions.isNotEmpty)
+                    Container(
+                      margin: const EdgeInsets.only(top: 4),
+                      decoration: BoxDecoration(
+                        color: _background,
+                        border: Border.all(color: _border),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Column(
+                        children: [
+                          for (final p in suggestions)
+                            ListTile(
+                              dense: true,
+                              title: Text(
+                                p.name,
+                                style: const TextStyle(fontSize: 12),
+                              ),
+                              subtitle: Text(
+                                '${p.code} · Stock ${p.stock} · Buy ₹${(p.buy / 100).toStringAsFixed(0)}',
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  color: _muted,
+                                ),
+                              ),
+                              onTap: () => setDialogState(() {
+                                selectedProd = p;
+                                itemCtrl.text = p.name;
+                                if (p.buy > 0) {
+                                  rateCtrl.text = (p.buy / 100)
+                                      .toStringAsFixed(0);
+                                }
+                              }),
+                            ),
+                        ],
+                      ),
+                    ),
+                  if (selectedProd != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(
+                        'Linked: ${selectedProd!.code} (Stock ${selectedProd!.stock})',
+                        style: const TextStyle(
+                          color: Color(0xff9ae5b7),
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  if (createNew) ...[
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: catCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Category',
+                        isDense: true,
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 8),
                   Row(
                     children: [
@@ -606,7 +710,37 @@ class _AdminPageState extends State<AdminPage> {
                             decimal: true,
                           ),
                           decoration: const InputDecoration(
-                            labelText: 'Rate (₹)',
+                            labelText: 'Buy ₹',
+                            isDense: true,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: sellNoWarCtrl,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          decoration: const InputDecoration(
+                            labelText: 'Sell No-War ₹',
+                            isDense: true,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: TextField(
+                          controller: sellWarCtrl,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          decoration: const InputDecoration(
+                            labelText: 'Sell War ₹',
                             isDense: true,
                           ),
                         ),
@@ -617,16 +751,30 @@ class _AdminPageState extends State<AdminPage> {
                           final name = itemCtrl.text.trim();
                           final q = int.tryParse(qtyCtrl.text.trim()) ?? 1;
                           final r = double.tryParse(rateCtrl.text.trim()) ?? 0;
+                          final snw = double.tryParse(
+                            sellNoWarCtrl.text.trim(),
+                          );
+                          final sw = double.tryParse(sellWarCtrl.text.trim());
                           if (name.isEmpty) return;
                           setDialogState(() {
                             items.add({
+                              'productId': selectedProd?.serverId,
                               'itemName': name,
                               'qty': q < 1 ? 1 : q,
                               'unitRate': r < 0 ? 0 : r,
+                              'createNew': createNew && selectedProd == null,
+                              'category': catCtrl.text.trim().isEmpty
+                                  ? 'Accessories & Utility'
+                                  : catCtrl.text.trim(),
+                              'sellNoWar': ?snw,
+                              'sellWar': ?sw,
                             });
                             itemCtrl.clear();
                             qtyCtrl.text = '1';
                             rateCtrl.clear();
+                            sellNoWarCtrl.clear();
+                            sellWarCtrl.clear();
+                            selectedProd = null;
                           });
                         },
                         child: const Text('Add'),
@@ -643,7 +791,7 @@ class _AdminPageState extends State<AdminPage> {
                           children: [
                             Expanded(
                               child: Text(
-                                '${it['itemName']} × ${it['qty']}',
+                                '${it['itemName']} × ${it['qty']}${it['createNew'] == true ? ' (NEW)' : ''}',
                                 style: const TextStyle(fontSize: 12),
                               ),
                             ),
@@ -669,6 +817,17 @@ class _AdminPageState extends State<AdminPage> {
                     ),
                   ],
                   const SizedBox(height: 8),
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    value: applyStock,
+                    onChanged: (v) =>
+                        setDialogState(() => applyStock = v ?? true),
+                    title: const Text(
+                      'Add Qty & prices to Inventory',
+                      style: TextStyle(fontSize: 12),
+                    ),
+                  ),
                   TextField(
                     controller: notesCtrl,
                     decoration: const InputDecoration(
@@ -699,7 +858,7 @@ class _AdminPageState extends State<AdminPage> {
                               'notes': notesCtrl.text.trim().isEmpty
                                   ? null
                                   : notesCtrl.text.trim(),
-                              'applyStock': false,
+                              'applyStock': applyStock,
                               'items': items,
                             }),
                           );
@@ -717,6 +876,9 @@ class _AdminPageState extends State<AdminPage> {
       itemCtrl.dispose();
       qtyCtrl.dispose();
       rateCtrl.dispose();
+      catCtrl.dispose();
+      sellNoWarCtrl.dispose();
+      sellWarCtrl.dispose();
       notesCtrl.dispose();
     }
   }

@@ -52,6 +52,10 @@ interface DraftRow {
   itemName: string;
   qty: string;
   unitRate: string;
+  createNew: boolean;
+  category: string;
+  sellNoWar: string;
+  sellWar: string;
 }
 
 interface RestockManagerProps {
@@ -89,7 +93,16 @@ export function RestockManager({
   const [applyStock, setApplyStock] = useState(true);
   const [saving, setSaving] = useState(false);
   const [rows, setRows] = useState<DraftRow[]>([
-    { productId: null, itemName: "", qty: "1", unitRate: "" },
+    {
+      productId: null,
+      itemName: "",
+      qty: "1",
+      unitRate: "",
+      createNew: false,
+      category: "Accessories & Utility",
+      sellNoWar: "",
+      sellWar: "",
+    },
   ]);
 
   const loadRestocks = useCallback(async () => {
@@ -134,7 +147,11 @@ export function RestockManager({
       updateRow(index, {
         itemName: match.name,
         productId: match.id,
+        createNew: false,
+        category: match.category,
         unitRate: match.buyPrice ? String(match.buyPrice) : rows[index].unitRate,
+        sellNoWar: match.noWarrantyPrice ? String(match.noWarrantyPrice) : "",
+        sellWar: match.warrantyPrice ? String(match.warrantyPrice) : "",
       });
     } else {
       updateRow(index, { itemName: val, productId: null });
@@ -171,6 +188,10 @@ export function RestockManager({
             itemName: r.itemName.trim(),
             qty: Math.max(1, Math.round(Number(r.qty) || 1)),
             unitRate: Math.max(0, Number(r.unitRate) || 0),
+            createNew: r.createNew && r.productId === null,
+            category: r.category.trim() || "Accessories & Utility",
+            sellNoWar: r.sellNoWar.trim() ? Number(r.sellNoWar) : null,
+            sellWar: r.sellWar.trim() ? Number(r.sellWar) : null,
           })),
         }),
       });
@@ -184,7 +205,18 @@ export function RestockManager({
       );
       setSupplierName("");
       setNotes("");
-      setRows([{ productId: null, itemName: "", qty: "1", unitRate: "" }]);
+      setRows([
+        {
+          productId: null,
+          itemName: "",
+          qty: "1",
+          unitRate: "",
+          createNew: false,
+          category: "Accessories & Utility",
+          sellNoWar: "",
+          sellWar: "",
+        },
+      ]);
       await loadRestocks();
       if (applyStock) {
         await onRefreshProducts();
@@ -337,63 +369,130 @@ export function RestockManager({
               {rows.map((row, idx) => {
                 const amount =
                   (Number(row.qty) || 0) * (Number(row.unitRate) || 0);
+                const linkedProd = row.productId
+                  ? products.find((p) => p.id === row.productId)
+                  : null;
                 return (
                   <div
                     key={idx}
-                    className="grid grid-cols-12 items-center gap-2"
+                    className="space-y-2 rounded-md border border-[#2A2A2A] bg-[#151515] p-2.5"
                   >
-                    <div className="col-span-12 sm:col-span-5">
-                      <Input
-                        list="restockProductList"
-                        placeholder="Item name (e.g. Boat Rockerz 110 or Repair)"
-                        value={row.itemName}
-                        onChange={(e) => handleNameChange(idx, e.target.value)}
-                        className="h-9 border-[#2A2A2A] bg-[#151515] text-xs text-white"
-                      />
-                    </div>
-                    <div className="col-span-4 sm:col-span-2">
-                      <Input
-                        type="number"
-                        min="1"
-                        value={row.qty}
-                        onChange={(e) =>
-                          updateRow(idx, { qty: e.target.value })
-                        }
-                        placeholder="Qty"
-                        className="h-9 border-[#2A2A2A] bg-[#151515] text-center text-xs text-white"
-                      />
-                    </div>
-                    <div className="col-span-4 sm:col-span-2">
-                      <Input
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        value={row.unitRate}
-                        onChange={(e) =>
-                          updateRow(idx, { unitRate: e.target.value })
-                        }
-                        placeholder="Rate"
-                        className="h-9 border-[#2A2A2A] bg-[#151515] text-right text-xs text-white"
-                      />
-                    </div>
-                    <div className="col-span-3 text-right text-xs font-bold text-[#FFC20E] tabular-nums sm:col-span-2">
-                      {formatINR(amount, sym)}
-                    </div>
-                    <div className="col-span-1 flex justify-end">
-                      {rows.length > 1 && (
-                        <Button
+                    <div className="grid grid-cols-12 items-center gap-2">
+                      <div className="col-span-12 flex items-center gap-1.5 sm:col-span-5">
+                        <button
                           type="button"
-                          size="icon"
-                          variant="ghost"
                           onClick={() =>
-                            setRows((prev) => prev.filter((_, i) => i !== idx))
+                            updateRow(idx, {
+                              createNew: !row.createNew,
+                              productId: !row.createNew ? null : row.productId,
+                            })
                           }
-                          className="size-8 text-[#A3A3A3] hover:text-[#FF5A4E]"
+                          className={`h-9 shrink-0 rounded-md border px-2 text-[11px] font-bold ${
+                            row.createNew
+                              ? "border-[#FFC20E] bg-[#FFC20E] text-[#0B0B0B]"
+                              : "border-[#2A2A2A] bg-[#0B0B0B] text-[#A3A3A3] hover:text-white"
+                          }`}
+                          title="Toggle Existing vs New Item"
                         >
-                          <Trash2 className="size-3.5" />
-                        </Button>
-                      )}
+                          {row.createNew ? "+ New" : "Existing"}
+                        </button>
+                        <Input
+                          list={row.createNew ? undefined : "restockProductList"}
+                          placeholder={
+                            row.createNew
+                              ? "New product name..."
+                              : "Pick existing item or type custom..."
+                          }
+                          value={row.itemName}
+                          onChange={(e) => handleNameChange(idx, e.target.value)}
+                          className="h-9 border-[#2A2A2A] bg-[#0B0B0B] text-xs text-white"
+                        />
+                      </div>
+                      <div className="col-span-4 sm:col-span-2">
+                        <Input
+                          type="number"
+                          min="1"
+                          value={row.qty}
+                          onChange={(e) =>
+                            updateRow(idx, { qty: e.target.value })
+                          }
+                          placeholder="Qty"
+                          className="h-9 border-[#2A2A2A] bg-[#0B0B0B] text-center text-xs text-white"
+                        />
+                      </div>
+                      <div className="col-span-4 sm:col-span-2">
+                        <Input
+                          type="number"
+                          min="0"
+                          step="0.01"
+                          value={row.unitRate}
+                          onChange={(e) =>
+                            updateRow(idx, { unitRate: e.target.value })
+                          }
+                          placeholder="Buy ₹"
+                          className="h-9 border-[#2A2A2A] bg-[#0B0B0B] text-right text-xs text-white"
+                        />
+                      </div>
+                      <div className="col-span-3 text-right text-xs font-bold text-[#FFC20E] tabular-nums sm:col-span-2">
+                        {formatINR(amount, sym)}
+                      </div>
+                      <div className="col-span-1 flex justify-end">
+                        {rows.length > 1 && (
+                          <Button
+                            type="button"
+                            size="icon"
+                            variant="ghost"
+                            onClick={() =>
+                              setRows((prev) =>
+                                prev.filter((_, i) => i !== idx)
+                              )
+                            }
+                            className="size-8 text-[#A3A3A3] hover:text-[#FF5A4E]"
+                          >
+                            <Trash2 className="size-3.5" />
+                          </Button>
+                        )}
+                      </div>
                     </div>
+                    {(row.createNew || linkedProd) && (
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#A3A3A3]">
+                        {linkedProd && (
+                          <span className="rounded bg-[#0B0B0B] px-2 py-0.5 font-semibold text-[#3DDC84]">
+                            Linked · Stock {linkedProd.stock}
+                          </span>
+                        )}
+                        {row.createNew && (
+                          <Input
+                            placeholder="Category"
+                            value={row.category}
+                            onChange={(e) =>
+                              updateRow(idx, { category: e.target.value })
+                            }
+                            className="h-7 w-40 border-[#2A2A2A] bg-[#0B0B0B] text-[11px] text-white"
+                          />
+                        )}
+                        <Input
+                          type="number"
+                          min="0"
+                          placeholder="Sell No-War ₹"
+                          value={row.sellNoWar}
+                          onChange={(e) =>
+                            updateRow(idx, { sellNoWar: e.target.value })
+                          }
+                          className="h-7 w-28 border-[#2A2A2A] bg-[#0B0B0B] text-[11px] text-white"
+                        />
+                        <Input
+                          type="number"
+                          min="0"
+                          placeholder="Sell War ₹"
+                          value={row.sellWar}
+                          onChange={(e) =>
+                            updateRow(idx, { sellWar: e.target.value })
+                          }
+                          className="h-7 w-28 border-[#2A2A2A] bg-[#0B0B0B] text-[11px] text-white"
+                        />
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -406,7 +505,16 @@ export function RestockManager({
                   onClick={() =>
                     setRows((prev) => [
                       ...prev,
-                      { productId: null, itemName: "", qty: "1", unitRate: "" },
+                      {
+                        productId: null,
+                        itemName: "",
+                        qty: "1",
+                        unitRate: "",
+                        createNew: false,
+                        category: "Accessories & Utility",
+                        sellNoWar: "",
+                        sellWar: "",
+                      },
                     ])
                   }
                   className="h-8 border-[#2A2A2A] bg-[#151515] text-xs text-white hover:bg-[#1F1F1F]"

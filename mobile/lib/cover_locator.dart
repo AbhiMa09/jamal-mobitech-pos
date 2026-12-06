@@ -232,10 +232,12 @@ class CoverLocatorPage extends StatefulWidget {
     super.key,
     required this.canSell,
     required this.onAddCoverToBill,
+    this.initialQuery = '',
   });
 
   final bool canSell;
   final void Function(String model, String rackId) onAddCoverToBill;
+  final String initialQuery;
 
   @override
   State<CoverLocatorPage> createState() => _CoverLocatorPageState();
@@ -245,7 +247,7 @@ class _CoverLocatorPageState extends State<CoverLocatorPage> {
   final searchController = TextEditingController();
   List<CoverRack> racks = [];
   Map<String, String> cutoutDescs = {};
-  String query = '';
+  late String query = widget.initialQuery;
   String? selectedCutout;
   bool loading = true;
   bool shuffleMode = false;
@@ -254,6 +256,9 @@ class _CoverLocatorPageState extends State<CoverLocatorPage> {
   @override
   void initState() {
     super.initState();
+    if (widget.initialQuery.isNotEmpty) {
+      searchController.text = widget.initialQuery;
+    }
     unawaited(_loadInventory());
   }
 

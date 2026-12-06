@@ -19,7 +19,7 @@ const _panel = Color(0xff19191c);
 const _border = Color(0xff343438);
 const _muted = Color(0xffb6b4bf);
 const _gold = Color(0xffffc20e);
-const appVersion = '1.2.5';
+const appVersion = '1.2.6';
 
 bool isNewerAppVersion(String latest, String current) {
   List<int> parse(String raw) {
@@ -576,7 +576,10 @@ class _RegisterState extends State<Register> {
   final lines = <SaleLine>[];
   Map<String, int> get sold => widget.store.sold;
   String query = '', category = 'All';
+  bool inStockOnly = false;
+  String coverLocateQuery = '';
   final searchController = TextEditingController();
+  final searchFocus = FocusNode();
   String customer = '', phone = '';
   int tab = 0;
   bool showSignIn = true;
@@ -680,7 +683,7 @@ class _RegisterState extends State<Register> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (sheetContext) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -755,6 +758,7 @@ class _RegisterState extends State<Register> {
   void dispose() {
     signInNoticeTimer?.cancel();
     searchController.dispose();
+    searchFocus.dispose();
     super.dispose();
   }
 
@@ -769,6 +773,67 @@ class _RegisterState extends State<Register> {
 
   int available(Product product) =>
       product.stock - (sold[product.code] ?? 0) - count(product);
+
+  void quickAdd(Product product, Rate rate) {
+    if (!widget.store.canSell || available(product) <= 0) return;
+    HapticFeedback.selectionClick();
+    setState(() {
+      lines.add(SaleLine(product, rate, product.price(rate), 1));
+    });
+  }
+
+  String? _rackCodeOf(Product product) {
+    final m = RegExp(r'\((L\d+-R\d+)\)').firstMatch(product.name);
+    return m?.group(1);
+  }
+
+  String _cleanProductTitle(Product product) =>
+      product.name.replaceAll(RegExp(r'\s*\(L\d+-R\d+\)'), '').trim();
+
+  Future<void> _openMoreSheet() async {
+    HapticFeedback.selectionClick();
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      backgroundColor: _panel,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(6)),
+      ),
+      builder: (sheetContext) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final (idx, title, sub, icon) in [
+                (2, 'Business Stats', 'Revenue, profit & expenses', Icons.bar_chart),
+                (4, 'Sales & Profit Logs', 'Registered bills & CSV export', Icons.receipt_long_outlined),
+                (1, 'Customer Dues', 'Pending balances & settlements', Icons.account_balance_wallet_outlined),
+                (5, 'Staff & App Settings', 'Pricing rules, staff & updates', Icons.settings_outlined),
+              ])
+                ListTile(
+                  leading: Icon(icon, color: tab == idx ? _gold : _muted),
+                  title: Text(
+                    title,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: tab == idx ? _gold : Colors.white,
+                    ),
+                  ),
+                  subtitle: Text(sub, style: const TextStyle(color: _muted, fontSize: 12)),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    if (tab == idx) return;
+                    setState(() => tab = idx);
+                    unawaited(refreshLive());
+                  },
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
   Future<void> choosePrice(Product product, {bool custom = false}) async {
     HapticFeedback.selectionClick();
@@ -1055,8 +1120,14 @@ class _RegisterState extends State<Register> {
           (query.trim().isNotEmpty ||
               category == 'All' ||
               product.category == category) &&
+          (!inStockOnly || available(product) > 0) &&
           matchesProduct(product, query),
-    );
+    ).toList()
+      ..sort((a, b) {
+        final aIn = available(a) > 0 ? 0 : 1;
+        final bIn = available(b) > 0 ? 0 : 1;
+        return aIn.compareTo(bIn);
+      });
     final total = lines.fold(0, (sum, line) => sum + line.amount);
     final units = lines.fold(0, (sum, line) => sum + line.quantity);
     return Scaffold(
@@ -1146,7 +1217,9 @@ class _RegisterState extends State<Register> {
             )
           : tab == 6
           ? CoverLocatorPage(
+              key: ValueKey('covers-$coverLocateQuery'),
               canSell: widget.store.canSell,
+              initialQuery: coverLocateQuery,
               onAddCoverToBill: _addCoverFromLocator,
             )
           : tab == 1
@@ -1188,103 +1261,206 @@ class _RegisterState extends State<Register> {
                           ),
                         ),
                       for (final product in visible)
-                        Container(
-                          margin: const EdgeInsets.only(bottom: 10),
-                          padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(
-                            color: _panel,
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(
-                              color: count(product) > 0 ? _gold : _border,
-                            ),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      '${product.code} · ${available(product)} available',
-                                      style: TextStyle(
-                                        color: available(product) == 0
-                                            ? const Color(0xffffa9a4)
-                                            : _muted,
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ),
-                                  if (count(product) > 0)
-                                    _statusBadge(
-                                      '${count(product)} in bill',
-                                      _gold,
-                                    ),
-                                ],
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                product.name,
-                                style: const TextStyle(
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w800,
+                        Builder(
+                          builder: (context) {
+                            final avail = available(product);
+                            final rack = _rackCodeOf(product);
+                            final noWar = product.price(Rate.noWarranty);
+                            final war = product.price(Rate.warranty);
+                            final canAdd = widget.store.canSell && avail > 0;
+                            return Opacity(
+                              opacity: avail > 0 ? 1.0 : 0.55,
+                              child: Container(
+                                margin: const EdgeInsets.only(bottom: 7),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 9,
                                 ),
-                              ),
-                              const SizedBox(height: 10),
-                              const Divider(height: 1, color: _border),
-                              const SizedBox(height: 10),
-                              Wrap(
-                                spacing: 10,
-                                runSpacing: 8,
-                                children: [
-                                  if (!widget.store.canSell) ...[
-                                    _statusBadge(
-                                      'No warranty · ${rupees(product.price(Rate.noWarranty))}',
-                                      _muted,
-                                    ),
-                                    _statusBadge(
-                                      'Warranty · ${rupees(product.price(Rate.warranty))}',
-                                      _gold,
-                                    ),
-                                  ] else ...[
-                                    FilledButton(
-                                      onPressed:
-                                          widget.store.canSell &&
-                                              available(product) > 0
-                                          ? () => choosePrice(product)
-                                          : null,
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          const Icon(Icons.add, size: 18),
+                                decoration: BoxDecoration(
+                                  color: _panel,
+                                  borderRadius: BorderRadius.circular(6),
+                                  border: Border.all(
+                                    color: count(product) > 0 ? _gold : _border,
+                                  ),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            '${product.code} · $avail avail',
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              color: avail == 0
+                                                  ? const Color(0xffffa9a4)
+                                                  : _muted,
+                                              fontSize: 11,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                        ),
+                                        if (count(product) > 0) ...[
+                                          _statusBadge(
+                                            '${count(product)} in bill',
+                                            _gold,
+                                          ),
                                           const SizedBox(width: 6),
-                                          Text(
-                                            rupees(
-                                              product.price(Rate.noWarranty),
+                                        ],
+                                        if (rack != null) ...[
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 6,
+                                              vertical: 2,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: _gold,
+                                              borderRadius:
+                                                  BorderRadius.circular(4),
+                                            ),
+                                            child: Text(
+                                              rack,
+                                              style: const TextStyle(
+                                                color: Colors.black,
+                                                fontSize: 10,
+                                                fontWeight: FontWeight.w800,
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(width: 4),
+                                          InkWell(
+                                            onTap: () {
+                                              HapticFeedback.selectionClick();
+                                              setState(() {
+                                                coverLocateQuery = rack;
+                                                tab = 6;
+                                              });
+                                            },
+                                            borderRadius:
+                                                BorderRadius.circular(4),
+                                            child: Container(
+                                              padding: const EdgeInsets.all(4),
+                                              decoration: BoxDecoration(
+                                                border: Border.all(
+                                                  color: _border,
+                                                ),
+                                                borderRadius:
+                                                    BorderRadius.circular(4),
+                                              ),
+                                              child: const Icon(
+                                                Icons.my_location,
+                                                size: 14,
+                                                color: _gold,
+                                              ),
                                             ),
                                           ),
                                         ],
+                                      ],
+                                    ),
+                                    const SizedBox(height: 3),
+                                    Text(
+                                      _cleanProductTitle(product),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w800,
+                                        height: 1.2,
                                       ),
                                     ),
-                                    TextButton(
-                                      style: TextButton.styleFrom(
-                                        minimumSize: const Size(48, 48),
-                                      ),
-                                      onPressed:
-                                          widget.store.canSell &&
-                                              available(product) > 0
-                                          ? () => choosePrice(
-                                              product,
-                                              custom: true,
-                                            )
-                                          : null,
-                                      child: const Text('Custom price'),
+                                    const SizedBox(height: 6),
+                                    Wrap(
+                                      spacing: 6,
+                                      runSpacing: 6,
+                                      crossAxisAlignment:
+                                          WrapCrossAlignment.center,
+                                      children: [
+                                        if (!widget.store.canSell) ...[
+                                          _statusBadge(rupees(noWar), _muted),
+                                          _statusBadge(
+                                            '${rupees(war)} (W)',
+                                            _gold,
+                                          ),
+                                        ] else ...[
+                                          FilledButton(
+                                            style: FilledButton.styleFrom(
+                                              minimumSize: const Size(0, 34),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 10,
+                                                    vertical: 4,
+                                                  ),
+                                            ),
+                                            onPressed: canAdd
+                                                ? () => quickAdd(
+                                                    product,
+                                                    Rate.noWarranty,
+                                                  )
+                                                : null,
+                                            child: Text(
+                                              '+ ${rupees(noWar)}',
+                                              style: const TextStyle(
+                                                fontSize: 12,
+                                              ),
+                                            ),
+                                          ),
+                                          if (war != noWar)
+                                            OutlinedButton(
+                                              style: OutlinedButton.styleFrom(
+                                                minimumSize: const Size(0, 34),
+                                                side: const BorderSide(
+                                                  color: _gold,
+                                                ),
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                      horizontal: 9,
+                                                      vertical: 4,
+                                                    ),
+                                              ),
+                                              onPressed: canAdd
+                                                  ? () => quickAdd(
+                                                      product,
+                                                      Rate.warranty,
+                                                    )
+                                                  : null,
+                                              child: Text(
+                                                '+ ${rupees(war)} (W)',
+                                                style: const TextStyle(
+                                                  fontSize: 12,
+                                                  color: _gold,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                              ),
+                                            ),
+                                          IconButton(
+                                            tooltip: 'Custom price',
+                                            padding: EdgeInsets.zero,
+                                            constraints: const BoxConstraints(
+                                              minWidth: 32,
+                                              minHeight: 34,
+                                            ),
+                                            onPressed: canAdd
+                                                ? () => choosePrice(
+                                                    product,
+                                                    custom: true,
+                                                  )
+                                                : null,
+                                            icon: const Icon(
+                                              Icons.tune,
+                                              size: 16,
+                                              color: _muted,
+                                            ),
+                                          ),
+                                        ],
+                                      ],
                                     ),
                                   ],
-                                ],
+                                ),
                               ),
-                            ],
-                          ),
+                            );
+                          },
                         ),
                     ],
                   ),
@@ -1304,6 +1480,24 @@ class _RegisterState extends State<Register> {
                         scrollDirection: Axis.horizontal,
                         child: Row(
                           children: [
+                            Padding(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: FilterChip(
+                                label: const Text('In Stock'),
+                                selected: inStockOnly,
+                                showCheckmark: false,
+                                selectedColor: _gold,
+                                labelStyle: TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  color: inStockOnly ? Colors.black : _muted,
+                                ),
+                                backgroundColor: _panel,
+                                onSelected: (v) {
+                                  HapticFeedback.selectionClick();
+                                  setState(() => inStockOnly = v);
+                                },
+                              ),
+                            ),
                             for (final label in {
                               'All',
                               ...widget.store.catalog.map(
@@ -1341,6 +1535,7 @@ class _RegisterState extends State<Register> {
                           Expanded(
                             child: TextField(
                               controller: searchController,
+                              focusNode: searchFocus,
                               onChanged: (value) =>
                                   setState(() => query = value),
                               decoration: InputDecoration(
@@ -1354,6 +1549,7 @@ class _RegisterState extends State<Register> {
                                         onPressed: () {
                                           searchController.clear();
                                           setState(() => query = '');
+                                          searchFocus.requestFocus();
                                         },
                                       ),
                               ),
@@ -1438,38 +1634,60 @@ class _RegisterState extends State<Register> {
                   ),
                 ),
               ],
-              if (tab == 0)
-                Text(
-                  !widget.store.canSell
-                      ? 'Live data · View only. Use the website to make changes.'
-                      : units == 0
-                      ? 'Tap a product to start a bill'
-                      : 'Active counter bill · $units ${units == 1 ? 'item' : 'items'}',
-                  style: const TextStyle(
-                    color: _muted,
-                    fontWeight: FontWeight.w600,
+              if (!widget.store.canSell && tab == 0)
+                const Padding(
+                  padding: EdgeInsets.only(bottom: 6),
+                  child: Text(
+                    'Live data · View only. Use the website to make changes.',
+                    style: TextStyle(color: _muted, fontWeight: FontWeight.w600),
                   ),
                 ),
-              if (tab == 0 && lines.isNotEmpty) const SizedBox(height: 8),
               if (tab == 0 && lines.isNotEmpty)
-                FilledButton(
-                  onPressed: review,
-                  child: Text('Review bill · ${rupees(total)}'),
+                Container(
+                  margin: const EdgeInsets.only(bottom: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: _panel,
+                    border: Border.all(color: _gold),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          '$units ${units == 1 ? 'item' : 'items'} • ${rupees(total)}',
+                          style: const TextStyle(
+                            color: _gold,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                      FilledButton(
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(0, 36),
+                          padding: const EdgeInsets.symmetric(horizontal: 14),
+                        ),
+                        onPressed: review,
+                        child: const Text('View Bill →'),
+                      ),
+                    ],
+                  ),
                 ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 4),
               Row(
                 children: [
                   for (final (index, label, icon) in [
                     (0, 'Billing', Icons.point_of_sale),
                     (6, 'Covers', Icons.qr_code_scanner),
                     (7, 'Glass', Icons.shield_outlined),
-                    if (widget.isAdmin) ...[
-                      (2, 'Stats', Icons.bar_chart),
-                      (3, 'Stock', Icons.inventory_2_outlined),
-                      (4, 'Logs', Icons.receipt_long_outlined),
-                      (5, 'Settings', Icons.settings_outlined),
-                    ],
-                    (1, 'Due', Icons.account_balance_wallet_outlined),
+                    if (widget.isAdmin)
+                      (3, 'Stock', Icons.inventory_2_outlined)
+                    else
+                      (1, 'Due', Icons.account_balance_wallet_outlined),
                   ])
                     Expanded(
                       child: Padding(
@@ -1480,7 +1698,7 @@ class _RegisterState extends State<Register> {
                           child: Material(
                             key: ValueKey('nav-$label'),
                             color: tab == index ? _gold : Colors.transparent,
-                            borderRadius: BorderRadius.circular(9),
+                            borderRadius: BorderRadius.circular(6),
                             clipBehavior: Clip.antiAlias,
                             child: InkWell(
                               onTap: () {
@@ -1496,7 +1714,7 @@ class _RegisterState extends State<Register> {
                                   children: [
                                     Icon(
                                       icon,
-                                      size: 19,
+                                      size: 18,
                                       color: tab == index
                                           ? Colors.black
                                           : _muted,
@@ -1518,6 +1736,51 @@ class _RegisterState extends State<Register> {
                                     ),
                                   ],
                                 ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  if (widget.isAdmin)
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 2),
+                        child: Material(
+                          key: const ValueKey('nav-More'),
+                          color: const [1, 2, 4, 5].contains(tab)
+                              ? _gold
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(6),
+                          clipBehavior: Clip.antiAlias,
+                          child: InkWell(
+                            onTap: _openMoreSheet,
+                            child: SizedBox(
+                              height: 52,
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.menu,
+                                    size: 18,
+                                    color: const [1, 2, 4, 5].contains(tab)
+                                        ? Colors.black
+                                        : _muted,
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    'More',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      color: const [1, 2, 4, 5].contains(tab)
+                                          ? Colors.black
+                                          : _muted,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),

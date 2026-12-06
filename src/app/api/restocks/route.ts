@@ -21,6 +21,10 @@ const createRestockSchema = z.object({
         qty: z.coerce.number().int().min(1).max(5000).default(1),
         unitRate: z.coerce.number().min(0).default(0),
         lineTotal: z.coerce.number().min(0).optional(),
+        createNew: z.boolean().optional().default(false),
+        category: z.string().trim().max(80).optional().nullable(),
+        sellNoWar: z.coerce.number().min(0).nullable().optional(),
+        sellWar: z.coerce.number().min(0).nullable().optional(),
       })
     )
     .min(1, "Add at least one item to the restock memo.")
@@ -162,6 +166,10 @@ export async function POST(request: Request) {
         qty: it.qty,
         unitRate: rate,
         lineTotal: total,
+        createNew: it.createNew ?? false,
+        category: it.category?.trim() || "Accessories & Utility",
+        sellNoWar: it.sellNoWar ?? null,
+        sellWar: it.sellWar ?? null,
       };
     });
 
@@ -191,20 +199,47 @@ export async function POST(request: Request) {
         .returning();
 
       for (const it of computedItems) {
-        await tx.insert(schema.restockItems).values({
-          memoId: memo.id,
-          productId: it.productId,
-          itemName: it.itemName,
-          qty: it.qty,
-          unitRate: it.unitRate.toFixed(2),
-          lineTotal: it.lineTotal.toFixed(2),
-        });
+        let resolvedProductId = it.productId;
 
-        if (applyStock && it.productId) {
+        if (!resolvedProductId && it.createNew) {
+          const baseCode = it.itemName
+            .toUpperCase()
+            .replace(/[^A-Z0-9]+/g, "-")
+            .replace(/^-|-$/g, "")
+            .slice(0, 12);
+          const uniqueCode = `${baseCode || "ITEM"}-${Math.floor(100 + Math.random() * 900)}`;
+          const [createdProd] = await tx
+            .insert(schema.products)
+            .values({
+              code: uniqueCode,
+              name: it.itemName,
+              category: it.category,
+              buyPrice: it.unitRate.toFixed(2),
+              noWarrantyPrice:
+                it.sellNoWar !== null ? it.sellNoWar.toFixed(2) : null,
+              warrantyPrice:
+                it.sellWar !== null ? it.sellWar.toFixed(2) : null,
+              stock: applyStock ? it.qty : 0,
+              minStock: 5,
+              isActive: true,
+            })
+            .returning();
+          resolvedProductId = createdProd.id;
+          if (applyStock) {
+            await tx.insert(schema.stockMovements).values({
+              productId: createdProd.id,
+              productCode: createdProd.code,
+              changeQty: it.qty,
+              reason: "restock_memo",
+              reference: `Restock #${memo.id} (${supplierName})`,
+              actor: session.displayName,
+            });
+          }
+        } else if (applyStock && resolvedProductId) {
           const [prod] = await tx
             .select()
             .from(schema.products)
-            .where(eq(schema.products.id, it.productId))
+            .where(eq(schema.products.id, resolvedProductId))
             .limit(1);
           if (prod) {
             await tx
@@ -214,12 +249,18 @@ export async function POST(request: Request) {
                 ...(it.unitRate > 0
                   ? { buyPrice: it.unitRate.toFixed(2) }
                   : {}),
+                ...(it.sellNoWar !== null
+                  ? { noWarrantyPrice: it.sellNoWar.toFixed(2) }
+                  : {}),
+                ...(it.sellWar !== null
+                  ? { warrantyPrice: it.sellWar.toFixed(2) }
+                  : {}),
                 updatedAt: new Date(),
               })
-              .where(eq(schema.products.id, it.productId));
+              .where(eq(schema.products.id, resolvedProductId));
 
             await tx.insert(schema.stockMovements).values({
-              productId: it.productId,
+              productId: resolvedProductId,
               productCode: prod.code,
               changeQty: it.qty,
               reason: "restock_memo",
@@ -228,6 +269,15 @@ export async function POST(request: Request) {
             });
           }
         }
+
+        await tx.insert(schema.restockItems).values({
+          memoId: memo.id,
+          productId: resolvedProductId,
+          itemName: it.itemName,
+          qty: it.qty,
+          unitRate: it.unitRate.toFixed(2),
+          lineTotal: it.lineTotal.toFixed(2),
+        });
       }
 
       return memo;
