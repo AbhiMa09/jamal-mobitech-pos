@@ -11,6 +11,7 @@ import {
   ReceiptText,
   ScanLine,
   Settings,
+  ShieldCheck,
   ShoppingBag,
   UserCheck,
   Wallet,
@@ -37,6 +38,7 @@ import { LoginScreen } from "./login-screen";
 import { RestockManager } from "./restock-manager";
 import { SalesLogs } from "./sales-logs";
 import { StaffSettings } from "./staff-settings";
+import { TemperedGlassLocator } from "./tempered-glass-locator";
 
 interface PosAppProps {
   initialUser: AuthUser | null;
@@ -331,6 +333,14 @@ export function PosApp({
                   <span className="hidden lg:inline">Cover Locator</span>
                 </TabsTrigger>
                 <TabsTrigger
+                  value="glass"
+                  className="shrink-0 gap-2 rounded-md px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-none data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
+                >
+                  <ShieldCheck className="size-4 shrink-0" />
+                  <span className="lg:hidden">Glass</span>
+                  <span className="hidden lg:inline">Tempered Glass</span>
+                </TabsTrigger>
+                <TabsTrigger
                   value="dues"
                   className="shrink-0 gap-2 rounded-md px-4 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-none data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
                 >
@@ -368,6 +378,20 @@ export function PosApp({
                         model,
                         rackId,
                         price,
+                      });
+                      setActiveTab("billing");
+                    }}
+                  />
+                </TabsContent>
+
+                <TabsContent value="glass">
+                  <TemperedGlassLocator
+                    onAddGlassToBill={({ model, boxLabel, price }) => {
+                      setQueuedCover({
+                        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                        model: `${model} Tempered Glass`,
+                        rackId: boxLabel,
+                        price: price ?? 100,
                       });
                       setActiveTab("billing");
                     }}

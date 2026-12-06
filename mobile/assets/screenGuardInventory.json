@@ -1,0 +1,345 @@
+[
+  {
+    "shelf": "Top Shelf",
+    "column": 1,
+    "position": "Top",
+    "boxCode": "SAM S24 / S25",
+    "models": ["SAM S24", "SAM S25", "Samsung Galaxy S22", "Samsung Galaxy S23"]
+  },
+  {
+    "shelf": "Top Shelf",
+    "column": 1,
+    "position": "Bottom",
+    "boxCode": "SAM S24 ULTRA",
+    "models": ["SAM S24 ULTRA", "Samsung Galaxy S25 Ultra", "Samsung Galaxy S26 Ultra"]
+  },
+  {
+    "shelf": "Top Shelf",
+    "column": 2,
+    "position": "Top",
+    "boxCode": "SAM S22 / S23 BLACK",
+    "models": ["SAM S22", "SAM S23", "Samsung Galaxy S24"]
+  },
+  {
+    "shelf": "Top Shelf",
+    "column": 2,
+    "position": "Bottom",
+    "boxCode": "SAM S25 Ultra",
+    "models": ["SAM S25 Ultra", "Samsung Galaxy S24 Ultra", "Samsung Galaxy S26 Ultra"]
+  },
+  {
+    "shelf": "Top Shelf",
+    "column": 3,
+    "position": "Top",
+    "boxCode": "VI V70 / S21 FE",
+    "models": ["VI V70", "Samsung Galaxy S21 FE", "Vivo V60", "Samsung Galaxy S23 FE", "Samsung Galaxy S24 FE"]
+  },
+  {
+    "shelf": "Top Shelf",
+    "column": 3,
+    "position": "Middle",
+    "boxCode": "A36 / A56 / S24 FE",
+    "models": ["Samsung Galaxy A36", "Samsung Galaxy A56", "Samsung Galaxy S24 FE", "Samsung Galaxy S25 FE", "Samsung Galaxy A35", "Samsung Galaxy A55"]
+  },
+  {
+    "shelf": "Top Shelf",
+    "column": 3,
+    "position": "Bottom",
+    "boxCode": "SAM A20 / A50 / M31",
+    "models": ["SAM A20", "SAM A50", "SAM M31", "Samsung A30", "Samsung A30s", "Samsung A50s", "Samsung M21", "Samsung M30", "Samsung M30s", "Samsung F41"]
+  },
+  {
+    "shelf": "Top Shelf",
+    "column": 4,
+    "position": "Top",
+    "boxCode": "SAM A15 / F15 / M15",
+    "models": ["SAM A15 (4G/5G)", "SAM F15 (5G)", "SAM M15 (5G)", "Samsung Galaxy A24", "Samsung Galaxy A25 5G", "Samsung Galaxy M34 5G", "Samsung Galaxy F34 5G"]
+  },
+  {
+    "shelf": "Top Shelf",
+    "column": 4,
+    "position": "Bottom",
+    "boxCode": "SAM A14 / F14 / M14",
+    "models": ["SAM A14 (4G/5G)", "SAM F14 (5G)", "SAM M14", "Samsung Galaxy M13 5G", "Samsung Galaxy A13 5G"]
+  },
+  {
+    "shelf": "Top Shelf",
+    "column": 5,
+    "position": "Top",
+    "boxCode": "SAM A15 / M15 / M34 / 9 power",
+    "models": ["SAM A15", "SAM M15", "SAM M34", "Redmi 9 Power", "Samsung A24", "Samsung A25", "Samsung F15", "Samsung F34", "Redmi 9T", "Redmi Note 9 4G", "Poco M3"]
+  },
+  {
+    "shelf": "Top Shelf",
+    "column": 5,
+    "position": "Bottom",
+    "boxCode": "SAM A35 5G / A55 5G",
+    "models": ["SAM A35 5G", "SAM A55 5G", "Samsung Galaxy A34 5G", "Samsung Galaxy A54 5G", "Samsung Galaxy A36", "Samsung Galaxy A56"]
+  },
+  {
+    "shelf": "Top Shelf",
+    "column": 6,
+    "position": "Top",
+    "boxCode": "FOR 20260703 (Samsung)",
+    "models": ["SAM A16", "SAM A17", "SAM A26", "SAM M16", "SAM M17 (5G)", "SAM M17E", "SAM M36", "SAM F16", "SAM F17", "SAM F36", "Samsung A25 5G", "Samsung A15"]
+  },
+  {
+    "shelf": "Top Shelf",
+    "column": 6,
+    "position": "Bottom",
+    "boxCode": "BLACK 2024 12/210",
+    "models": ["SAM A31", "SAM A32 (4G)", "SAM A22 (4G)", "SAM F22", "SAM M32 (4G)", "SAM M22", "SAM A33 (5G)", "VO Y100", "VO T2 (5G) India", "IQOO Z7 5G", "iQOO Z7s 5G", "Vivo Y100A", "Samsung M31s"]
+  },
+  {
+    "shelf": "Top Shelf",
+    "column": 7,
+    "position": "Top",
+    "boxCode": "MI 8 / 8A / NOTE 8",
+    "models": ["MI 8", "MI 8A", "MI NOTE 8", "Redmi Note 7", "Redmi Note 7 Pro", "Redmi Note 7S", "Redmi 8A Dual"]
+  },
+  {
+    "shelf": "Top Shelf",
+    "column": 7,
+    "position": "Bottom",
+    "boxCode": "MI 14C / MI A4 / MI A5",
+    "models": ["MI 14C", "MI A4", "MI A5", "Poco C75", "Poco M7 5G", "Redmi 13C", "Poco C65"]
+  },
+  {
+    "shelf": "Top Shelf",
+    "column": 8,
+    "position": "Bottom",
+    "boxCode": "F17 PRO",
+    "models": ["Oppo F17 Pro", "Oppo F19 Pro", "Oppo F21 Pro", "Oppo Reno 4 Lite", "Oppo Reno 5 Lite", "Oppo Reno 6 Lite", "Oppo Reno 7 Lite", "Realme 7 Pro", "Realme 8", "Realme 8 Pro"]
+  },
+  {
+    "shelf": "Middle Shelf",
+    "column": 1,
+    "position": "Top",
+    "boxCode": "IP 16",
+    "models": ["IP 16", "iPhone 15", "iPhone 14 Pro"]
+  },
+  {
+    "shelf": "Middle Shelf",
+    "column": 1,
+    "position": "Bottom",
+    "boxCode": "IP 17 PRO MAX",
+    "models": ["IP 17 PRO MAX", "iPhone 16 Pro Max"]
+  },
+  {
+    "shelf": "Middle Shelf",
+    "column": 2,
+    "position": "Top",
+    "boxCode": "IP 14 PRO (My-flexi)",
+    "models": ["IP 14 PRO", "iPhone 15", "iPhone 16"]
+  },
+  {
+    "shelf": "Middle Shelf",
+    "column": 2,
+    "position": "Bottom",
+    "boxCode": "13 PRO MAX / 14 PLUS",
+    "models": ["iPhone 13 Pro Max", "iPhone 14 Plus"]
+  },
+  {
+    "shelf": "Middle Shelf",
+    "column": 3,
+    "position": "Top",
+    "boxCode": "IP 11 / XR",
+    "models": ["IP 11", "IP XR"]
+  },
+  {
+    "shelf": "Middle Shelf",
+    "column": 3,
+    "position": "Bottom",
+    "boxCode": "FOR (B 2025. 7. 27)",
+    "models": ["IP 12", "IP 12 PRO"]
+  },
+  {
+    "shelf": "Middle Shelf",
+    "column": 4,
+    "position": "Top",
+    "boxCode": "FOR (B 2025. 6. 13)",
+    "models": ["IP 15", "IP 15 PRO", "iPhone 14 Pro", "iPhone 16"]
+  },
+  {
+    "shelf": "Middle Shelf",
+    "column": 4,
+    "position": "Middle",
+    "boxCode": "IP 17 / 17 PRO",
+    "models": ["IP 17", "IP 17 PRO", "iPhone 16 Pro"]
+  },
+  {
+    "shelf": "Middle Shelf",
+    "column": 4,
+    "position": "Bottom",
+    "boxCode": "IP 15 PRO MAX",
+    "models": ["IP 15 PRO MAX"]
+  },
+  {
+    "shelf": "Middle Shelf",
+    "column": 5,
+    "position": "Top",
+    "boxCode": "IP 16 PRO MAX",
+    "models": ["IP 16 PRO MAX", "iPhone 17 Pro Max"]
+  },
+  {
+    "shelf": "Middle Shelf",
+    "column": 5,
+    "position": "Bottom",
+    "boxCode": "FOR 20260111",
+    "models": ["IP 13", "IP 13 PRO", "IP 14", "IP 16e"]
+  },
+  {
+    "shelf": "Middle Shelf",
+    "column": 6,
+    "position": "Top",
+    "boxCode": "FOR 20260117",
+    "models": ["VO Y17", "VO Y15", "VO Y12", "VO Y11 (2019)", "VO Y3", "VO Y3s (2020)", "VO U10", "Vivo Y12i", "Vivo Y15s", "Realme C2", "Oppo A1k"]
+  },
+  {
+    "shelf": "Middle Shelf",
+    "column": 6,
+    "position": "Bottom",
+    "boxCode": "FOR (B 2025. 12. 12)",
+    "models": ["1+ 13T", "1+ 13S", "VO X200 FE", "VO X200 PRO MINI"]
+  },
+  {
+    "shelf": "Middle Shelf",
+    "column": 7,
+    "position": "Top",
+    "boxCode": "OP A1K / C2 / C2S",
+    "models": ["OP A1K", "Realme C2", "Realme C2s", "Vivo Y11", "Vivo Y12", "Vivo Y15", "Vivo Y17", "Vivo U10"]
+  },
+  {
+    "shelf": "Middle Shelf",
+    "column": 7,
+    "position": "Bottom",
+    "boxCode": "RENO 13 / RENO 14 / F31 / F31 PRO",
+    "models": ["RENO 13", "RENO 14", "F31", "F31 PRO", "Oppo Reno 13F", "Realme 14 Pro Lite"]
+  },
+  {
+    "shelf": "Middle Shelf",
+    "column": 8,
+    "position": "Sideways / Right",
+    "boxCode": "NOTHING PHONE 2 / S 26 ULTRA / OP F9",
+    "models": ["NOTHING PHONE 2", "Nothing Phone (2a)", "Nothing Phone (2a) Plus", "S 26 ULTRA", "Samsung Galaxy S24 Ultra", "Samsung Galaxy S25 Ultra", "OP F9", "OP F9 PRO", "R-ME 2 PRO", "R-ME 3 PRO", "R-ME 5 PRO", "R-ME U1", "SAM M20", "Samsung M30", "Samsung A30", "Samsung A50", "Oppo A7x", "Vivo V11"]
+  },
+  {
+    "shelf": "Bottom Shelf",
+    "column": 1,
+    "position": "Top",
+    "boxCode": "FOR (B 2025. 7. 22)",
+    "models": ["1+ ACE 5 Ultra", "1+ NORD 5 (5G)", "OnePlus 15R", "OnePlus Ace 6T"]
+  },
+  {
+    "shelf": "Bottom Shelf",
+    "column": 1,
+    "position": "Middle",
+    "boxCode": "FOR 251204",
+    "models": ["1+ 15", "FIND X9 PRO", "Oppo Reno 15 Pro"]
+  },
+  {
+    "shelf": "Bottom Shelf",
+    "column": 1,
+    "position": "Bottom",
+    "boxCode": "FOR (B 2025. 9. 27)",
+    "models": ["RENO 6", "RENO 5 (4G/5G)", "RENO 5K", "REALME GT 5G", "GT MASTER", "GT NEO", "GT NEO FLASH", "GT NEO 2T", "Q3 PRO (5G)", "X7 MAX (5G)", "1+ NORD CE (5G)", "1+ NORD 2 (5G)", "1+ NORD 2T (5G)", "1+ NORD", "OP K9 (5G)", "RENO 7 (5G) China", "Q3 PRO Carnival", "Find X3 Lite"]
+  },
+  {
+    "shelf": "Bottom Shelf",
+    "column": 2,
+    "position": "Top & Middle (2x)",
+    "boxCode": "FOR 20250729 (Variant B)",
+    "models": ["1+ 10T", "1+ 10R (5G)", "1+ ACE (5G)", "1+ ACE PRO", "REALME 12 (4G)", "REALME 12+", "REALME 13 (4G)", "REALME 13+", "REALME 14", "REALME 14T", "REALME P1", "REALME P3", "REALME V60", "REALME V60S", "REALME NEO 7X", "REALME GT NEO3", "REALME GT2 PRO", "NARZO 70", "NARZO 70 PRO (5G)", "IQOO NEO5 (5G)", "IQOO NEO 5S (5G)", "IQOO NEO6", "IQOO NEO6 SE", "IQOO 7 (5G)", "IQOO 9 SE", "VO S16E", "VO V27E", "VO T2 (4G)", "VO T2 (5G) China", "RM K60", "RM K60 PRO", "RM NOTE 13 (4G)", "RM NOTE 14 (5G)", "POCO F5 PRO", "POCO F7", "POCO M7 PRO", "OP A3 China", "OP K11", "OP K12", "OP K12 PLUS", "OP K12x China", "OP F27", "RENO 12F (4G/5G)", "HW Y9A", "NOVA 10 SE", "NOVA 11 SE", "NOVA 12 SE", "Oppo Reno 8 Pro 5G", "iQOO Z9 Turbo", "iQOO Z9 Turbo+", "iQOO Neo 11", "iQOO Neo 11S", "Vivo T3 Pro", "iQOO Z9s Pro", "Realme GT 5", "Realme Narzo 70 Turbo", "Realme P1 5G", "Realme P3 5G"]
+  },
+  {
+    "shelf": "Bottom Shelf",
+    "column": 2,
+    "position": "Bottom",
+    "boxCode": "FOR 20260702 (Variant B)",
+    "models": ["OP A1", "OP A2 (5G)", "OP A3 (4G/5G)", "OP A3i", "OP A3x (4G/5G)", "OP A3x China", "OP A3 PRO IND", "OP A5 (4G/5G)", "OP A5M", "OP A5x", "OP A5 Energy", "OP A5 PRO (4G/5G)", "OP A5i", "OP A5i PRO", "OP A6i", "OP A20", "OP A40", "OP A40M", "OP A58 (4G)", "OP A60", "OP A79 (5G)", "OP A80", "OP A98", "OP F23", "OP K11x", "OP K12x", "R-ME C55", "R-ME C63 (5G)", "R-ME C65", "R-ME C67 (4G/5G)", "R-ME C71", "R-ME C73", "R-ME C75", "R-ME C75X", "R-ME 11 (5G)", "R-ME 11X", "R-ME 12 (5G)", "R-ME 12 LITE", "R-ME 12X", "R-ME 13 (5G)", "R-ME 14X", "R-ME P3 LITE", "R-ME P3X", "R-ME P4X", "OnePlus Nord CE 3 Lite 5G", "OnePlus Nord N30 5G", "OnePlus Nord N30 SE 5G", "Realme Narzo 60x 5G", "Realme Narzo 70x 5G", "Realme Narzo 80x 5G", "Realme 12x 5G", "Realme C67 5G", "Realme P1 Speed", "Oppo A3 5G", "Oppo A3x 5G", "Oppo A58 5G", "Oppo A59 5G"]
+  },
+  {
+    "shelf": "Bottom Shelf",
+    "column": 3,
+    "position": "Top, Middle & Bottom (3x)",
+    "boxCode": "FOR 20260110 (Long List)",
+    "models": ["R-ME 5", "R-ME 5i", "R-ME 5s", "R-ME 6i Global", "R-ME 7i", "R-ME C3", "R-ME C3i", "R-ME C11", "R-ME C11 (2021)", "R-ME C12", "R-ME C15", "R-ME C20", "R-ME C20A", "R-ME C21", "R-ME C21Y", "R-ME C25", "R-ME C25S", "R-ME C25Y", "R-ME C30", "R-ME C30S", "R-ME C31", "R-ME C33", "R-ME C35", "R-ME Q2i", "R-ME Q5i", "R-ME V3", "R-ME V11 (5G)", "R-ME V20", "R-ME V23 (5G)", "NARZO 10", "NARZO 10A", "NARZO 20", "NARZO 20A", "NARZO 30A", "NARZO 50 (5G)", "NARZO 50A", "NARZO 50A PRIME", "NARZO 50i", "NARZO 50i PRIME", "OP A1k", "OP A2e", "OP A5 2020", "OP A8", "OP A9", "OP A9 2020", "OP A11", "OP A11x", "OP A12", "OP A15", "OP A15S", "OP A16", "OP A16E", "OP A16K", "OP A16S", "OP A17", "OP A17K", "OP A18", "OP A31", "OP A35", "OP A38", "OP A53S (5G)", "OP A54S", "OP A55 (5G)", "OP A55S", "OP A56", "OP A56S", "OP A57", "OP A57E", "OP A57S", "OP A58 (5G)", "OP A58x", "OP A59 (5G)", "OP A77", "OP A77S", "OP A78 (5G)", "OP A97", "OP K10 (5G)", "VO Y01", "VO Y02", "VO Y02A", "VO Y02S", "VO Y02T", "VO Y03", "VO Y03T", "VO Y3S", "VO Y11 (2023)", "VO Y11S", "VO Y12A", "VO Y12S", "VO Y12G", "VO Y15A", "VO Y15S", "VO Y16", "VO Y17S", "VO Y18", "VO Y18E", "VO Y18i", "VO Y18T", "VO Y20", "VO Y20A", "VO Y20G", "VO Y20i", "VO Y20T", "VO Y21", "VO Y21A", "VO Y21E", "VO Y21G", "VO Y21S", "VO Y21T", "VO Y22", "VO Y22S", "VO Y28 (5G)", "VO Y28E", "VO Y28S", "VO Y30 (5G)", "VO Y31", "VO Y31S", "VO Y32", "VO Y33", "VO Y33E", "VO Y33S", "VO Y33T", "VO Y35", "VO Y36C", "VO Y36i", "VO Y37", "VO Y37M", "VO Y51", "VO Y51A", "VO Y52 (5G)", "VO Y52S", "VO Y52T", "VO Y53S", "VO Y54S", "VO Y55 (5G)", "VO Y55S", "VO Y56", "VO Y72 (5G)", "VO Y72T", "VO Y73T", "VO Y74S", "VO Y75 (5G)", "VO Y75S (5G)", "VO Y76 (5G)", "Vivo T1x (4G)"]
+  },
+  {
+    "shelf": "Bottom Shelf",
+    "column": 4,
+    "position": "Top & Bottom (2x)",
+    "boxCode": "FOR 20260702 (Variant B)",
+    "models": ["OP A1", "OP A2 (5G)", "OP A3 (4G/5G)", "OP A3i", "OP A3x (4G/5G)", "OP A3x China", "OP A3 PRO IND", "OP A5 (4G/5G)", "OP A5M", "OP A5x", "OP A5 Energy", "OP A5 PRO (4G/5G)", "OP A5i", "OP A5i PRO", "OP A6i", "OP A20", "OP A40", "OP A40M", "OP A58 (4G)", "OP A60", "OP A79 (5G)", "OP A80", "OP A98", "OP F23", "OP K11x", "OP K12x", "R-ME C55", "R-ME C63 (5G)", "R-ME C65", "R-ME C67 (4G/5G)", "R-ME C71", "R-ME C73", "R-ME C75", "R-ME C75X", "R-ME 11 (5G)", "R-ME 11X", "R-ME 12 (5G)", "R-ME 12 LITE", "R-ME 12X", "R-ME 13 (5G)", "R-ME 14X", "R-ME P3 LITE", "R-ME P3X", "R-ME P4X", "OnePlus Nord CE 3 Lite 5G", "OnePlus Nord N30 5G", "OnePlus Nord N30 SE 5G", "Realme Narzo 60x 5G", "Realme Narzo 70x 5G", "Realme Narzo 80x 5G", "Realme 12x 5G", "Realme C67 5G", "Realme P1 Speed", "Oppo A3 5G", "Oppo A3x 5G", "Oppo A58 5G", "Oppo A59 5G"]
+  },
+  {
+    "shelf": "Bottom Shelf",
+    "column": 4,
+    "position": "Middle",
+    "boxCode": "FOR 20250729 (Variant A)",
+    "models": ["REALME 6", "REALME 6i (IDN)", "REALME 6S", "REALME 7", "REALME 8 (5G)", "REALME 8S (5G)", "REALME 9 5G (IDN)", "OP A52", "OP A53 (5G)", "OP A54 (5G)", "OP A72 (4G/5G)", "OP A73 (5G)", "OP A74 (5G)", "OP A92", "OP A93 (5G)", "OP A93S (5G)", "NARZO 20 PRO", "NARZO 30", "NARZO 30 PRO", "REALME V5 (5G)", "REALME V13 (5G)", "REALME Q2", "REALME Q3 (5G)", "REALME Q3i (5G)", "OP K7X (5G)", "OP K9X (5G)", "SAM A11", "SAM M11", "1+ NORD N10", "1+ NORD N200", "RM NOTE 10 (5G)", "POCO M3 PRO (4G/5G)", "RM NOTE 10T (5G)", "RM 10 (2021/2022)", "RM 10 PRIME (2021/2022)", "RM NOTE 11 (4G)", "RM NOTE 11 SE (5G)"]
+  },
+  {
+    "shelf": "Bottom Shelf",
+    "column": 5,
+    "position": "Top 2 Boxes (2x)",
+    "boxCode": "FOR 20260702 (Variant A)",
+    "models": ["R-ME 15X", "R-ME 16T", "R-ME C85 (4G/5G)", "R-ME C100 (4G)", "NARZO 90X", "OP A6 (4G/5G)", "OP A6C", "OP A6K", "OP A6S", "OP A6T", "OP A6V", "OP A6X (4G/5G)", "OP A6 PRO (IND)", "OP A6T PRO (4G)", "OP K14", "OP K14x", "VO Y6", "VO Y31D", "VO Y51 PRO", "VO Y500i", "VO Y500S", "VO T5X", "IQOO Z11X", "INF SMART 20", "TEC SPARK 50 (5G)", "ITEL CITY 200"]
+  },
+  {
+    "shelf": "Bottom Shelf",
+    "column": 5,
+    "position": "Bottom 2 Boxes (2x)",
+    "boxCode": "FOR 20260610",
+    "models": ["R-ME NARZO N53", "R-ME NARZO N61", "R-ME NARZO N63", "NARZO 80 LITE (4G)", "R-ME C51", "R-ME C51S", "R-ME C53", "R-ME C61", "R-ME C63 (4G)", "R-ME C71 (IND)", "R-ME NOTE 50", "R-ME NOTE 60", "R-ME NOTE 60X", "R-ME NOTE 70", "R-ME NOTE 70T", "R-ME NOTE 80", "R-ME P4 LITE (4G)", "VO G3 (5G)", "VO Y04", "VO Y04S", "VO Y05", "VO Y6T", "VO Y11 (5G) (2026)", "VO Y11D", "VO Y19 (5G)"]
+  },
+  {
+    "shelf": "Bottom Shelf",
+    "column": 6,
+    "position": "Top (1st)",
+    "boxCode": "FOR 20260110 (Short List)",
+    "models": ["RM 12 (4G/5G)", "RM 13 (4G/5G)", "RM 13X", "RM NOTE 12R", "RM NOTE 13R", "POCO M6 (4G)", "POCO M6 PLUS", "POCO M6 PRO (5G)", "Redmi 12R", "Redmi 13 5G", "Redmi Note 12 5G", "Infinix Hot 50 4G", "Infinix Zero 8", "Tecno Spark 30 4G", "Tecno Camon 18", "Tecno Camon 18P", "Tecno Camon 18T", "Tecno Camon 19 Neo", "Honor X7", "Honor Play 6T"]
+  },
+  {
+    "shelf": "Bottom Shelf",
+    "column": 6,
+    "position": "2nd from Top",
+    "boxCode": "FOR 20260703",
+    "models": ["RM 15C (4G/5G) Global", "RM 15C (4G/5G) Europe", "RM 15A", "RM 15R", "RM A7 PRO (4G/5G)", "RM R70", "RM R70M", "POCO C81", "POCO C81 PRO", "POCO C85 (4G/5G)", "POCO C85x"]
+  },
+  {
+    "shelf": "Bottom Shelf",
+    "column": 6,
+    "position": "3rd from Top",
+    "boxCode": "FOR 20260116",
+    "models": ["RM 15 (5G)", "RM NOTE 15R (China)", "POCO M7 PLUS (5G)", "POCO M7 (4G)"]
+  },
+  {
+    "shelf": "Bottom Shelf",
+    "column": 6,
+    "position": "Bottom (4th)",
+    "boxCode": "FOR 20260114",
+    "models": ["RM NOTE 10 (4G)", "RM NOTE 10S", "RM NOTE 11S (4G)", "RM NOTE 11 Global", "RM NOTE 11 SE (IDN)", "RM NOTE 12S", "POCO M4 PRO (4G)", "POCO M5S", "Redmi Note 10 Lite", "Redmi Note 11 SE (India)", "Samsung Galaxy A51", "Samsung Galaxy A52", "Samsung Galaxy A52 5G", "Samsung Galaxy A52s 5G", "Samsung Galaxy A53 5G", "Samsung Galaxy M31s", "Samsung Galaxy S20 FE 5G"]
+  },
+  {
+    "shelf": "Bottom Shelf",
+    "column": 7,
+    "position": "Top",
+    "boxCode": "BLACK",
+    "models": ["RMi 10A", "RMi 10X 5G", "RMi 9A", "RMi 9C", "RMi 9i", "RMi K23", "Mi POCO C3", "POCO C31", "POCO M5", "SAM A12", "SAM A02S", "SAM A025", "SAM A032", "SAM A035", "SAM A03", "SAM A03S", "SAM A03 CORE", "SAM A04", "SAM A04S", "SAM M01 CORE", "SAM F04", "SAM M04", "SAM M02S", "SAM A23 4G", "Vi Y16", "Redmi 9", "Redmi 9 Activ", "Redmi 9i Sport", "Samsung Galaxy M02", "Samsung Galaxy M02s", "Samsung Galaxy M12", "Samsung Galaxy F12", "Samsung Galaxy A04e", "Vivo Y02s", "Vivo Y15c"]
+  },
+  {
+    "shelf": "Bottom Shelf",
+    "column": 7,
+    "position": "Middle",
+    "boxCode": "2024. 6. 24. 4号机",
+    "models": ["OP F19", "OP F19S", "OP F19 PRO", "OP F19 PRO+ (5G)", "OP F21 PRO (4G/5G)", "OP F21S PRO (4G/5G)", "OP A74 (4G)", "OP A93", "OP A94 (4G/5G)", "OP A95 (4G/5G)", "REALME 7 PRO", "REALME X7", "REALME V15 (5G)", "REALME Q2 PRO", "REALME 8", "REALME 8 PRO", "REALME 9 PRO+", "REALME 9 (4G)", "REALME 10 (4G)", "REALME 11", "RENO 8 (4G/5G)", "RENO 8 LITE", "RENO 8T (4G)", "RENO 8Z", "RENO 7 (4G/5G)", "RENO 7 SE (5G)", "RENO 7Z (5G)", "RENO 7 LITE", "RENO 6Z", "RENO 6 LITE", "RENO 5 LITE", "RENO 4 LITE", "RENO 5Z", "RENO 5F", "RENO 4 SE", "RENO 4F", "RENO 4 (4G/5G)", "RENO 2", "OP F17 PRO", "1+ NORD CE2", "Find X5 Lite (5G)", "NARZO 50 PRO (5G)", "OP A96 (5G) China", "NARZO 50"]
+  },
+  {
+    "shelf": "Bottom Shelf",
+    "column": 7,
+    "position": "Bottom",
+    "boxCode": "FOR (B 2025.10.1)",
+    "models": ["REALME 7i", "REALME 8i", "REALME 9i", "REALME C17", "NARZO 30A", "REALME 9 5G Speed", "REALME 9 SE 5G", "REALME 6 PRO", "REALME Q3S", "REALME Q3T", "REALME Q5 (5G)", "REALME X50 (5G)", "REALME X3", "REALME X3 Super Zoom", "OP K10 (4G)", "OP K10 5G CHINA", "OP K10X 5G", "OP K9S", "OP A11s", "OP A32", "OP A33 2020", "OP A36", "OP A53 (4G)", "OP A53S (4G)", "OP A54 4G", "OP A55 4G", "OP A76", "OP A96", "RENO 4 Z 5G", "NARZO 50 (4G)", "SAM F52 (5G)", "SAM A52s 5G", "1+ ACE Racing (5G)"]
+  }
+]

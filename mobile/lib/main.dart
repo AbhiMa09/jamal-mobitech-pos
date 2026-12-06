@@ -10,6 +10,7 @@ import 'package:http/http.dart' as http;
 part 'admin.dart';
 part 'cover_locator.dart';
 part 'live_catalog.dart';
+part 'tempered_glass_locator.dart';
 
 void main() => runApp(const MobitechApp());
 
@@ -18,7 +19,7 @@ const _panel = Color(0xff19191c);
 const _border = Color(0xff343438);
 const _muted = Color(0xffb6b4bf);
 const _gold = Color(0xffffc20e);
-const appVersion = '1.2.4';
+const appVersion = '1.2.5';
 
 bool isNewerAppVersion(String latest, String current) {
   List<int> parse(String raw) {
@@ -916,6 +917,24 @@ class _RegisterState extends State<Register> {
     );
   }
 
+  void _addGlassFromLocator(String model, String boxLabel) {
+    setState(() {
+      lines.add(
+        SaleLine.custom(
+          '$model Tempered Glass ($boxLabel)',
+          Rate.noWarranty,
+          10000,
+          1,
+          null,
+        ),
+      );
+      tab = 0;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Added $model Glass ($boxLabel) to active bill.')),
+    );
+  }
+
   Future<void> addCustomItem() async {
     final result =
         await showDialog<
@@ -1083,6 +1102,7 @@ class _RegisterState extends State<Register> {
                       'Sales Logs',
                       'Settings',
                       'Cover Locator',
+                      'Tempered Glass',
                     ][tab],
                     style: const TextStyle(
                       fontSize: 22,
@@ -1119,7 +1139,12 @@ class _RegisterState extends State<Register> {
           ],
         ),
       ),
-      body: tab == 6
+      body: tab == 7
+          ? TemperedGlassPage(
+              canSell: widget.store.canSell,
+              onAddGlassToBill: _addGlassFromLocator,
+            )
+          : tab == 6
           ? CoverLocatorPage(
               canSell: widget.store.canSell,
               onAddCoverToBill: _addCoverFromLocator,
@@ -1437,6 +1462,7 @@ class _RegisterState extends State<Register> {
                   for (final (index, label, icon) in [
                     (0, 'Billing', Icons.point_of_sale),
                     (6, 'Covers', Icons.qr_code_scanner),
+                    (7, 'Glass', Icons.shield_outlined),
                     if (widget.isAdmin) ...[
                       (2, 'Stats', Icons.bar_chart),
                       (3, 'Stock', Icons.inventory_2_outlined),
