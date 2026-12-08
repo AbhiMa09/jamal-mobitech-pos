@@ -101,7 +101,7 @@ export function LoginScreen({ storeName, onSuccess }: LoginScreenProps) {
 
             <Button
               type="submit"
-              className="min-h-11 w-full rounded-md bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] font-bold text-[#0B0B0B] hover:brightness-105"
+              className="min-h-11 w-full rounded-md bg-[#FFC20E] font-bold text-[#0B0B0B] hover:bg-[#FFD83A]"
               disabled={loading}
             >
               <Lock className="mr-2 size-4" />

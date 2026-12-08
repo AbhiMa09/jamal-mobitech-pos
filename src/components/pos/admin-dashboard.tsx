@@ -98,7 +98,7 @@ export function AdminDashboard({
             <Button
               render={<a href="/api/bills/export" download />}
               nativeButton={false}
-              className="bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] font-bold text-[#0B0B0B] hover:brightness-105"
+              className="bg-[#FFC20E] font-bold text-[#0B0B0B] hover:bg-[#FFD83A]"
             >
               <Download className="mr-1.5 size-4" />
               Export Bills CSV

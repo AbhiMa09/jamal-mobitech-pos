@@ -305,11 +305,11 @@ export function TemperedGlassLocator({
                                 <span className="text-[10px] font-bold uppercase text-[#FFC20E]">
                                   {b.position}
                                 </span>
-                                <span className="line-clamp-2 text-[11px] font-bold leading-tight text-white">
+                                <span className="text-[11px] font-bold leading-snug text-white">
                                   {b.boxCode}
                                 </span>
                                 <span className="text-[10px] text-[#A3A3A3]">
-                                  {b.models.length} models
+                                  {b.models.length} {b.models.length === 1 ? "model" : "models"}
                                 </span>
                               </button>
                             );
