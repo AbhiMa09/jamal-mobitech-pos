@@ -689,7 +689,7 @@ export function BillingCounter({
             )}
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible">
             {LOGO_CATEGORIES.map(({ id, label, icon: Icon }) => {
               const isActive = activeCategory === id;
               return (
