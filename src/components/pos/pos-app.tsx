@@ -283,7 +283,7 @@ export function PosApp({
             className="space-y-3 sm:space-y-4"
           >
             <div className="flex items-center justify-start">
-              <TabsList className="pos-tabs-list inline-flex h-auto w-full flex-wrap items-center gap-1 rounded-md border border-[#2A2A2A] bg-[#151515] p-1.5 shadow-none">
+              <TabsList className="pos-tabs-list inline-flex h-auto w-auto max-w-full flex-wrap items-center gap-1 rounded-md border border-[#2A2A2A] bg-[#151515] p-1.5 shadow-none">
                 <TabsTrigger
                   value="billing"
                   className="shrink-0 gap-1.5 rounded-md px-3 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-none data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"

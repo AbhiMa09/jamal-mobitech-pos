@@ -689,30 +689,25 @@ export function BillingCounter({
             )}
           </div>
 
-          <div className="relative">
-            <div
-              className="no-scrollbar flex snap-x snap-proximity gap-1.5 overflow-x-auto pb-0.5 pr-8"
-            >
-              {LOGO_CATEGORIES.map(({ id, label, icon: Icon }) => {
-                const isActive = activeCategory === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => setActiveCategory(id)}
-                    className={
-                      isActive
-                        ? "inline-flex h-8 shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#FFC20E] bg-[#FFC20E] px-3.5 text-xs font-bold tracking-wider text-[#0B0B0B] uppercase"
-                        : "inline-flex h-8 shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#2A2A2A] bg-[#1F1F1F] px-3.5 text-xs font-medium tracking-wider text-white uppercase hover:bg-[#2A2A2A]"
-                    }
-                  >
-                    <Icon className="size-3.5 shrink-0" />
-                    <span>{label}</span>
-                  </button>
-                );
-              })}
-            </div>
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#0B0B0B] to-transparent" />
+          <div className="flex flex-wrap gap-1.5">
+            {LOGO_CATEGORIES.map(({ id, label, icon: Icon }) => {
+              const isActive = activeCategory === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setActiveCategory(id)}
+                  className={
+                    isActive
+                      ? "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-[#FFC20E] bg-[#FFC20E] px-3 text-xs font-bold tracking-wider text-[#0B0B0B] uppercase"
+                      : "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-[#2A2A2A] bg-[#1F1F1F] px-3 text-xs font-medium tracking-wider text-white uppercase hover:bg-[#2A2A2A]"
+                  }
+                >
+                  <Icon className="size-3.5 shrink-0" />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -724,7 +719,7 @@ export function BillingCounter({
             </CardContent>
           </Card>
         ) : (
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(155px,1fr))] gap-2.5">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(215px,1fr))] gap-2.5">
             {filteredProducts.map((product) => {
               const outOfStock = product.stock <= 0;
               const lowStock = product.stock > 0 && product.stock <= 3;
@@ -733,37 +728,48 @@ export function BillingCounter({
               const noWarQty = cart.find((l) => l.key === noWarKey)?.quantity ?? 0;
               const warQty = cart.find((l) => l.key === warKey)?.quantity ?? 0;
               const inCart = noWarQty > 0 || warQty > 0;
+              const rackMatch = product.name.match(/\((L\d+-R\d+)\)/);
+              const rackCode = rackMatch?.[1] ?? null;
+              const cleanName = rackCode
+                ? product.name.replace(/\s*\(L\d+-R\d+\)/, "").trim()
+                : product.name;
+              const singlePrice =
+                product.noWarrantyPrice === product.warrantyPrice;
 
               return (
                 <Card
                   key={product.id}
                   className={
                     outOfStock
-                      ? "pos-card flex flex-col rounded-[12px] border border-[#2A2A2A] bg-[#151515] opacity-40 shadow-none"
+                      ? "pos-card flex flex-col rounded-md border border-[#2A2A2A] bg-[#151515] opacity-40 shadow-none"
                       : inCart
-                        ? "pos-card flex flex-col rounded-[12px] border border-[#FFC20E] bg-[#151515] ring-1 ring-[#FFC20E]/40"
-                        : "pos-card flex flex-col rounded-[12px] border border-[#2A2A2A] bg-[#151515]"
+                        ? "pos-card flex flex-col rounded-md border border-[#FFC20E] bg-[#151515]"
+                        : "pos-card flex flex-col rounded-md border border-[#2A2A2A] bg-[#151515]"
                   }
                 >
-                  <CardContent className="flex h-full flex-col p-2.5">
+                  <CardContent className="flex h-full flex-col p-3">
                     <div>
-                      <div className="flex items-center justify-between gap-1.5">
-                        <span className="truncate rounded-md bg-[#1F1F1F] px-1.5 py-0.5 font-mono text-xs font-bold text-[#FFC20E]">
-                          #{product.code}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="truncate rounded bg-[#1F1F1F] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#FFC20E]">
+                          {rackCode ? rackCode : `#${product.code}`}
                         </span>
                         {outOfStock ? (
-                          <span className="shrink-0 text-xs font-semibold text-[#FF5A4E]">
+                          <span className="shrink-0 text-[11px] font-semibold text-[#FF5A4E]">
                             Out of stock
                           </span>
                         ) : lowStock ? (
-                          <span className="shrink-0 text-xs font-semibold text-[#FF5A4E]">
+                          <span className="shrink-0 text-[11px] font-semibold text-[#FF5A4E]">
                             Only {product.stock} left
                           </span>
-                        ) : null}
+                        ) : (
+                          <span className="shrink-0 text-[11px] font-medium text-[#A3A3A3]">
+                            {product.stock} in stock
+                          </span>
+                        )}
                       </div>
 
                       <h3 className="mt-1.5 line-clamp-2 min-h-[2.35rem] text-sm font-extrabold leading-tight text-white">
-                        {product.name}
+                        {cleanName}
                       </h3>
 
                       {user.role === "admin" &&
@@ -775,13 +781,17 @@ export function BillingCounter({
                         )}
                     </div>
 
-                    <div className="mt-auto grid grid-cols-2 gap-1.5 pt-2">
+                    <div
+                      className={`mt-auto grid gap-1.5 pt-2.5 ${
+                        singlePrice ? "grid-cols-1" : "grid-cols-2"
+                      }`}
+                    >
                       {noWarQty > 0 ? (
-                        <div className="flex min-h-10 items-center justify-between rounded-md border border-[#FFC20E] bg-[#1F1F1F] px-1 text-white">
+                        <div className="flex min-h-9 items-center justify-between rounded-md border border-[#FFC20E] bg-[#1F1F1F] px-1.5 text-white">
                           <button
                             type="button"
                             aria-label={`Decrease ${product.name} no warranty`}
-                            className="flex size-7 items-center justify-center rounded-md hover:bg-[#2A2A2A]"
+                            className="flex size-7 items-center justify-center rounded hover:bg-[#2A2A2A]"
                             onClick={() => updateQty(noWarKey, -1)}
                           >
                             <Minus className="size-3.5 text-[#FFC20E]" />
@@ -790,7 +800,7 @@ export function BillingCounter({
                           <button
                             type="button"
                             aria-label={`Increase ${product.name} no warranty`}
-                            className="flex size-7 items-center justify-center rounded-md hover:bg-[#2A2A2A]"
+                            className="flex size-7 items-center justify-center rounded hover:bg-[#2A2A2A]"
                             onClick={() => updateQty(noWarKey, 1)}
                           >
                             <Plus className="size-3.5 text-[#FFC20E]" />
@@ -800,53 +810,60 @@ export function BillingCounter({
                         <button
                           type="button"
                           disabled={outOfStock}
-                          className="flex min-h-10 flex-col items-center justify-center gap-0.5 rounded-md border border-[#FFC20E] bg-transparent px-1 py-1 text-white hover:bg-[#FFC20E/15] disabled:pointer-events-none"
+                          className={`flex min-h-9 items-center justify-center gap-1.5 rounded-md border border-[#FFC20E] px-2 py-1 disabled:pointer-events-none ${
+                            singlePrice
+                              ? "bg-[#FFC20E] text-[#0B0B0B] hover:bg-[#FFD83A]"
+                              : "flex-col gap-0.5 bg-transparent text-white hover:bg-[#FFC20E]/15"
+                          }`}
                           onClick={() => addToCart(product, false)}
                         >
-                          <span className="text-[11px] font-medium leading-none text-[#A3A3A3]">
-                            No War.
-                          </span>
-                          <span className="text-sm font-extrabold leading-tight text-white">
-                            {formatINR(product.noWarrantyPrice, sym)}
+                          {!singlePrice && (
+                            <span className="text-[10px] font-medium leading-none text-[#A3A3A3]">
+                              No War.
+                            </span>
+                          )}
+                          <span className="text-sm font-extrabold leading-tight">
+                            {singlePrice ? `+ ${formatINR(product.noWarrantyPrice, sym)}` : formatINR(product.noWarrantyPrice, sym)}
                           </span>
                         </button>
                       )}
 
-                      {warQty > 0 ? (
-                        <div className="flex min-h-10 items-center justify-between rounded-md bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] px-1 text-[#0B0B0B]">
+                      {!singlePrice &&
+                        (warQty > 0 ? (
+                          <div className="flex min-h-9 items-center justify-between rounded-md bg-[#FFC20E] px-1.5 text-[#0B0B0B]">
+                            <button
+                              type="button"
+                              aria-label={`Decrease ${product.name} with warranty`}
+                              className="flex size-7 items-center justify-center rounded hover:bg-black/10"
+                              onClick={() => updateQty(warKey, -1)}
+                            >
+                              <Minus className="size-3.5" />
+                            </button>
+                            <span className="text-sm font-extrabold">{warQty}</span>
+                            <button
+                              type="button"
+                              aria-label={`Increase ${product.name} with warranty`}
+                              className="flex size-7 items-center justify-center rounded hover:bg-black/10"
+                              onClick={() => updateQty(warKey, 1)}
+                            >
+                              <Plus className="size-3.5" />
+                            </button>
+                          </div>
+                        ) : (
                           <button
                             type="button"
-                            aria-label={`Decrease ${product.name} with warranty`}
-                            className="flex size-7 items-center justify-center rounded-md hover:bg-black/10"
-                            onClick={() => updateQty(warKey, -1)}
+                            disabled={outOfStock}
+                            className="flex min-h-9 flex-col items-center justify-center gap-0.5 rounded-md bg-[#FFC20E] px-2 py-1 text-[#0B0B0B] hover:bg-[#FFD83A] disabled:pointer-events-none"
+                            onClick={() => addToCart(product, true)}
                           >
-                            <Minus className="size-3.5" />
+                            <span className="flex items-center gap-0.5 text-[10px] font-semibold leading-none text-[#0B0B0B]/85">
+                              <Shield className="size-2.5" /> Warranty
+                            </span>
+                            <span className="text-sm font-extrabold leading-tight">
+                              {formatINR(product.warrantyPrice, sym)}
+                            </span>
                           </button>
-                          <span className="text-sm font-extrabold">{warQty}</span>
-                          <button
-                            type="button"
-                            aria-label={`Increase ${product.name} with warranty`}
-                            className="flex size-7 items-center justify-center rounded-md hover:bg-black/10"
-                            onClick={() => updateQty(warKey, 1)}
-                          >
-                            <Plus className="size-3.5" />
-                          </button>
-                        </div>
-                      ) : (
-                        <button
-                          type="button"
-                          disabled={outOfStock}
-                          className="flex min-h-10 flex-col items-center justify-center gap-0.5 rounded-md bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] px-1 py-1 text-[#0B0B0B] hover:brightness-105 disabled:pointer-events-none"
-                          onClick={() => addToCart(product, true)}
-                        >
-                          <span className="flex items-center gap-0.5 text-[11px] font-semibold leading-none text-[#0B0B0B]/85">
-                            <Shield className="size-2.5" /> Warranty
-                          </span>
-                          <span className="text-sm font-extrabold leading-tight">
-                            {formatINR(product.warrantyPrice, sym)}
-                          </span>
-                        </button>
-                      )}
+                        ))}
                     </div>
                   </CardContent>
                 </Card>
