@@ -7,6 +7,7 @@ import {
   Crown,
   Database,
   LogOut,
+  MoreHorizontal,
   PackagePlus,
   ReceiptText,
   ScanLine,
@@ -20,6 +21,12 @@ import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   AnalyticsSummaryDTO,
@@ -309,27 +316,6 @@ export function PosApp({
                       <span className="lg:hidden">Stock</span>
                       <span className="hidden lg:inline">Inventory</span>
                     </TabsTrigger>
-                    <TabsTrigger
-                      value="restocks"
-                      className="shrink-0 gap-1.5 rounded-md px-3 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-none data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
-                    >
-                      <PackagePlus className="size-4 shrink-0" />
-                      <span>Restocks</span>
-                    </TabsTrigger>
-                    <TabsTrigger
-                      value="logs"
-                      className="shrink-0 gap-1.5 rounded-md px-3 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-none data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
-                    >
-                      <ReceiptText className="size-4 shrink-0" />
-                      <span>Logs</span>
-                    </TabsTrigger>
-                    <TabsTrigger
-                      value="settings"
-                      className="shrink-0 gap-1.5 rounded-md px-3 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-none data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
-                    >
-                      <Settings className="size-4 shrink-0" />
-                      <span>Settings</span>
-                    </TabsTrigger>
                   </>
                 )}
                 <TabsTrigger
@@ -346,13 +332,66 @@ export function PosApp({
                   <ShieldCheck className="size-4 shrink-0" />
                   <span>Glass</span>
                 </TabsTrigger>
-                <TabsTrigger
-                  value="dues"
-                  className="shrink-0 gap-1.5 rounded-md px-3 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-none data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
-                >
-                  <Wallet className="size-4 shrink-0" />
-                  <span>Dues</span>
-                </TabsTrigger>
+                {user.role === "admin" ? (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger
+                      className={`inline-flex shrink-0 items-center gap-1.5 rounded-md px-3 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                        ["restocks", "logs", "dues", "settings"].includes(
+                          activeTab
+                        )
+                          ? "bg-[#FFC20E] font-bold text-[#0B0B0B]"
+                          : "text-[#A3A3A3] hover:bg-[#1F1F1F] hover:text-white"
+                      }`}
+                    >
+                      <MoreHorizontal className="size-4 shrink-0" />
+                      <span>More</span>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent
+                      align="end"
+                      className="min-w-44 border-[#2A2A2A] bg-[#151515] text-white"
+                    >
+                      <DropdownMenuItem
+                        onClick={() => setActiveTab("restocks")}
+                        className="cursor-pointer gap-2 text-xs font-semibold focus:bg-[#1F1F1F] focus:text-[#FFC20E]"
+                      >
+                        <PackagePlus className="size-4 text-[#FFC20E]" />
+                        <span>Restocks</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onClick={() => {
+                          setActiveTab("logs");
+                          void loadAdminData(range);
+                        }}
+                        className="cursor-pointer gap-2 text-xs font-semibold focus:bg-[#1F1F1F] focus:text-[#FFC20E]"
+                      >
+                        <ReceiptText className="size-4 text-[#FFC20E]" />
+                        <span>Sales &amp; Profit Logs</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onClick={() => setActiveTab("dues")}
+                        className="cursor-pointer gap-2 text-xs font-semibold focus:bg-[#1F1F1F] focus:text-[#FFC20E]"
+                      >
+                        <Wallet className="size-4 text-[#FFC20E]" />
+                        <span>Due &amp; Expenses</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onClick={() => setActiveTab("settings")}
+                        className="cursor-pointer gap-2 text-xs font-semibold focus:bg-[#1F1F1F] focus:text-[#FFC20E]"
+                      >
+                        <Settings className="size-4 text-[#FFC20E]" />
+                        <span>Staff &amp; Settings</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                ) : (
+                  <TabsTrigger
+                    value="dues"
+                    className="shrink-0 gap-1.5 rounded-md px-3 py-2 text-xs font-semibold text-[#A3A3A3] transition-all hover:bg-[#1F1F1F] hover:text-white data-active:bg-[#FFC20E] data-active:text-[#0B0B0B] data-active:font-bold data-active:shadow-none data-[state=active]:bg-[#FFC20E] data-[state=active]:text-[#0B0B0B] sm:text-sm"
+                  >
+                    <Wallet className="size-4 shrink-0" />
+                    <span>Dues</span>
+                  </TabsTrigger>
+                )}
               </TabsList>
             </div>
 
