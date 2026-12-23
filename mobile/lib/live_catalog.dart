@@ -69,8 +69,10 @@ class LiveCatalogApi {
             .firstMatch(response.headers['set-cookie'] ?? '')
             ?.group(0);
         if (_nativeCookie != null) {
-          final prefs = await SharedPreferences.getInstance();
-          await prefs.setString('jm_pos_cookie', _nativeCookie!);
+          try {
+            final prefs = await SharedPreferences.getInstance();
+            await prefs.setString('jm_pos_cookie', _nativeCookie!);
+          } catch (_) {}
         }
       }
       return jsonDecode(utf8.decode(response.bodyBytes))
@@ -113,13 +115,20 @@ class LiveCatalogApi {
         ? user['username'] as String
         : username;
     _settings = response['settings'] as Map<String, dynamic>?;
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('jm_pos_last_username', _username!);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('jm_pos_last_username', _username!);
+    } catch (_) {}
     return (name: user['displayName'] as String, role: user['role'] as String);
   }
 
   Future<({String name, String role})?> restoreSession() async {
-    final prefs = await SharedPreferences.getInstance();
+    SharedPreferences? prefs;
+    try {
+      prefs = await SharedPreferences.getInstance();
+    } catch (_) {
+      return null;
+    }
     if (!kIsWeb) {
       final saved = prefs.getString('jm_pos_cookie');
       if (saved == null || saved.isEmpty) return null;
@@ -187,8 +196,10 @@ class LiveCatalogApi {
       await _request('/api/auth/logout', post: true);
     } finally {
       _nativeCookie = null;
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.remove('jm_pos_cookie');
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.remove('jm_pos_cookie');
+      } catch (_) {}
     }
   }
 

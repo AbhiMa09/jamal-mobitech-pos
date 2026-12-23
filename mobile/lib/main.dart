@@ -1193,35 +1193,6 @@ class _RegisterState extends State<Register> {
         toolbarHeight: 82,
         automaticallyImplyLeading: false,
         actions: [
-          if (widget.isAdmin)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              child: IconButton(
-                tooltip: showBuyPrice
-                    ? 'Hide buying prices'
-                    : 'Show buying prices',
-                style: IconButton.styleFrom(
-                  backgroundColor: showBuyPrice ? _gold : _panel,
-                  foregroundColor: showBuyPrice ? Colors.black : _muted,
-                  side: BorderSide(color: showBuyPrice ? _gold : _border),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  minimumSize: const Size(38, 38),
-                ),
-                onPressed: () {
-                  HapticFeedback.selectionClick();
-                  setState(() => showBuyPrice = !showBuyPrice);
-                },
-                icon: Icon(
-                  showBuyPrice
-                      ? Icons.visibility_outlined
-                      : Icons.visibility_off_outlined,
-                  size: 20,
-                ),
-              ),
-            ),
-          if (widget.isAdmin) const SizedBox(width: 6),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 14),
             child: Chip(
@@ -1578,6 +1549,38 @@ class _RegisterState extends State<Register> {
                         scrollDirection: Axis.horizontal,
                         child: Row(
                           children: [
+                            if (widget.isAdmin)
+                              Padding(
+                                padding: const EdgeInsets.only(right: 8),
+                                child: FilterChip(
+                                  avatar: Icon(
+                                    showBuyPrice
+                                        ? Icons.visibility_outlined
+                                        : Icons.visibility_off_outlined,
+                                    size: 16,
+                                    color: showBuyPrice ? Colors.black : _gold,
+                                  ),
+                                  label: const Text('Buy ₹'),
+                                  tooltip: showBuyPrice
+                                      ? 'Hide buying prices'
+                                      : 'Show buying prices',
+                                  selected: showBuyPrice,
+                                  showCheckmark: false,
+                                  selectedColor: _gold,
+                                  labelStyle: TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    color: showBuyPrice ? Colors.black : _gold,
+                                  ),
+                                  backgroundColor: _panel,
+                                  side: BorderSide(
+                                    color: showBuyPrice ? _gold : _border,
+                                  ),
+                                  onSelected: (v) {
+                                    HapticFeedback.selectionClick();
+                                    setState(() => showBuyPrice = v);
+                                  },
+                                ),
+                              ),
                             Padding(
                               padding: const EdgeInsets.only(right: 8),
                               child: FilterChip(
