@@ -23,7 +23,7 @@ export interface ScreenGuardBox {
   models: string[];
 }
 
-const SHELVES = ["Top Shelf", "Middle Shelf", "Bottom Shelf"] as const;
+const SHELVES = ["Top Shelf", "Middle Shelf", "Bottom Shelf", "UV Curved Shelf"] as const;
 
 const BRAND_ALIASES: [RegExp, string][] = [
   [/\bsamsung\b/g, "sam"],
@@ -218,13 +218,13 @@ export function TemperedGlassLocator({
                           onAddGlassToBill({
                             model: matchedModels[0] || box.boxCode,
                             boxLabel: `${box.shelf} Col ${box.column} (${box.position})`,
-                            price: 100,
+                            price: box.shelf === "UV Curved Shelf" ? 350 : 100,
                           })
                         }
                         className="h-8 bg-[#FFC20E] text-xs font-bold text-[#0B0B0B] hover:bg-[#FFD83A]"
                       >
                         <ShoppingBag className="mr-1 size-3.5" />
-                        Bill ₹100
+                        {box.shelf === "UV Curved Shelf" ? "Bill ₹350" : "Bill ₹100"}
                       </Button>
                     </div>
                     <p className="text-xs text-[#A3A3A3]">
@@ -256,7 +256,7 @@ export function TemperedGlassLocator({
             <div className="flex items-center gap-2">
               <Layers className="size-4 text-[#FFC20E]" />
               <h3 className="text-sm font-extrabold text-white">
-                Screen Guard Shelf Wall (3 Shelves × 8 Columns)
+                Screen Guard Shelf Wall ({SHELVES.length} Shelves × 8 Columns)
               </h3>
             </div>
             <span className="text-xs text-[#A3A3A3]">
@@ -354,12 +354,12 @@ export function TemperedGlassLocator({
                       onAddGlassToBill({
                         model: m,
                         boxLabel: `${activeBox.shelf} Col ${activeBox.column} (${activeBox.position})`,
-                        price: 100,
+                        price: activeBox.shelf === "UV Curved Shelf" ? 350 : 100,
                       });
                       setActiveBox(null);
                     }}
                     className="rounded-md border border-[#2A2A2A] bg-[#0B0B0B] px-2.5 py-1.5 text-xs font-semibold text-white hover:border-[#FFC20E] hover:text-[#FFC20E]"
-                    title="Tap to add to bill at ₹100"
+                    title={`Tap to add to bill at ₹${activeBox.shelf === "UV Curved Shelf" ? 350 : 100}`}
                   >
                     {m}
                   </button>

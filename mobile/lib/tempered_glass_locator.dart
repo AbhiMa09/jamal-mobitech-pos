@@ -40,7 +40,12 @@ class _GlassMatch {
   final int score;
 }
 
-const _glassShelves = ['Top Shelf', 'Middle Shelf', 'Bottom Shelf'];
+const _glassShelves = [
+  'Top Shelf',
+  'Middle Shelf',
+  'Bottom Shelf',
+  'UV Curved Shelf',
+];
 
 String _expandGlassAliases(String input) {
   final lower = input.toLowerCase();
@@ -78,7 +83,8 @@ class TemperedGlassPage extends StatefulWidget {
   });
 
   final bool canSell;
-  final void Function(String model, String boxLabel) onAddGlassToBill;
+  final void Function(String model, String boxLabel, {int pricePaise})
+  onAddGlassToBill;
 
   @override
   State<TemperedGlassPage> createState() => _TemperedGlassPageState();
@@ -215,6 +221,10 @@ class _TemperedGlassPageState extends State<TemperedGlassPage> {
                                     widget.onAddGlassToBill(
                                       model,
                                       '${box.shelf} Col ${box.column} (${box.position})',
+                                      pricePaise:
+                                          box.shelf == 'UV Curved Shelf'
+                                          ? 35000
+                                          : 10000,
                                     );
                                   }
                                 : null,
@@ -310,12 +320,20 @@ class _TemperedGlassPageState extends State<TemperedGlassPage> {
                                 onPressed: () => widget.onAddGlassToBill(
                                   m.matchedModels.first,
                                   '${m.box.shelf} Col ${m.box.column} (${m.box.position})',
+                                  pricePaise:
+                                      m.box.shelf == 'UV Curved Shelf'
+                                      ? 35000
+                                      : 10000,
                                 ),
                                 icon: const Icon(
                                   Icons.add_shopping_cart,
                                   size: 16,
                                 ),
-                                label: const Text('Bill ₹100'),
+                                label: Text(
+                                  m.box.shelf == 'UV Curved Shelf'
+                                      ? 'Bill ₹350'
+                                      : 'Bill ₹100',
+                                ),
                               ),
                             const Spacer(),
                             OutlinedButton(

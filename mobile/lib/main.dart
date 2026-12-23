@@ -982,13 +982,20 @@ class _RegisterState extends State<Register> {
     );
   }
 
-  void _addGlassFromLocator(String model, String boxLabel) {
+  void _addGlassFromLocator(
+    String model,
+    String boxLabel, {
+    int pricePaise = 10000,
+  }) {
+    final isUv = boxLabel.startsWith('UV Curved Shelf');
     setState(() {
       lines.add(
         SaleLine.custom(
-          '$model Tempered Glass ($boxLabel)',
+          isUv
+              ? '$model UV Curved Glass ($boxLabel)'
+              : '$model Tempered Glass ($boxLabel)',
           Rate.noWarranty,
-          10000,
+          pricePaise,
           1,
           null,
         ),
@@ -996,7 +1003,11 @@ class _RegisterState extends State<Register> {
       tab = 0;
     });
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Added $model Glass ($boxLabel) to active bill.')),
+      SnackBar(
+        content: Text(
+          'Added $model ${isUv ? 'UV Curved Glass' : 'Glass'} ($boxLabel) to active bill.',
+        ),
+      ),
     );
   }
 
