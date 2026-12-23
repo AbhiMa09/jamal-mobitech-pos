@@ -68,6 +68,10 @@ class LiveCatalogApi {
         _nativeCookie = RegExp(r'jm_pos_session=[^;,]+')
             .firstMatch(response.headers['set-cookie'] ?? '')
             ?.group(0);
+        if (_nativeCookie != null) {
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setString('jm_pos_cookie', _nativeCookie!);
+        }
       }
       return jsonDecode(utf8.decode(response.bodyBytes))
           as Map<String, dynamic>;
@@ -109,7 +113,43 @@ class LiveCatalogApi {
         ? user['username'] as String
         : username;
     _settings = response['settings'] as Map<String, dynamic>?;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('jm_pos_last_username', _username!);
     return (name: user['displayName'] as String, role: user['role'] as String);
+  }
+
+  Future<({String name, String role})?> restoreSession() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!kIsWeb) {
+      final saved = prefs.getString('jm_pos_cookie');
+      if (saved == null || saved.isEmpty) return null;
+      _nativeCookie = saved;
+    }
+    try {
+      final response = await _request('/api/auth/me');
+      final user = response['user'];
+      if (user is! Map ||
+          user['displayName'] is! String ||
+          !['admin', 'executive'].contains(user['role'])) {
+        if (!kIsWeb) {
+          await prefs.remove('jm_pos_cookie');
+          _nativeCookie = null;
+        }
+        return null;
+      }
+      _username = user['username'] is String ? user['username'] as String : '';
+      _settings = response['settings'] as Map<String, dynamic>?;
+      if (_username!.isNotEmpty) {
+        await prefs.setString('jm_pos_last_username', _username!);
+      }
+      return (name: user['displayName'] as String, role: user['role'] as String);
+    } on PosApiException {
+      if (!kIsWeb) {
+        await prefs.remove('jm_pos_cookie');
+        _nativeCookie = null;
+      }
+      return null;
+    }
   }
 
   Future<List<Product>> products() async {
@@ -143,8 +183,13 @@ class LiveCatalogApi {
   }
 
   Future<void> signOut() async {
-    await _request('/api/auth/logout', post: true);
-    _nativeCookie = null;
+    try {
+      await _request('/api/auth/logout', post: true);
+    } finally {
+      _nativeCookie = null;
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove('jm_pos_cookie');
+    }
   }
 
   void close() => client.close();

@@ -13,7 +13,7 @@ export interface SessionUser {
 }
 
 const COOKIE_NAME = "jm_pos_session";
-const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
+const SESSION_TTL_SECONDS = 60 * 60 * 24 * 90; // 90 days
 
 function getAuthSecret(): string {
   return (

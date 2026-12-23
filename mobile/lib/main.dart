@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 part 'admin.dart';
 part 'cover_locator.dart';
@@ -19,7 +20,7 @@ const _panel = Color(0xff19191c);
 const _border = Color(0xff343438);
 const _muted = Color(0xffb6b4bf);
 const _gold = Color(0xffffc20e);
-const appVersion = '1.2.6';
+const appVersion = '1.2.7';
 
 bool isNewerAppVersion(String latest, String current) {
   List<int> parse(String raw) {
@@ -134,6 +135,51 @@ class _DemoSignInState extends State<DemoSignIn> {
   bool signedOut = false;
   bool revealPassword = false;
   bool signingIn = false;
+  bool restoring = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.liveCatalog) {
+      unawaited(_restoreSavedSession());
+    }
+  }
+
+  Future<void> _restoreSavedSession() async {
+    setState(() => restoring = true);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final lastUser = prefs.getString('jm_pos_last_username');
+      if (lastUser != null && lastUser.isNotEmpty && username.text.isEmpty) {
+        username.text = lastUser;
+      }
+      const origin = String.fromEnvironment('POS_API_ORIGIN');
+      final api = LiveCatalogApi(
+        http.Client(),
+        kIsWeb ? Uri.base : Uri.parse(origin),
+      );
+      try {
+        final user = await api.restoreSession();
+        if (!mounted || user == null) {
+          api.close();
+          return;
+        }
+        setState(() => restoring = false);
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => LiveCatalogPage(api: api, user: user),
+          ),
+        );
+        if (mounted) setState(() => signedOut = true);
+      } finally {
+        api.close();
+      }
+    } catch (_) {
+      // Ignore restore errors and fall back to manual sign-in.
+    } finally {
+      if (mounted) setState(() => restoring = false);
+    }
+  }
 
   @override
   void dispose() {
@@ -577,6 +623,7 @@ class _RegisterState extends State<Register> {
   Map<String, int> get sold => widget.store.sold;
   String query = '', category = 'All';
   bool inStockOnly = false;
+  bool showBuyPrice = false;
   String coverLocateQuery = '';
   final searchController = TextEditingController();
   final searchFocus = FocusNode();
@@ -1146,6 +1193,35 @@ class _RegisterState extends State<Register> {
         toolbarHeight: 82,
         automaticallyImplyLeading: false,
         actions: [
+          if (widget.isAdmin)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              child: IconButton(
+                tooltip: showBuyPrice
+                    ? 'Hide buying prices'
+                    : 'Show buying prices',
+                style: IconButton.styleFrom(
+                  backgroundColor: showBuyPrice ? _gold : _panel,
+                  foregroundColor: showBuyPrice ? Colors.black : _muted,
+                  side: BorderSide(color: showBuyPrice ? _gold : _border),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  minimumSize: const Size(38, 38),
+                ),
+                onPressed: () {
+                  HapticFeedback.selectionClick();
+                  setState(() => showBuyPrice = !showBuyPrice);
+                },
+                icon: Icon(
+                  showBuyPrice
+                      ? Icons.visibility_outlined
+                      : Icons.visibility_off_outlined,
+                  size: 20,
+                ),
+              ),
+            ),
+          if (widget.isAdmin) const SizedBox(width: 6),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 14),
             child: Chip(
@@ -1381,6 +1457,17 @@ class _RegisterState extends State<Register> {
                                         height: 1.2,
                                       ),
                                     ),
+                                    if (widget.isAdmin && showBuyPrice) ...[
+                                      const SizedBox(height: 3),
+                                      Text(
+                                        'Buy: ${rupees(product.buy)}',
+                                        style: const TextStyle(
+                                          color: _gold,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ],
                                     const SizedBox(height: 6),
                                     Wrap(
                                       spacing: 6,

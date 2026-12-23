@@ -993,7 +993,7 @@ export function BillingCounter({
               <Button
                 type="button"
                 size="sm"
-                className="flex-1 bg-gradient-to-b from-[#FFD83A] to-[#FFC20E] text-xs font-extrabold text-[#0B0B0B] hover:brightness-105"
+                className="flex-1 bg-[#FFC20E] text-xs font-extrabold text-[#0B0B0B] hover:bg-[#FFD83A]"
                 disabled={submitting}
                 onClick={completeSale}
               >
