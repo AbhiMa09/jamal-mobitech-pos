@@ -1,0 +1,42 @@
+name: Publish Android APK Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release-apk:
+    name: Build and Publish APK
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    env:
+      POS_API_ORIGIN: https://jamal-mobitech-pos.vercel.app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.9'
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      - run: flutter build apk --release --dart-define=POS_LIVE_CATALOG=true --dart-define=POS_ENABLE_SALES=true --dart-define=POS_API_ORIGIN="$POS_API_ORIGIN"
+      - name: Copy APK with versioned filename
+        run: cp build/app/outputs/flutter-apk/app-release.apk "jamal-mobitech-pos-${GITHUB_REF_NAME}.apk"
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Jamal Mobitech POS ${{ github.ref_name }}"
+          files: "mobile/jamal-mobitech-pos-${{ github.ref_name }}.apk"
+          generate_release_notes: true
+          make_latest: true
